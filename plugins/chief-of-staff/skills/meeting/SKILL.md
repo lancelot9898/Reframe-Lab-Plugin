@@ -136,7 +136,7 @@ If Google Drive isn't connected, put the note in your reply and say in one line 
 
 ## 8. Save lasting client facts to memory
 
-Save what will still matter next month, each as its own short statement that names the client: who they are, the property, what they want, their timeline, how they like to be reached, and what matters most to them.
+Save what will still matter next month, each as its own short statement that names the client: who they are, the property, what they want, their timeline, how they like to be reached, what matters most to them, and the number they said, a buyer's budget or a seller's expected price, when they said one.
 
 Don't save this meeting's to-do list, one-off details, health, family matters, anything the agent asked you never to keep, or any account number or loan figure.
 

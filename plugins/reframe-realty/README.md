@@ -1,0 +1,49 @@
+# Reframe Realty: the deal layer
+
+For the Reframe Realty team at Real, on top of the Chief of Staff you already have. It adds four commands and one connection, and your chief of staff starts knowing where every deal stands.
+
+Nothing here sends anything, and nothing here writes to reZEN. It reads, it drafts, you send.
+
+## Install it once, three clicks and a double-click
+
+You already added the Reframe Lab marketplace in week one of the class. Now:
+
+1. In the Claude desktop app, click Plugins in the left sidebar, search **Reframe Realty**, and click **Add**.
+2. In reZEN, click the three dots at the top right, then **Security Settings**, then **Recent API Key**, then **Generate Key**. Copy it.
+3. Download **rezen-reader.mcpb** from the [release page](https://github.com/lancelot9898/Reframe-Lab-Plugin/releases/tag/rezen-reader-v0.1.0) and double-click it. Claude asks for the key. Paste it. It stays in your Mac's keychain, not in a file, and nobody else, Lance included, can see it or your deals through it.
+4. In a new chat, type `/deals`. If it lists your open deals, you're done.
+
+If you haven't run `/setup` yet, do that first. It takes 45 minutes and it is how Claude knows who you are.
+
+## The four commands
+
+- **`/under-contract`** and the address, the day a contract is accepted. Ten minutes: every deadline on your calendar with a reminder two days before, the client's what-happens-next email and the handoff to your TC drafted, the deal file started. It is also checkpoint 2.
+- **`/deal`** and a client or an address. Where that deal stands on one page: the stage, the next three dates, what's still open on the contract, what was promised and by whom, what's overdue, the next step. It asks you at most two yes-or-no questions for things that leave no trail, like the sign.
+- **`/deals`**. The board. Everything under contract with its checkpoint and health, your active listings, then everyone before contract in the three stages, with a dollar on every line.
+- **`/checkpoint`** and a client. The flight plan's five moments: before launch or the search, accepted offer, before closing, after closing, the yearly check-in. A short quality check for you, pre-filled from what Claude can see, and a plain update drafted for your client on where things stand and the work done for them.
+
+Your morning message tells you when a deal has reached a checkpoint and when a required contract item is due. Your Monday report carries the board.
+
+## Where things show up
+
+- **Your phone:** the morning message, as a calendar alert, now with your deal dates and open contract items.
+- **Chat:** the one-page answers to `/deal`, `/deals` and `/checkpoint`.
+- **Gmail drafts:** every client update, the TC handoff, the next email. Unsent until you send it.
+- **Your calendar:** the contract deadlines, the closing week, next year's check-in.
+- **Google Drive, My Brain/Clients:** a dated deal file for each deal, and the client's one-page flight plan if you want them to have one.
+
+## What it will and won't do
+
+- It reads reZEN. It never creates, edits, sends or signs anything there.
+- It drafts. It never sends an email or a text.
+- It never shows a client a step that didn't happen.
+- It leaves commission figures out unless you ask, and never stores them.
+- The first two weeks it will ask more than it should. Answer, and it stops asking the same thing.
+
+## If something looks wrong
+
+Tell Lance what it said and what reZEN says. Every answer names its source, so a wrong line is a fast fix.
+
+## To turn it off
+
+Plugins, Reframe Realty, the three dots, Remove. Then generate a new key in reZEN so the old one is dead.

@@ -9,6 +9,11 @@
       "name": "chief-of-staff",
       "source": "./plugins/chief-of-staff",
       "description": "Your AI chief of staff for real estate. Every morning it puts your day on your phone with the replies you owe drafted. After every conversation it writes the follow-up and puts your to-dos on your calendar. It knows your people and your brand. It drafts. You send."
+    },
+    {
+      "name": "reframe-realty",
+      "source": "./plugins/reframe-realty",
+      "description": "For the Reframe Realty team at Real. Adds the deal layer to your chief of staff: where every deal stands, the one-time setup when you go under contract, the five checkpoints with a client update at each, and the board. Reads reZEN through the reZEN reader. Drafts only, never sends."
     }
   ]
 }

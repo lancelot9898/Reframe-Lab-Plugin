@@ -38,6 +38,7 @@ My People has these columns, in this order:
 | Birthday | Month and day. The year only if it's given |
 | Home anniversary | The closing date of the home they bought or sold with the agent |
 | Property address | The home that goes with the home anniversary |
+| Budget or price | For a buyer, the budget they gave. For a seller, the price the home is expected to bring. From the agent's own words, a meeting note or memory, never from a portal or a public record |
 | Last contact | The date of the last email, call or meeting the CRM or file shows |
 | Tags | The CRM's tags, as they are |
 | Rate notes | yes, only when they asked to hear when rates move |
@@ -48,6 +49,7 @@ How to fill them:
 
 - **Leave a cell blank rather than guess.** A blank Type or Stage is fine. A wrong one sends the wrong note.
 - **Home anniversary** comes from a field such as close date, closing date, purchase date or home anniversary. Never work it out from public records or a sale you found online.
+- **Budget or price** is a number the client or the agent said: a buyer's budget, a seller's expected price. One number, no range unless they gave one. Blank rather than a guess; a wrong number makes the pipeline lie about its own weight. When a stage is buyer, seller or preparing to list and the cell is blank, say so under Check, because the board (the deals skill) needs a number on every active line.
 - **Rate notes** is yes only when the CRM, a tag, a note or the agent says they asked. In an attended run, if there are paused buyers and none say yes, ask once: "Which of your paused buyers asked you to tell them when rates move?"
 - **Last rate note** comes from memory, where the rates skill keeps it, and from the last My People sheet.
 - **Don't bring over a CRM's free-text notes field.** Notes hold things that don't belong in a list. What matters in them is already in memory and the client's folder.

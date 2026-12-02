@@ -20,7 +20,7 @@ Keep it short. Never send anything. Never invent anything.
 
 - **reZEN:** `rezen_transactions` for the open transactions and the active listings. For each open sale or lease closing in the next 45 days, `rezen_transaction` for the dates and `rezen_checklist` with `onlyOpen` true for the required count. Skip referral transactions unless the agent asks. Never pass `includeMoney`.
 - **Deal files:** the newest "Deal," file in each client folder, for stage, promises and the last next step.
-- **My People:** the Google Sheet "My People" in My Brain/People. Rows with Type client and a Stage of buyer, seller, under contract, or any stage the agent uses. Read the Last contact column.
+- **My People:** the Google Sheet "My People" in My Brain/People. Rows with Type client and a Stage of buyer, seller, under contract, or any stage the agent uses. Read the Last contact and Budget or price columns.
 - **Memory:** every client with an active search, a listing in preparation or a deal, and every budget or expected price the agent has given.
 - **Calendar:** events in the next 30 days that name a client or an address.
 
@@ -43,7 +43,7 @@ Each client sits in exactly one stage. Use the physical definitions; nothing her
 
 Past clients, paused buyers and anyone with no stated intent stay off the board.
 
-**Every line carries a number.** A buyer's budget or a seller's expected price, from memory, My People or the deal file. If there's none, write "$[NEEDS REVIEW]" and keep the line; never leave it at zero and never make one up.
+**Every line carries a number.** A buyer's budget or a seller's expected price, from the Budget or price column in My People, memory or the deal file. If there's none, write "$[NEEDS REVIEW]" and keep the line; never leave it at zero and never make one up.
 
 ## 4. Health, for everything under contract and every listing
 

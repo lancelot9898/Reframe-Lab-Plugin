@@ -5,6 +5,8 @@ description: The one-time setup when a real estate agent goes under contract, fo
 
 # Under contract: set the deal up once
 
+This is checkpoint 2 of 5 on the flight plan (see the checkpoint skill). Running this skill runs that checkpoint: the accepted-offer quality check, pre-filled from the evidence, and the client's what-happens-next email, which is the client's checkpoint update. When you finish, mark checkpoint 2 passed in memory the way the checkpoint skill does, or list what's still open if it isn't.
+
 A contract just got accepted. The agent wants three things in the next ten minutes: the deadlines where they can see them, the client told what happens next, and the TC handed the file. You do all three from what reZEN already holds, ask once for anything it doesn't, and never send.
 
 They're real estate agents, mostly not technical. Keep it short. Never send anything. Never invent anything.
@@ -67,15 +69,20 @@ If Google Drive is connected:
 3. Put in it: The deal (address, side, type, price, stage "under contract", closing date). Key dates (every one, with its source: reZEN, the agent, or blank). Open on the contract (from `rezen_checklist` with `onlyOpen` true: every required item not accepted, with its due date). Who's on it (names and roles). Promised (nothing yet, or what the agent said). Next step. Gaps.
 4. Never write commission, splits, payouts, account numbers, loan figures, access codes, or anything about anyone's health or family.
 
+## 6a. The accepted-offer check
+
+Run the checkpoint skill's checkpoint 2 items against what you now know, marking each Done, Open or Can't tell. Put the result in your reply under "Checkpoint 2, accepted offer", Can't tell first (at most two questions), then Open, then Done, each with its role. If everything is Done, save "checkpoint 2 passed [date]" to memory; otherwise save the opens and tell the agent to say "passed" when they're done.
+
 ## 7. Memory
 
-Save, each as its own short line naming the client: the address and side; "under contract, accepted [date], closing [date]"; each key date; the TC, lender, title and other agent by name. Don't save money or the drafts.
+Save, each as its own short line naming the client: the address and side; "under contract, accepted [date], closing [date]"; each key date; the TC, lender, title and other agent by name; checkpoint 2 passed or what's open. Don't save money or the drafts.
 
 ## 8. What you tell them
 
 Under about 150 words, phone-friendly:
 
 Set up: [address], [side], closing [date].
+Checkpoint 2: [passed, or N items open and N to answer].
 On your calendar: [N] dates, from [first] to [last].
 Drafted: the client's what-happens-next email, and the handoff to [TC name]. In your drafts.
 Deal file: saved in My Brain/Clients/[Client].

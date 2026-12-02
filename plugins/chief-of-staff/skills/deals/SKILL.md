@@ -61,10 +61,12 @@ Under about 400 words for a solo agent. These headings, in this order. Leave out
 At most three lines, the most consequential first: a late item, a date in the next 2 days with something open, a promise due.
 
 **UNDER CONTRACT**
-- [Client], [address], [buyer or listing side]. Closes [date], [N] days. Next: [what, date]. Open on the contract: [N] required. [Late, Watch, or On track.]
+- [Client], [address], [buyer or listing side]. Closes [date], [N] days. Checkpoint [N] of 5. Next: [what, date]. Open on the contract: [N] required. [Late, Watch, or On track.]
 
 **ACTIVE LISTINGS**
-- [Address], listed [date], [N] days. Next: [what, date]. [Late, Watch, or On track.]
+- [Address], listed [date], [N] days. Checkpoint 1 [passed or not run]. Next: [what, date]. [Late, Watch, or On track.]
+
+A deal sitting at a checkpoint it hasn't run (closing inside 5 business days with checkpoint 3 not passed, for example) is Watch at least, and the NEEDS YOU line says "checkpoint [client]".
 
 **SEARCHING / PREPARING TO LIST**
 - [Client], $[budget or price]. Last touch [date]. Next: [what].

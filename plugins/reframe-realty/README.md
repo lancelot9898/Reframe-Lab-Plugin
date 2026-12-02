@@ -24,6 +24,8 @@ If you haven't run `/setup` yet, do that first. It takes 45 minutes and it is ho
 
 Your morning message tells you when a deal has reached a checkpoint and when a required contract item is due. Your Monday report carries the board.
 
+**Want the board on a page?** Say "set up my deals board". It pins a page in your Claude sidebar, next to My Board: a card for every deal with its five checkpoint dots and a color for on track, watch or late, your active listings, everyone before contract with a dollar on every line, and the shape of your pipeline against 60 / 30 / 10. It updates whenever you say "deals" and with your Monday report. You don't edit it; you tell Claude.
+
 ## Where things show up
 
 - **Your phone:** the morning message, as a calendar alert, now with your deal dates and open contract items.
@@ -31,6 +33,7 @@ Your morning message tells you when a deal has reached a checkpoint and when a r
 - **Gmail drafts:** every client update, the TC handoff, the next email. Unsent until you send it.
 - **Your calendar:** the contract deadlines, the closing week, next year's check-in.
 - **Google Drive, My Brain/Clients:** a dated deal file for each deal, and the client's one-page flight plan if you want them to have one.
+- **Your sidebar:** the Deals board, if you set it up.
 
 ## What it will and won't do
 

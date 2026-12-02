@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* The deals board. One column on a phone, two on a laptop. Needs you first, then every deal under contract as a card with its five checkpoint dots and a health stripe, then active listings, then the pipeline before contract in the three physical stages with a dollar on every line, then the shape against 60 / 30 / 10. Read-only: the agent talks to Claude, the page shows. */
+:root{
+  --paper:#F2F4F6; --surface:#FFFFFF; --ink:#1B2733; --muted:#5A6672; --line:#D7DDE3;
+  --accent:#C4461A; --accent-ink:#FFFFFF; --accent-soft:#FBE7DE;
+  --win:#1C7442; --win-soft:#E1F2E7; --warn:#8A4B00; --warn-soft:#FDEFD7;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10161C; --surface:#18212A; --ink:#E9EDF1; --muted:#9EA9B4; --line:#2B3640;
+    --accent:#F2784A; --accent-ink:#1A0E08; --accent-soft:#3A2016;
+    --win:#6FD39A; --win-soft:#16301F; --warn:#F2B866; --warn-soft:#352612;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10161C; --surface:#18212A; --ink:#E9EDF1; --muted:#9EA9B4; --line:#2B3640;
+  --accent:#F2784A; --accent-ink:#1A0E08; --accent-soft:#3A2016;
+  --win:#6FD39A; --win-soft:#16301F; --warn:#F2B866; --warn-soft:#352612;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 72px;display:flex;flex-direction:column;gap:28px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;flex-direction:column;gap:6px}
+h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,42px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:0;color:var(--muted);font-size:16px;max-width:58ch}
+.banner{background:var(--warn-soft);color:var(--warn);padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
+.status{font-size:14px;color:var(--muted)}
+.status:empty{display:none}
+
+section{display:flex;flex-direction:column;gap:12px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+h2{margin:0;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.01em}
+.hint{margin:0;color:var(--muted);font-size:14.5px}
+.count{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* needs you */
+.needs{background:var(--accent-soft);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.needs h2{color:var(--accent)}
+.needs ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:600}
+
+/* deal cards */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }
+.deal{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--win);border-radius:12px;padding:14px 16px 14px 16px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.deal.watch{border-left-color:var(--warn)}
+.deal.late{border-left-color:var(--accent)}
+.eyebrow{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .flag{color:var(--win)}
+.deal.watch .eyebrow .flag{color:var(--warn)}
+.deal.late .eyebrow .flag{color:var(--accent)}
+.ttl{margin:0;font-family:var(--display);font-weight:700;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.who{margin:0;font-size:15px;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.facts b{color:var(--ink);font-weight:600}
+.facts .late{color:var(--accent);font-weight:600}
+.next{margin:0;font-size:15px}
+.next b{font-weight:600}
+.open{align-self:flex-start;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.open.none{background:var(--win-soft);color:var(--win)}
+
+/* checkpoints */
+.cps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.cps .lbl{font-size:12.5px;color:var(--muted);margin-right:4px}
+.cp{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:44px}
+.cp i{display:block;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:transparent}
+.cp.on i{background:var(--win);border-color:var(--win)}
+.cp.due i{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.cp span{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.1}
+.cp.on span{color:var(--ink)}
+.cp.due span{color:var(--accent);font-weight:700}
+
+/* pipeline rows */
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.row .name{font-weight:600;font-size:15.5px;overflow-wrap:anywhere}
+.row .money{font-family:var(--display);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.row .money.missing{color:var(--accent);font-size:13px;font-weight:600}
+.row .small{grid-column:1 / -1;font-size:13.5px;color:var(--muted)}
+.empty{color:var(--muted);font-size:15px;padding:14px 16px;border:1.5px dashed var(--line);border-radius:10px}
+
+/* shape */
+.shape{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bar{display:flex;flex-direction:column;gap:6px}
+.bar .n{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.bar .t{font-size:13.5px;color:var(--muted)}
+.bar .track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;position:relative}
+.bar .fill{height:100%;background:var(--ink);border-radius:4px}
+.bar .target{position:absolute;top:-3px;width:2px;height:14px;background:var(--accent)}
+.shape p{margin:0;font-size:14.5px;color:var(--muted)}
+
+.agent{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 -4px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:560px){ .bar .n{font-size:32px} .bars{gap:8px} .cps .lbl{flex-basis:100%;margin-right:0} .cp{min-width:0;flex:1 1 0} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Deals</h1>
+    <p class="sub">Every deal, where it stands, and what's next. Claude keeps it current when you say "deals" or on your Monday report.</p>
+  </header>
+
+  <div id="sample" class="banner" hidden>This is a sample board. The clients on it are made up.</div>
+  <div id="banner" class="banner" hidden></div>
+  <div id="status" class="status" role="status"></div>
+
+  <section id="needsSec" hidden aria-labelledby="needsH">
+    <div class="needs"><h2 id="needsH">Needs you</h2><ol id="needsList"></ol></div>
+  </section>
+
+  <section aria-labelledby="ucH">
+    <div class="head"><h2 id="ucH">Under contract</h2><span class="count" id="ucCount"></span></div>
+    <div id="ucList"></div>
+  </section>
+
+  <section id="listSec" aria-labelledby="listH">
+    <div class="head"><h2 id="listH">Active listings</h2><span class="count" id="listCount"></span></div>
+    <div id="listList"></div>
+  </section>
+
+  <section id="searchSec" aria-labelledby="searchH">
+    <div class="head"><h2 id="searchH">Searching, or preparing to list</h2><p class="hint">In your car, or getting the home ready.</p></div>
+    <div class="rows" id="searchList"></div>
+  </section>
+
+  <section id="nurtureSec" aria-labelledby="nurtureH">
+    <div class="head"><h2 id="nurtureH">Nurturing</h2><p class="hint">On a collection, or selling inside three months.</p></div>
+    <div class="rows" id="nurtureList"></div>
+  </section>
+
+  <section id="initialSec" aria-labelledby="initialH">
+    <div class="head"><h2 id="initialH">Initial contact</h2><p class="hint">Said they'll move sometime in the next twelve months.</p></div>
+    <div class="rows" id="initialList"></div>
+  </section>
+
+  <section aria-labelledby="shapeH">
+    <div class="shape">
+      <div class="head"><h2 id="shapeH">The shape</h2><p class="hint">Against 60 / 30 / 10</p></div>
+      <div class="bars" id="bars"></div>
+      <p id="shapeNote"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span id="runLine">Say "deals" in Claude and this page updates. Say "deal" and a name for the full page on any one of them.</span>
+    <span>Read-only. Nothing here sends anything, and nothing here writes to reZEN.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CP_NAMES=["Launch","Offer","Pre-close","Closed","Yearly"];
+  var CP_LONG=["Before launch or the search","Accepted offer","Before closing","After closing","Yearly check-in"];
+  var deals=[], meta=null, db=null, loaded=false;
+
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
+  function parse(iso){ if(!iso) return null; var t=Date.parse(String(iso).length===10?iso+"T12:00:00":iso); return isNaN(t)?null:new Date(t); }
+  function shortDate(iso){ var d=parse(iso); return d?d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}):""; }
+  function daysFrom(iso){ var d=parse(iso); if(!d) return null; var a=new Date(); a.setHours(12,0,0,0); var b=new Date(d); b.setHours(12,0,0,0); return Math.round((b-a)/86400000); }
+  function money(n){ if(n==null||n==="") return null; var v=Number(n); if(isNaN(v)) return String(n); return "$"+Math.round(v).toLocaleString(); }
+  function setStatus(t){ $("status").textContent=t||""; }
+  function active(){ return deals.filter(function(d){ return d.active!==false; }); }
+  function stage(d){ return d.stage||"initial"; }
+  function health(d){ return d.health==="late"?"late":(d.health==="watch"?"watch":"ok"); }
+  function sideWord(d){ return d.side==="buyer"?"Buyer side":(d.side==="listing"?"Listing side":(d.side==="both"?"Both sides":"")); }
+  function byClosing(a,b){ var ha={late:0,watch:1,ok:2}; var h=ha[health(a)]-ha[health(b)]; if(h) return h; return String(a.closing||a.nextDate||"9999").localeCompare(String(b.closing||b.nextDate||"9999")); }
+  function byTouch(a,b){ return String(a.lastTouch||"0000").localeCompare(String(b.lastTouch||"0000")); }
+
+  function dots(d){
+    var w=el("div","cps"); w.appendChild(el("span","lbl","Checkpoints"));
+    var passed=Number(d.checkpoint||0), due=Number(d.checkpointDue||0);
+    for(var i=1;i<=5;i++){
+      var c=el("div","cp"+(i<=passed?" on":"")+(i===due&&i>passed?" due":""));
+      c.title=CP_LONG[i-1]+(i<=passed?": passed":(i===due?": due now, say 'checkpoint'":""));
+      c.appendChild(el("i")); c.appendChild(el("span",null,CP_NAMES[i-1]));
+      w.appendChild(c);
+    }
+    return w;
+  }
+
+  function dealCard(d){
+    var k=el("article","deal "+health(d));
+    var eb=el("div","eyebrow");
+    eb.appendChild(el("span",null,d.phase||(stage(d)==="listing"?"On the market":"Under contract")));
+    eb.appendChild(el("span","flag",health(d)==="late"?"Late":(health(d)==="watch"?"Watch":"On track")));
+    k.appendChild(eb);
+    k.appendChild(el("h3","ttl",d.title||d.address||"Untitled"));
+    var who=[d.client,sideWord(d),d.type==="lease"?"Lease":null].filter(Boolean).join(" · ");
+    if(who) k.appendChild(el("p","who",who));
+    var f=el("div","facts");
+    if(stage(d)==="listing"){
+      if(d.listed){ var dl=daysFrom(d.listed); f.appendChild(el("span",null,"Listed "+shortDate(d.listed)+(dl!=null?", "+Math.abs(dl)+" days":""))); }
+      if(d.price!=null) f.appendChild(el("span",null,"List "+money(d.price)));
+    } else {
+      if(d.closing){ var n=daysFrom(d.closing); var s=el("span"); s.appendChild(el("b",null,"Closes "+shortDate(d.closing))); if(n!=null){ s.appendChild(document.createTextNode(n<0?", "+(-n)+" days ago":(n===0?", today":", in "+n+" days"))); if(n<0) s.className="late"; } f.appendChild(s); }
+      if(d.price!=null) f.appendChild(el("span",null,money(d.price)));
+    }
+    k.appendChild(f);
+    if(d.nextWhat){ var nx=el("p","next"); nx.appendChild(el("b",null,"Next: ")); nx.appendChild(document.createTextNode(d.nextWhat+(d.nextDate?", "+shortDate(d.nextDate):""))); var nd=daysFrom(d.nextDate); if(nd!=null&&nd<0){ nx.appendChild(document.createTextNode(" ")); nx.appendChild(el("span","late","(late)")); } k.appendChild(nx); }
+    if(d.openRequired!=null && stage(d)!=="listing"){ var o=Number(d.openRequired); k.appendChild(el("span","open"+(o===0?" none":""),o===0?"Contract checklist complete":o+" required item"+(o===1?"":"s")+" open on the contract")); }
+    k.appendChild(dots(d));
+    if(d.notes) k.appendChild(el("p","who",d.notes));
+    return k;
+  }
+
+  function pipeRow(d){
+    var r=el("div","row");
+    r.appendChild(el("div","name",(d.client||d.title||"Someone")+(d.side?(" · "+(d.side==="buyer"?"buyer":"seller")):"")));
+    var m=money(d.price);
+    var mv=el("div","money"+(m?"":" missing"),m||"$ needs a number");
+    r.appendChild(mv);
+    var bits=[]; if(d.lastTouch){ var t=daysFrom(d.lastTouch); bits.push("Last touch "+shortDate(d.lastTouch)+(t!=null&&t<-30?", "+(-t)+" days":"")); } if(d.nextWhat) bits.push("Next: "+d.nextWhat+(d.nextDate?", "+shortDate(d.nextDate):"")); if(d.address) bits.push(d.address);
+    if(bits.length) r.appendChild(el("div","small",bits.join(" · ")));
+    return r;
+  }
+
+  function fillCards(id,countId,list,emptyText){
+    var host=$(id); host.textContent="";
+    if(countId) $(countId).textContent=list.length?list.length+(list.length===1?" deal":" deals"):"";
+    if(!list.length){ host.appendChild(el("div","empty",emptyText)); return; }
+    var team=meta&&meta.team===true;
+    if(team){
+      var groups={}; list.forEach(function(d){ var a=d.agent||"Unassigned"; (groups[a]=groups[a]||[]).push(d); });
+      Object.keys(groups).sort().forEach(function(a){ host.appendChild(el("div","agent",a)); var g=el("div","grid"); groups[a].forEach(function(d){ g.appendChild(dealCard(d)); }); host.appendChild(g); });
+    } else {
+      var g=el("div","grid"); list.forEach(function(d){ g.appendChild(dealCard(d)); }); host.appendChild(g);
+    }
+  }
+  function fillRows(secId,listId,list){
+    var sec=$(secId), host=$(listId); host.textContent="";
+    sec.hidden=!list.length; list.forEach(function(d){ host.appendChild(pipeRow(d)); });
+  }
+
+  function shape(sInit,sNurt,sSearch){
+    var total=sInit+sNurt+sSearch, host=$("bars"); host.textContent="";
+    var rows=[["Initial contact",sInit,60],["Nurturing",sNurt,30],["Searching / preparing",sSearch,10]];
+    rows.forEach(function(r){
+      var b=el("div","bar"); b.appendChild(el("div","n",String(r[1])));
+      var pct=total?Math.round(r[1]/total*100):0;
+      b.appendChild(el("div","t",r[0]+(total?" · "+pct+"%":"")+" · target "+r[2]+"%"));
+      var tr=el("div","track"); var fl=el("div","fill"); fl.style.width=Math.min(100,pct)+"%"; tr.appendChild(fl); var tg=el("div","target"); tg.style.left="calc("+r[2]+"% - 1px)"; tr.appendChild(tg); b.appendChild(tr);
+      host.appendChild(b);
+    });
+    var note=$("shapeNote");
+    if(meta&&meta.shapeNote) note.textContent=meta.shapeNote;
+    else if(!total) note.textContent=loaded?"Nobody before contract yet. Say 'deals' after your next consult and this fills in.":"";
+    else { var pi=Math.round(sInit/total*100); note.textContent=pi<45?"Thin at the top. Next spring comes from the initial-contact column, and it is short.":(pi>75?"Heavy at the top. Time to move a few into conversation.":"The shape is about right. Keep the top column fed."); }
+  }
+
+  function render(){
+    var a=active();
+    var uc=a.filter(function(d){return stage(d)==="under-contract";}).sort(byClosing);
+    var ls=a.filter(function(d){return stage(d)==="listing";}).sort(byClosing);
+    var se=a.filter(function(d){return stage(d)==="searching"||stage(d)==="preparing";}).sort(byTouch);
+    var nu=a.filter(function(d){return stage(d)==="nurturing";}).sort(byTouch);
+    var ini=a.filter(function(d){return stage(d)==="initial";}).sort(byTouch);
+
+    var needs=(meta&&Array.isArray(meta.needsYou))?meta.needsYou.slice(0,3):[];
+    if(!needs.length){ uc.concat(ls).filter(function(d){return health(d)==="late";}).slice(0,3).forEach(function(d){ needs.push((d.title||d.address)+": late. Say 'deal "+(d.client||d.title)+"'."); }); }
+    $("needsSec").hidden=!needs.length; var nl=$("needsList"); nl.textContent=""; needs.forEach(function(t){ nl.appendChild(el("li",null,String(t))); });
+
+    fillCards("ucList","ucCount",uc,!loaded?"Loading your deals.":(deals.length?"Nothing under contract right now.":"Your board fills itself. Say \"deals\" in Claude and it reads reZEN, your email and your calendar."));
+    $("listSec").hidden=loaded&&!ls.length; fillCards("listList","listCount",ls,"No active listings.");
+    fillRows("searchSec","searchList",se); fillRows("nurtureSec","nurtureList",nu); fillRows("initialSec","initialList",ini);
+    shape(ini.length,nu.length,se.length);
+
+    $("sample").hidden=!(meta&&meta.sample===true);
+    var b=$("banner"), last=meta&&meta.lastRun?parse(meta.lastRun):null;
+    if(last && (Date.now()-last.getTime())>10*86400000){ b.hidden=false; b.textContent="Claude hasn't updated this since "+shortDate(meta.lastRun)+". Say \"deals\" in Claude to refresh it."; } else b.hidden=true;
+    if(last){ $("runLine").textContent="Claude last updated this "+last.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+"."+(meta.note?" "+meta.note:"")+" Say \"deal\" and a name for the full page on any one."; }
+  }
+
+  render();
+
+  if(!window.claude || typeof window.claude.use!=="function"){ loaded=true; setStatus("Open this page in Claude to see your deals."); render(); return; }
+  var timer=setTimeout(function(){ setStatus("Can't reach your deals yet. They fill in once the connection is back."); },10000);
+  window.claude.use("db").then(function(d){
+    if(!d){ clearTimeout(timer); loaded=true; setStatus("Your deals aren't available in this view. Open it from your Claude sidebar."); render(); return; }
+    db=d;
+    db.collection("deals").onSnapshot(function(snap){
+      deals=snap.docs.map(function(x){ return Object.assign({id:x.id},x.data()); });
+      loaded=true; clearTimeout(timer); setStatus(""); render();
+    },function(e){ clearTimeout(timer); loaded=true; setStatus("Your deals stopped updating. Reload the page to reconnect."); render(); });
+    db.doc("meta/board").onSnapshot(function(s){ meta=s.exists?s.data():null; render(); },function(){});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: deals
-description: The board, for a real estate agent's chief of staff. Every active buyer, seller and listing on one page, in the agent's stages: under contract by phase with days to close, the next date and a health flag; active listings; then pre-contract clients in the three physical stages (searching or preparing to list, nurturing, initial contact) with a dollar on every line and the 60/30/10 read. Built from the open transactions in reZEN, the deal files in Google Drive, My People, memory and the calendar. For a team leader, "deals team" shows the team's deals by agent. Use when the agent says "what's on my board", "where do all my deals stand", "what's closing this month", "what's under contract", "show me my pipeline", "how many buyers do I have", "what's late", "deals team", or types /deals. Read-only. Never sends.
+description: The board, for a real estate agent's chief of staff, as a page in chat and as a pinned Deals board in their Claude sidebar. Every active buyer, seller and listing on one page, in the agent's stages: under contract by phase with days to close, the next date and a health flag; active listings; then pre-contract clients in the three physical stages (searching or preparing to list, nurturing, initial contact) with a dollar on every line and the 60/30/10 read. Built from the open transactions in reZEN, the deal files in Google Drive, My People, memory and the calendar. For a team leader, "deals team" shows the team's deals by agent. Use when the agent says "what's on my board", "where do all my deals stand", "what's closing this month", "what's under contract", "show me my pipeline", "how many buyers do I have", "what's late", "deals team", "set up my deals board", "my deals board", "where's my deals board", "update my deals board", or types /deals. Read-only. Never sends.
 ---
 
 # Deals: the board
@@ -98,6 +98,8 @@ If `rezen_me` has no team, say so and give the solo board.
 
 ## 7. Save it
 
+If memory has "My Deals board", update the page (Your deals board, below) on every run.
+
 Only when they ask ("save my board", "file this"), or on a Monday run from the monday skill: create a Google Doc "YYYY-MM-DD Deals" in My Brain/Deals, with the board as written. Create only. Never edit or delete an earlier one.
 
 Save to memory any stage change you learned (for example, a buyer who moved from nurturing to searching), as one short line naming the client. Don't save the board itself.
@@ -105,6 +107,82 @@ Save to memory any stage change you learned (for example, a buyer who moved from
 ## 8. End
 
 In an attended run, end with one line: "Say 'deal' and a name for the full page on any of these." If a client has no dollar, add: "Give me a budget or price for [names] and the shape will be honest."
+
+## Your deals board, the pinned page
+
+The board above is text. For the team, the same board lives as a page pinned in their Claude sidebar, so they can glance at it the way they glance at My Board: a card per deal with its five checkpoint dots and a health stripe, the active listings, the three pre-contract stages with a dollar on every line, and the shape against 60 / 30 / 10. It is read-only. They talk to Claude; the page shows.
+
+### How you reach it
+
+Its link is in memory, saved as "My Deals board: [link]". You read and write it with the ArtifactData tool (in some versions, the Artifact tool's read_db and write_db), passing that link as the url.
+
+- Collection `deals`: one document per deal or client on the board.
+- Collection `meta`, document `board`: `lastRun`, `note`, `needsYou` (up to three lines), `shapeNote` (one line), `team` (true for the team leader's board), `sample`.
+
+If memory has no "My Deals board" link, there's no page. Give the board in chat as usual and, once, offer: "Want this pinned in your sidebar? Say 'set up my deals board'." If memory says "My Deals board: off", don't offer.
+
+If you can't reach it (the tool isn't there, or a read fails twice), give the board in chat and say in one line: "I couldn't reach your deals board." Never hold up the board for the page.
+
+### A deal document
+
+| Field | What goes in it |
+|---|---|
+| key | `client|street`, lower case with hyphens, such as `johnsons|381-south-ames`. How you tell a deal you already have from a new one. |
+| title | The street address, short: "381 South Ames". For a pre-contract client with no address, their name. |
+| address | The full address, or empty. |
+| client | The client's name, spelled the way the agent spells it. |
+| side | `buyer`, `listing`, `both`, or empty. |
+| type | `sale`, `lease`, `listing`, or `referral`. |
+| stage | `under-contract`, `listing`, `searching`, `preparing`, `nurturing`, `initial`, or `closed`. |
+| phase | For a deal under contract, the phase in plain words: "Inspections", "Title and financing", "Getting to closing". Empty otherwise. |
+| price | A number: contract price, list price, a buyer's budget or a seller's expected price. Null when there is none; never a guess. |
+| closing | `YYYY-MM-DD`, or null. |
+| listed | `YYYY-MM-DD` for a listing, or null. |
+| nextWhat, nextDate | The next step in a few words, and its date or null. |
+| openRequired | The count of required checklist items not accepted, from `rezen_checklist`, or null. |
+| checkpoint | 0 to 5: the last checkpoint passed, from memory. |
+| checkpointDue | 1 to 5 when a checkpoint has landed and not been run, else 0. |
+| health | `late`, `watch` or `ok`, by the rules in step 4. |
+| lastTouch | `YYYY-MM-DD` of the last email, text, meeting or showing, or null. |
+| agent | The agent's name, for the team board. Empty on a solo board. |
+| notes | One short line, or empty. Never money, account numbers or anything private. |
+| active | true while it belongs on the board. Set false when a deal closes or a client drops off; never delete. |
+| lastEditBy, updatedAt | `Claude` and the time. Set both on every write. |
+
+New ids: `d` plus today's date and a number, such as `d20261202-01`.
+
+### Set it up
+
+Only in a chat they're in. Never in a scheduled run.
+
+1. **Already have one?** If memory has "My Deals board", give them the link, say it's pinned in the left sidebar, and stop. If they want to start over, make a new one and save its link in place of the old one.
+2. **Publish the page.** Copy dealboard.html from this skill's folder into your working folder, byte for byte. Never change it. Publish that copy with the Artifact tool:
+   - icon: `board`
+   - description: "Every deal, where it stands, and what's next."
+   - capabilities, exactly: `{"db":{"rules":[{"path":"","read":"admin","write":"owner"}]},"user":{}}`
+   - pin: true, so it's pinned in their sidebar.
+
+   If there's no Artifact tool, or the publish is refused, stop and say: "Your Claude account can't make the deals board yet. Tell Lance." Don't build a substitute.
+3. **Save to memory:** "My Deals board: [link]. Set up [date]."
+4. **First fill.** Build the board (steps 1 to 5 above) and write it to the page (Update the page, below), with the meta note "First fill."
+5. **Tell them,** in a few short lines: "Your deals board is pinned in the left sidebar in Claude. It updates whenever you say 'deals', and with your Monday report. The dots on each card are the five checkpoints; a red ring means one is due. Say 'deal' and a name for the full page on any of them."
+
+### Update the page
+
+Every time you build the board, attended or in the Monday report, and memory has a "My Deals board" link:
+
+1. List every document in `deals` (page through if there are more than one page) and get `meta/board`. Keep each document's version for the writes.
+2. For every line on the board you just built, make its key and find its document. Update it if it exists (same key), otherwise add it. Set every field in the table; set `active` true.
+3. Every document in `deals` with `active` true that is not on the board you just built gets `active` false, with `notes` "Closed [date]" or "Off the board [date]". Never delete.
+4. Write `meta/board`: `lastRun` now; `note` one short line, such as "9 under contract, 5 listings, 12 before contract"; `needsYou` the NEEDS YOU lines, at most three; `shapeNote` THE SHAPE's one line; `team` true only for `deals team`. Create it the first time.
+5. Send the writes as one batch (up to 50 a batch), each pinned with if_version to the version you read. If a write fails on version, read that document again and redo it.
+6. In your reply, one line at the end: "Your deals board is updated."
+
+The page never changes a document. Only you write to it, so there are no conflicts to resolve except your own runs crossing.
+
+### What the page never holds
+
+Commission, splits, payouts, account numbers, loan figures, access codes, anyone's health or family details, and anything from a family or personal text thread. A deal's `notes` is one plain line about the deal.
 
 ## When the Monday report calls this skill
 
@@ -115,4 +193,5 @@ The monday skill may include the board under its own headings. Build it the same
 - Read only in reZEN. Nothing here creates, changes, sends or signs anything there.
 - Never send anything. Never create, change or answer a calendar event.
 - Never invent a client, a date, a number or a stage. [NEEDS REVIEW] where something is missing.
-- Plain words. Never say MCP, API or tool call to the agent. Call it "the reZEN reader".
+- Plain words. Never say MCP, API, database or artifact to the agent. Call it "the reZEN reader" and "your deals board".
+- The deals board page is read-only for the agent. Never give them a page that lets them edit a deal; they tell you, and you write it.

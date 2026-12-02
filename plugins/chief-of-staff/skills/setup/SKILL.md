@@ -15,6 +15,7 @@ It takes about 45 minutes, in week 1 of the program.
 2. One block for Instructions for Claude, in their words, under about 1,500 characters. You can't edit that box yourself, so they paste it in.
 3. If Google Drive is connected, a dated copy of the interview in My Brain/Backups.
 4. A test in a new chat: "Who am I, and what's your job?"
+5. If they use ShowingTime, their showings on their calendar, so the morning message and the deal skills can see them.
 
 ## Before the first question
 
@@ -193,6 +194,16 @@ End with this, close to word for word:
 A good answer is about them and their business: who they serve, the people they work with, and the thing it catches for them. If something's wrong or missing, they can say so in that chat ("Remember that...") or fix it in Settings > Your Claude > Manage.
 
 Then name the next step in one line: "Next we load your brand and your people, then schedule tomorrow's morning message."
+
+## Your showings on your calendar
+
+Five minutes, after the test, and only if they use ShowingTime (or another showing service with a calendar link). Nothing in Claude can read a showing service directly, but a showing on their calendar is something every job here reads. Give one step, then wait for done.
+
+1. "Open ShowingTime on the web, click your name or Profile, then Calendar Sync." They choose confirmed appointments only, so cancelled requests stay off the calendar, and copy the link it shows (it starts with webcal or https).
+2. **Google Calendar:** "Open calendar.google.com. On the left, beside Other calendars, click the plus, then From URL. Paste the link and click Add calendar." **Outlook:** "In Outlook on the web, click Add calendar, then Subscribe from web. Paste the link, name it Showings, and click Import."
+3. Tell them: showings can take up to 12 hours to appear, and new ones land on their own. Nothing else to do.
+
+Save to memory: "Showings are on [Google / Outlook] calendar from ShowingTime." If they use Aligned Showings, BrokerBay or another service, ask it for a calendar link the same way; if it has none, the showing emails still work and the deal skills read those.
 
 ## If memory won't save
 

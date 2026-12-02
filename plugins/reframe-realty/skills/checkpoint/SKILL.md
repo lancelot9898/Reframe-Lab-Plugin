@@ -130,6 +130,8 @@ Done: [count]. Open: [count]. Can't tell: [count].
 
 Then: "Say 'passed' when the opens are done and I'll mark checkpoint [N] passed."
 
+One more line, only at these two, and only on the agent's page: at checkpoint 3, "Closing week: eat, sleep, phone off at nine." At checkpoint 4, "The file is done. Take the afternoon." Nothing of the kind on any other checkpoint; the pace skill owns the rest. Skip both if memory says "Pace: off".
+
 Order the lines: Can't tell first, then Open, then Done. At most two questions in a run; if more than two items are Can't tell, ask the two most consequential and list the rest as Open.
 
 ## 6. The client's update

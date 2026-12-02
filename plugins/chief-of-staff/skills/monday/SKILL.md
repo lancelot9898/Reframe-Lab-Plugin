@@ -41,7 +41,7 @@ The week is today, Monday, through Sunday. Use the time zone on their calendar f
 2. **Waiting on you:** the people from step 3, oldest first, with a few words on what they asked.
 3. **Gone quiet:** active clients with no email either way, no meeting and no new note in their folder in My Brain/Clients for 14 days or more. Check email and calendar for each one, because My People's Last contact can be a month old. Show at most five, the longest quiet first, each with the last thing you know about where they stand. Don't draft to them. Offer it instead: "Say 'draft a check-in to [name]' and I'll write one."
 4. **Your listings:** filled in by step 6.
-4a. **Your deals:** from the board, when the deals skill is installed: the UNDER CONTRACT and ACTIVE LISTINGS lines, anything Late first, then THE SHAPE line.
+4a. **Your deals:** from the board, when the deals skill is installed: the UNDER CONTRACT and ACTIVE LISTINGS lines, anything Late first, then THE SHAPE line, then the pace line the pace skill gives for the Monday report (busy, quiet or steady), when that skill is installed and memory doesn't say "Pace: off".
 5. **Dates this week:** birthdays and home anniversaries from My People and from memory, Monday through Sunday. A date the agent told you in plain words counts the same as a row in the sheet.
 
 ## 5. Notes for this week's dates
@@ -78,6 +78,7 @@ YOUR DEALS
 - [the board's UNDER CONTRACT lines, Late first, each with its checkpoint and health]
 - [the board's ACTIVE LISTINGS lines]
 - [THE SHAPE line: counts against 60 / 30 / 10]
+- [Pace: busy, quiet or steady, with its one line]
 
 WAITING ON YOU
 - [name]: [what they asked]. [Reply drafted. / No draft yet.]

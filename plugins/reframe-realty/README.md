@@ -26,6 +26,10 @@ Your morning message tells you when a deal has reached a checkpoint and when a r
 
 **Want the board on a page?** Say "set up my deals board". It pins a page in your Claude sidebar, next to My Board: a card for every deal with its five checkpoint dots and a color for on track, watch or late, your active listings, everyone before contract with a dollar on every line, and the shape of your pipeline against 60 / 30 / 10. It updates whenever you say "deals" and with your Monday report. You don't edit it; you tell Claude.
 
+## It looks after you too
+
+The same pace that fills your board changes what Claude asks of you. On a busy stretch, three or more in contract or a closing stacked on a late item, your morning message adds one line: thirty minutes with nothing in it, lunch sitting down, phone face down at nine. Say "block it" and the break goes on your calendar like a showing. On a quiet stretch, it puts one person you closed with in the last six months in front of you each day, with a short note already written, asking how they are and nothing else. Not whether they need anything. Just how they're doing. One line a day at most, and "stop the pace lines" turns it off.
+
 ## Where things show up
 
 - **Your phone:** the morning message, as a calendar alert, now with your deal dates and open contract items.

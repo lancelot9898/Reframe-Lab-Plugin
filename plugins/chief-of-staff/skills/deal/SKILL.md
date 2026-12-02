@@ -69,6 +69,9 @@ Under about 350 words, so it reads on a phone. These headings, short lines under
 **The deal**
 [Address]. [Buyer side or listing side], [sale, lease or referral]. [Stage]. Closing [date], [N] days away. reZEN: [lifecycle state in plain words, such as "paperwork sent for commission review"].
 
+**Flight plan**
+Checkpoint [N] of 5 passed [date]. Next: [checkpoint name], [when it lands]. From memory and the deal file; see the checkpoint skill. If a checkpoint has landed and not been run, say so here: "Checkpoint 3 is due: closing is 5 business days out. Say 'checkpoint [client]'."
+
 **Key dates**
 - [date] [what], [done, open or late]
 - the next three, nearest first, plus anything late
@@ -120,7 +123,7 @@ If any key date isn't on their calendar, also offer: "Want the dates on your cal
 
 1. Find My Brain/Clients/[Client Name]. Create the client folder if it isn't there.
 2. Create a new Google Doc named "YYYY-MM-DD Deal, [address]", today's date. Create only. Never edit, move or delete an earlier one; the dated copies are the record of what you knew and when.
-3. Put in it, in this order: The deal. Key dates (all of them, not just three). Open on the contract (every required item not accepted, with due dates). Promised. Overdue. Who's on it (names and roles). Steps marked done this run, with the evidence for each. Questions asked and answers given. Next step. Gaps.
+3. Put in it, in this order: The deal. Flight plan (each of the five checkpoints, passed or not, with its date). Key dates (all of them, not just three). Open on the contract (every required item not accepted, with due dates). Promised. Overdue. Who's on it (names and roles). Steps marked done this run, with the evidence for each. Questions asked and answers given. Next step. Gaps.
 4. Never write commission, splits, payouts, account numbers, loan figures, access codes, or anything about anyone's health or family into it.
 
 **Memory.** Save what still matters next week, each as its own short line naming the client: the address and side, the stage, the closing date and the other key dates, the TC, lender, title and other agent by name. Update a line when it changes. Don't save the page, the questions, or any money.

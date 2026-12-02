@@ -31,6 +31,7 @@ Everything else arrives on a schedule or starts when you ask in plain words.
 - /meeting turns a voice note, a transcript or a recording into a follow-up draft, reminders on your calendar, and a note in the client's folder.
 - /client and a name, such as /client Bob Johnson, shows everything Claude knows about that client on one page. Say "prep me for my 2:00" and it makes the prep page for that appointment.
 - /deal and a client or an address, such as /deal 381 South Ames, shows where that deal stands: the dates, what's still open on the contract, what was promised, and the next step. /deals is the whole board. Both read reZEN when the reZEN reader is installed (Real agents, below).
+- /checkpoint and a client runs the flight plan's quality check at one of five moments (before launch or the search, accepted offer, before closing, after closing, the yearly check-in), pre-filled from the evidence, and drafts the client's plain update on where things stand. Your morning message tells you when a deal has reached one.
 
 ## What arrives on its own
 
@@ -43,7 +44,7 @@ Everything else arrives on a schedule or starts when you ask in plain words.
 
 - **Week 1, it learns you:** setup (the interview), brand (your brand kit), people (My People, from your CRM or an export), today (your morning message).
 - **Week 2, your day:** meeting (after every conversation, from a voice note or Plaud, Zoom, Fathom, Granola, Otter or Fireflies), client (one page on anyone, and prep pages), backup (a monthly copy of what Claude remembers).
-- **Week 3, your people, your listings and your deals:** monday (the Monday report), seller-update (the Monday letter to each seller), rates (notes to paused buyers when rates move), market (a market report when you need one), compass (the weekly Compass check, for Compass agents), texts (your text messages, on a Mac, through the text export in tools/text-export), board (My Board, pinned in your Claude sidebar: five things in Now at most, filled and cleared every weekday morning, with the Friday scoreboard), under-contract (the ten-minute setup when a contract is accepted: dates on your calendar, the client's what-happens-next email and the TC handoff drafted, the deal file started), deal (where one deal stands), deals (the board).
+- **Week 3, your people, your listings and your deals:** monday (the Monday report), seller-update (the Monday letter to each seller), rates (notes to paused buyers when rates move), market (a market report when you need one), compass (the weekly Compass check, for Compass agents), texts (your text messages, on a Mac, through the text export in tools/text-export), board (My Board, pinned in your Claude sidebar: five things in Now at most, filled and cleared every weekday morning, with the Friday scoreboard), under-contract (the ten-minute setup when a contract is accepted, which is also checkpoint 2: dates on your calendar, the client's what-happens-next email and the TC handoff drafted, the deal file started), deal (where one deal stands), deals (the board), checkpoint (the flight plan's five checkpoints, a short quality check and a client update at each).
 - **Week 4, your marketing:** marketing (the monthly review, posts and newsletter), cma (a CMA), inspection (the inspection response).
 
 ## For Real agents: the reZEN reader

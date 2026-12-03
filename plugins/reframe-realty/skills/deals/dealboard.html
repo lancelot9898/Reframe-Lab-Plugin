@@ -104,13 +104,14 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:20px;letter-spa
 .stretch[open] summary .tog::after{content:"Hide"}
 .sbody{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
 .step .mk{display:flex;align-items:center;justify-content:center;width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid var(--line);font-size:12px;font-weight:700;font-style:normal;color:var(--surface);background:transparent}
 .step.m-done .mk{background:var(--win);border-color:var(--win)}
 .step.m-cant .mk{background:var(--warn);border-color:var(--warn)}
 .step.m-done{color:var(--muted)}
 .step .who{font-size:12.5px;color:var(--muted)}
 .step .due{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px}
+.step .due.when{white-space:normal;max-width:45%;text-align:right}
 .step.m-cant .due{color:var(--warn);font-weight:600}
 .step.late .due{color:var(--accent);font-weight:600}
 .more,.marked{margin:0;font-size:13px;color:var(--muted)}
@@ -253,7 +254,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     mid.appendChild(document.createTextNode(String(st.what||"")));
     var who=[st.owner,st.role].filter(Boolean).join(" \u00b7 "); if(who) mid.appendChild(el("span","who"," \u00b7 "+who));
     li.appendChild(mid);
-    li.appendChild(el("span","due",dueWord(st,mark,n,late)));
+    li.appendChild(el("span","due"+(st.due?"":" when"),dueWord(st,mark,n,late)));
     return li;
   }
   function stretchBlock(d,withDots){
@@ -271,10 +272,10 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     var body=el("div","sbody"), name=d.client||d.title||"";
     if(withDots) body.appendChild(dots(d));
     if(steps.length){ var ul=el("ul","steps"); steps.forEach(function(st){ ul.appendChild(stepRow(st)); }); body.appendChild(ul); }
-    var more=Number(s.more||0); if(more>0) body.appendChild(el("p","more",more+" more in this stretch. Say \"deal "+name+"\" for all of them."));
+    var more=Number(s.more||0); if(more>0) body.appendChild(el("p","more",more+" more in this stretch; the rest are in the deal file."));
     if(s.hear){ var h=el("p","hear"); h.appendChild(el("span",null,"Their update: ")); h.appendChild(document.createTextNode(String(s.hear))); body.appendChild(h); }
     if(s.ask){ var a=el("p","ask"); a.appendChild(el("b",null,"Ask you: ")); a.appendChild(document.createTextNode(String(s.ask))); a.appendChild(el("span","how"," Tell Claude yes or no.")); body.appendChild(a); }
-    if(s.at){ var da=daysFrom(s.at); body.appendChild(el("p","marked","Marked "+(da===0?"today":shortDate(s.at))+" from what Claude could see."+(da!=null&&da<-7?" Say \"deal "+name+"\" to refresh it.":""))); }
+    if(s.at){ var da=daysFrom(s.at); body.appendChild(el("p","marked","Marked "+(da===0?"today":shortDate(s.at))+" from what Claude could see."+(da!=null&&da<-7?(name?" Say \"deal "+name+"\" to refresh it.":" Say \"deal\" and the name to refresh it."):""))); }
     det.appendChild(body); return det;
   }
 

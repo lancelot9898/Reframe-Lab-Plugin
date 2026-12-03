@@ -155,7 +155,7 @@ If you can't reach it (the tool isn't there, or a read fails twice), give the bo
 | nextWhat, nextDate | The next step in a few words, and its date or null. |
 | openRequired | The count of required checklist items not accepted, from `rezen_checklist`, or null. |
 | checkpoint | 0 to 5: the last checkpoint passed, from memory. |
-| checkpointDue | 1 to 5 when a checkpoint has landed and not been run, else 0. |
+| checkpointDue | 1 to 5 when a checkpoint has landed and not been passed, else 0. |
 | stretch | The steps between here and the next checkpoint, with their marks (The stretch, below). The deal, new-client, under-contract and checkpoint skills write it. A board run carries it as it is: never clear it, never rebuild it here. |
 | health | `late`, `watch` or `ok`, by the rules in step 4. |
 | lastTouch | `YYYY-MM-DD` of the last email, text, meeting or showing, or null. |
@@ -172,7 +172,7 @@ Every card and every pre-contract line opens into its stretch. It is one object 
 
 | Field | What goes in it |
 |---|---|
-| toward | 1 to 5: the checkpoint the stretch runs to. 1 before the agreement is signed; 2 from the signed agreement to the accepted offer; 3 under contract; 4 from closing day; 5 after checkpoint 4. |
+| toward | The next checkpoint the deal hasn't passed: `checkpoint` plus 1, 5 at most. |
 | leg | The step reference's own heading for where the deal is: "After the consultation", "Inspections", "On the market". |
 | at | `YYYY-MM-DD`, the day the steps were marked. |
 | steps | The steps in the current leg and the next, in the reference's order, at most 12. Each one: `what` (the step in a few words), `mark` (`done`, `open` or `cant`), `owner` (`you`, `assistant`, `TC` or `team lead`; `you` for everything when the agent is solo), `role` (`Consultant`, `Advisor`, `Advocate` or `Educator`), `due` (`YYYY-MM-DD`, or null), and `when` (plain words when there's no date yet, such as "after the consultation is booked" or "as the search runs"; empty when there's a date). |
@@ -200,16 +200,16 @@ Only in a chat they're in. Never in a scheduled run.
 
 ### Keep the page current
 
-The second line of dealboard.html in this skill's folder says which page it is: `<!-- deals board page N -->`. On every run that reaches the page, compare N with `meta/board`'s `page`. When `page` is missing or lower than N: publish the file, byte for byte, as a new version of the same page (the same link; the Artifact tool's publish against that link), then write `page` N into `meta/board` with the rest of the run's fields. A new version of the page changes nothing in the documents; every deal stays. If the publish is refused, carry on with the old page and say once: "Your deals board page needs a refresh I can't do from here. Tell Lance."
+The second line of dealboard.html in this skill's folder says which page it is: `<!-- deals board page N -->`. On a run in a chat they're in that reaches the page, compare N with `meta/board`'s `page`. When `page` is missing or lower than N: read the page for its current version, then publish the file, byte for byte, as a new version of the same page against that version (the same link, with the same icon, description and capabilities as Set it up), then write `page` N into `meta/board` with the rest of the run's fields. A new version of the page changes nothing in the documents; every deal stays. In a scheduled run (the Monday report), carry on with the old page and leave `page` as it is. If the publish is refused, carry on with the old page and say once: "Your deals board page needs a refresh I can't do from here. Tell Lance."
 
 ### Update the page
 
 Every time you build the board, attended or in the Monday report, and memory has a "My Deals board" link:
 
 1. List every document in `deals` (page through if there are more than one page) and get `meta/board`. Keep each document's version for the writes.
-2. For every line on the board you just built, make its key and find its document. Update it if it exists (same key), otherwise add it. Set every field in the table except `stretch`, which stays as it is (write the fields; never replace the whole document); set `active` true.
+2. For every line on the board you just built, make its key and find its document. Update it if it exists (same key), otherwise add it. Set every field in the table except `stretch`, which you carry over from the document you read (write the fields; never replace the document with one that drops it); set `active` true.
 3. Every document in `deals` with `active` true that is not on the board you just built gets `active` false, with `notes` "Closed [date]" or "Off the board [date]". Never delete.
-4. Write `meta/board`: `lastRun` now; `note` one short line, such as "9 under contract, 5 listings, 12 before contract"; `needsYou` the NEEDS YOU lines, at most three; `shapeNote` THE SHAPE's one line; `pace` as `{level, line, at}` from step 4a (for steady, `line` empty); `team` true only for `deals team`; `page` as Keep the page current says. Create it the first time.
+4. Write `meta/board`: `lastRun` now; `note` one short line, such as "9 under contract, 5 listings, 12 before contract"; `needsYou` the NEEDS YOU lines, at most three; `shapeNote` THE SHAPE's one line; `pace` as `{level, line, at}` from step 4a (for steady, `line` empty); `team` true only for `deals team`; `page` the number now published: N after a publish this run, otherwise the number you read. Create it the first time.
 5. Send the writes as one batch (up to 50 a batch), each pinned with if_version to the version you read. If a write fails on version, read that document again and redo it.
 6. In your reply, one line at the end: "Your deals board is updated."
 

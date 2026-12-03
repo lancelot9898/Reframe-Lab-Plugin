@@ -77,7 +77,7 @@ Run the checkpoint skill's checkpoint 2 items against what you now know, marking
 
 Save, each as its own short line naming the client: the address and side; "under contract, accepted [date], closing [date]"; each key date; the TC, lender, title and other agent by name; checkpoint 2 passed or what's open. Don't save money or the drafts.
 
-**The card on the board.** If memory has "My Deals board: [link]", write this deal's card the way the deal skill does (The card on the board, in its step 7): stage `under-contract`, the closing date, `checkpoint` 2 and `checkpointDue` 0 if checkpoint 2 passed (otherwise `checkpointDue` 2), and `stretch` toward checkpoint 3 built from the contract dates: the reference's first under-contract leg and the next, every step `open` unless the evidence shows it done, with `hear` the opening line of the what-happens-next email. If the page can't be reached, say so in one line and carry on.
+**The card on the board.** If memory has "My Deals board: [link]", write this deal's card the way the deal skill does (The card on the board, in its step 7): stage `under-contract`, the closing date, `checkpoint` 2 and `checkpointDue` 0 if checkpoint 2 passed (otherwise `checkpointDue` 2), and `stretch` toward checkpoint 3 built from the contract dates, each step marked the way the deal skill marks them: seller side, the reference's Under contract leg, then Getting to closing; buyer side, Inspections, then Title, appraisal and financing, with the acceptance steps at the end of Making an offer (record the dates, share the contract, the earnest money) placed first in the leg. `hear` is the opening line of the what-happens-next email. If the page can't be reached, say so in one line and carry on.
 
 ## 8. What you tell them
 

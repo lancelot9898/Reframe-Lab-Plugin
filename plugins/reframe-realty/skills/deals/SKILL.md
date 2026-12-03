@@ -43,6 +43,8 @@ Each client sits in exactly one stage. Use the physical definitions; nothing her
 
 Past clients, paused buyers and anyone with no stated intent stay off the board.
 
+A client started with the new-client skill carries their stage and their next step from the newest "Deal," file in their folder; put that step in the line's Next. Move them up a stage only when the evidence above says so.
+
 **Every line carries a number.** A buyer's budget or a seller's expected price, from the Budget or price column in My People, memory or the deal file. If there's none, write "$[NEEDS REVIEW]" and keep the line; never leave it at zero and never make one up.
 
 ## 4. Health, for everything under contract and every listing
@@ -97,7 +99,7 @@ What you couldn't reach, clients with no dollar, and any two sources that disagr
 
 Rules for the board:
 
-- One line per client. Couples are one client, spelled the way the agent spells them.
+- One line per client. Couples are one client, spelled the way the agent spells them. A client who is selling and buying has two lines, one per side.
 - Dates from reZEN first, the deal file second, memory third. Name a conflict under Gaps.
 - Never put commission, splits or payouts on the board.
 - Referral transactions appear only as a count under Gaps ("3 referrals open in reZEN"), unless asked.
@@ -139,7 +141,7 @@ If you can't reach it (the tool isn't there, or a read fails twice), give the bo
 
 | Field | What goes in it |
 |---|---|
-| key | `client|street`, lower case with hyphens, such as `johnsons|381-south-ames`. How you tell a deal you already have from a new one. |
+| key | `client|street`, lower case with hyphens, such as `johnsons|381-south-ames`; `client|buyer` for a buyer with no address yet, such as `parkers|buyer`; `client|seller` for a seller whose address you don't have. How you tell a deal you already have from a new one. |
 | title | The street address, short: "381 South Ames". For a pre-contract client with no address, their name. |
 | address | The full address, or empty. |
 | client | The client's name, spelled the way the agent spells it. |

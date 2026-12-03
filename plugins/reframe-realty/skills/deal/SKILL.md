@@ -21,8 +21,8 @@ They're real estate agents, mostly not technical. Keep it short. Never send anyt
 
 Take the client's name or the address from the request. Then:
 
-1. With the reZEN reader, call `rezen_transactions`. Match on the address, or on a person's name among the deal's people (`rezen_transaction` for the ones that might fit). If two deals fit, ask which. If none fits, the deal may not be in reZEN yet: say so in one line and carry on from the deal file and email.
-2. In Google Drive, find My Brain/Clients/[Client Name]. The newest file whose name starts with "Deal," is the deal file. Use the folder named exactly My Brain; if more than one is named that, ask which.
+1. With the reZEN reader, call `rezen_transactions`. Match on the address, or on a person's name among the deal's people (`rezen_transaction` for the ones that might fit). If two deals fit, ask which. If none fits, the deal may not be in reZEN yet: say so in one line and carry on from the deal file and email. If there's no deal file either, this is a new client: say "Say 'new buyer' or 'new seller' and their name and I'll start the file." and stop.
+2. In Google Drive, find My Brain/Clients/[Client Name]. The newest file whose name contains "Deal," is the deal file (they're named "YYYY-MM-DD Deal, ..."). Use the folder named exactly My Brain; if more than one is named that, ask which.
 3. Spell the client's name the way the agent does.
 
 ## 3. Gather
@@ -39,7 +39,7 @@ Read only. Change nothing in reZEN, email or the calendar.
 
 ## 4. Work out where it stands
 
-**The phase** comes from the dates and the evidence, not from a status field. Before a signed listing agreement or buyer agreement it is pre-contract. After acceptance, use the reference's phases: under contract, inspections, title and financing, contingencies, getting to closing, closing day, after closing. reZEN's lifecycle state (NEW, NEEDS_COMMISSION_VALIDATION, COMMISSION_DOCUMENT_SENT, CLOSED, TERMINATION_REQUESTED) tells you where the paperwork is, not where the deal is.
+**The phase** comes from the dates and the evidence, not from a status field. Before a signed listing agreement or buyer agreement it is pre-contract, in one of the reference's first legs (First conversation, the consultation, After the consultation, the agreement, and for a seller the prep legs up to launch); the newest deal file, started by the new-client skill, names the leg and the start and consultation dates the due rules count from. After acceptance, use the reference's phases: under contract, inspections, title and financing, contingencies, getting to closing, closing day, after closing. reZEN's lifecycle state (NEW, NEEDS_COMMISSION_VALIDATION, COMMISSION_DOCUMENT_SENT, CLOSED, TERMINATION_REQUESTED) tells you where the paperwork is, not where the deal is.
 
 **Every step in the current phase and the next one gets one of three marks**, from evidence:
 

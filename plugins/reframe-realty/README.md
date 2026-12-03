@@ -1,6 +1,6 @@
 # Reframe Realty: the deal layer
 
-For the Reframe Realty team at Real, on top of the Chief of Staff you already have. It adds four commands and one connection, and your chief of staff starts knowing where every deal stands.
+For the Reframe Realty team at Real, on top of the Chief of Staff you already have. It adds five commands and one connection, and your chief of staff starts knowing where every deal stands.
 
 Nothing here sends anything, and nothing here writes to reZEN. It reads, it drafts, you send.
 
@@ -15,8 +15,9 @@ You already added the Reframe Lab marketplace in week one of the class. Now:
 
 If you haven't run `/setup` yet, do that first. It takes 45 minutes and it is how Claude knows who you are.
 
-## The four commands
+## The five commands
 
+- **`/new-client`**, or just "new buyer, the Parkers, up to 640 in Golden". The day you meet someone who wants to buy or sell. Their file is started, they're on your people list and your board with a dollar on the line, and the first stretch of the workflow has dates: the reply, the consultation, the agreement. You see one leg at a time, never the whole list, and it asks you at most two yes-or-no questions.
 - **`/under-contract`** and the address, the day a contract is accepted. Ten minutes: every deadline on your calendar with a reminder two days before, the client's what-happens-next email and the handoff to your TC drafted, the deal file started. It is also checkpoint 2.
 - **`/deal`** and a client or an address. Where that deal stands on one page: the stage, the next three dates, what's still open on the contract, what was promised and by whom, what's overdue, the next step. It asks you at most two yes-or-no questions for things that leave no trail, like the sign.
 - **`/deals`**. The board. Everything under contract with its checkpoint and health, your active listings, then everyone before contract in the three stages, with a dollar on every line.
@@ -36,7 +37,7 @@ The same pace that fills your board changes what Claude asks of you. On a busy s
 - **Chat:** the one-page answers to `/deal`, `/deals` and `/checkpoint`.
 - **Gmail drafts:** every client update, the TC handoff, the next email. Unsent until you send it.
 - **Your calendar:** the contract deadlines, the closing week, next year's check-in.
-- **Google Drive, My Brain/Clients:** a dated deal file for each deal, and the client's one-page flight plan if you want them to have one.
+- **Google Drive, My Brain/Clients:** a dated deal file for each deal, from the first conversation on, and the client's one-page flight plan if you want them to have one.
 - **Your sidebar:** the Deals board, if you set it up.
 
 ## What it will and won't do

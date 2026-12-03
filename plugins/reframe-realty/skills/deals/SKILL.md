@@ -124,14 +124,14 @@ In an attended run, end with one line: "Say 'deal' and a name for the full page 
 
 ## Your deals board, the pinned page
 
-The board above is text. For the team, the same board lives as a page pinned in their Claude sidebar, so they can glance at it the way they glance at My Board: a card per deal with its five checkpoint dots and a health stripe, the active listings, the three pre-contract stages with a dollar on every line, and the shape against 60 / 30 / 10. It is read-only. They talk to Claude; the page shows.
+The board above is text. For the team, the same board lives as a page pinned in their Claude sidebar, so they can glance at it the way they glance at My Board: a card per deal with its five checkpoint dots and a health stripe, the active listings, the three pre-contract stages with a dollar on every line, and the shape against 60 / 30 / 10. Every card and every pre-contract line opens into its stretch: the steps between where the deal is and the next checkpoint, each marked done, open or can't tell from the evidence, with one yes-or-no question when a step left no trail. It is read-only. They talk to Claude; the page shows.
 
 ### How you reach it
 
 Its link is in memory, saved as "My Deals board: [link]". You read and write it with the ArtifactData tool (in some versions, the Artifact tool's read_db and write_db), passing that link as the url.
 
 - Collection `deals`: one document per deal or client on the board.
-- Collection `meta`, document `board`: `lastRun`, `note`, `needsYou` (up to three lines), `shapeNote` (one line), `pace` (`{level, line, at}`, from the pace skill), `team` (true for the team leader's board), `sample`.
+- Collection `meta`, document `board`: `lastRun`, `note`, `needsYou` (up to three lines), `shapeNote` (one line), `pace` (`{level, line, at}`, from the pace skill), `team` (true for the team leader's board), `sample`, `page` (which version of the page is published; Keep the page current, below).
 
 If memory has no "My Deals board" link, there's no page. Give the board in chat as usual and, once, offer: "Want this pinned in your sidebar? Say 'set up my deals board'." If memory says "My Deals board: off", don't offer.
 
@@ -156,6 +156,7 @@ If you can't reach it (the tool isn't there, or a read fails twice), give the bo
 | openRequired | The count of required checklist items not accepted, from `rezen_checklist`, or null. |
 | checkpoint | 0 to 5: the last checkpoint passed, from memory. |
 | checkpointDue | 1 to 5 when a checkpoint has landed and not been run, else 0. |
+| stretch | The steps between here and the next checkpoint, with their marks (The stretch, below). The deal, new-client, under-contract and checkpoint skills write it. A board run carries it as it is: never clear it, never rebuild it here. |
 | health | `late`, `watch` or `ok`, by the rules in step 4. |
 | lastTouch | `YYYY-MM-DD` of the last email, text, meeting or showing, or null. |
 | agent | The agent's name, for the team board. Empty on a solo board. |
@@ -164,6 +165,22 @@ If you can't reach it (the tool isn't there, or a read fails twice), give the bo
 | lastEditBy, updatedAt | `Claude` and the time. Set both on every write. |
 
 New ids: `d` plus today's date and a number, such as `d20261202-01`.
+
+### The stretch
+
+Every card and every pre-contract line opens into its stretch. It is one object on the deal document:
+
+| Field | What goes in it |
+|---|---|
+| toward | 1 to 5: the checkpoint the stretch runs to. 1 before the agreement is signed; 2 from the signed agreement to the accepted offer; 3 under contract; 4 from closing day; 5 after checkpoint 4. |
+| leg | The step reference's own heading for where the deal is: "After the consultation", "Inspections", "On the market". |
+| at | `YYYY-MM-DD`, the day the steps were marked. |
+| steps | The steps in the current leg and the next, in the reference's order, at most 12. Each one: `what` (the step in a few words), `mark` (`done`, `open` or `cant`), `owner` (`you`, `assistant`, `TC` or `team lead`; `you` for everything when the agent is solo), `role` (`Consultant`, `Advisor`, `Advocate` or `Educator`), `due` (`YYYY-MM-DD`, or null), and `when` (plain words when there's no date yet, such as "after the consultation is booked" or "as the search runs"; empty when there's a date). |
+| more | How many steps of the stretch were left out to stay at 12, or 0. Keep the current leg whole and cut the next leg's farthest steps. |
+| ask | The one yes-or-no question for the most consequential step marked `cant`, or empty. |
+| hear | The opening line of the latest client update drafted for this deal (the checkpoint skill's "Where we are" line, or the under-contract skill's what-happens-next email), or empty. Never a step that didn't happen. |
+
+Who writes it: the new-client skill when a client starts, the deal skill on every run, the under-contract skill at the contract, and the checkpoint skill when it runs or passes a checkpoint. Every mark comes from evidence, the way the deal skill reads it; nobody ticks a box. A board run carries the stretch as it finds it.
 
 ### Set it up
 
@@ -178,17 +195,21 @@ Only in a chat they're in. Never in a scheduled run.
 
    If there's no Artifact tool, or the publish is refused, stop and say: "Your Claude account can't make the deals board yet. Tell Lance." Don't build a substitute.
 3. **Save to memory:** "My Deals board: [link]. Set up [date]."
-4. **First fill.** Build the board (steps 1 to 5 above) and write it to the page (Update the page, below), with the meta note "First fill."
-5. **Tell them,** in a few short lines: "Your deals board is pinned in the left sidebar in Claude. It updates whenever you say 'deals', and with your Monday report. The dots on each card are the five checkpoints; a red ring means one is due. Say 'deal' and a name for the full page on any of them."
+4. **First fill.** Build the board (steps 1 to 5 above) and write it to the page (Update the page, below), with the meta note "First fill." and `page` set to the number on the file's second line (Keep the page current, below).
+5. **Tell them,** in a few short lines: "Your deals board is pinned in the left sidebar in Claude. It updates whenever you say 'deals', and with your Monday report. The dots on each card are the five checkpoints; a red ring means one is due. Open any deal on it for the stretch: the steps to the next checkpoint, marked from what I can see. Say 'deal' and a name for the full page on any of them."
+
+### Keep the page current
+
+The second line of dealboard.html in this skill's folder says which page it is: `<!-- deals board page N -->`. On every run that reaches the page, compare N with `meta/board`'s `page`. When `page` is missing or lower than N: publish the file, byte for byte, as a new version of the same page (the same link; the Artifact tool's publish against that link), then write `page` N into `meta/board` with the rest of the run's fields. A new version of the page changes nothing in the documents; every deal stays. If the publish is refused, carry on with the old page and say once: "Your deals board page needs a refresh I can't do from here. Tell Lance."
 
 ### Update the page
 
 Every time you build the board, attended or in the Monday report, and memory has a "My Deals board" link:
 
 1. List every document in `deals` (page through if there are more than one page) and get `meta/board`. Keep each document's version for the writes.
-2. For every line on the board you just built, make its key and find its document. Update it if it exists (same key), otherwise add it. Set every field in the table; set `active` true.
+2. For every line on the board you just built, make its key and find its document. Update it if it exists (same key), otherwise add it. Set every field in the table except `stretch`, which stays as it is (write the fields; never replace the whole document); set `active` true.
 3. Every document in `deals` with `active` true that is not on the board you just built gets `active` false, with `notes` "Closed [date]" or "Off the board [date]". Never delete.
-4. Write `meta/board`: `lastRun` now; `note` one short line, such as "9 under contract, 5 listings, 12 before contract"; `needsYou` the NEEDS YOU lines, at most three; `shapeNote` THE SHAPE's one line; `pace` as `{level, line, at}` from step 4a (for steady, `line` empty); `team` true only for `deals team`. Create it the first time.
+4. Write `meta/board`: `lastRun` now; `note` one short line, such as "9 under contract, 5 listings, 12 before contract"; `needsYou` the NEEDS YOU lines, at most three; `shapeNote` THE SHAPE's one line; `pace` as `{level, line, at}` from step 4a (for steady, `line` empty); `team` true only for `deals team`; `page` as Keep the page current says. Create it the first time.
 5. Send the writes as one batch (up to 50 a batch), each pinned with if_version to the version you read. If a write fails on version, read that document again and redo it.
 6. In your reply, one line at the end: "Your deals board is updated."
 

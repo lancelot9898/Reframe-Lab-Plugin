@@ -1,6 +1,6 @@
 ---
 name: deal
-description: Where one deal stands, on one page, for a real estate agent's chief of staff. Reads the transaction in reZEN (dates, people on the file, the compliance checklist), the deal's own file in Google Drive, email, texts, the calendar and memory, works out which workflow steps are done, open or unknown from the evidence, then gives the stage, the next three dates, what is still open on the contract, what was promised and by whom, what is overdue, the next step, and at most two yes-or-no questions for steps that leave no trail. Saves a dated deal file and offers to draft the next email. Use when the agent says "where are we on the Johnsons", "where do we stand on 381 South Ames", "status on the Lakewood deal", "what's open on the contract", "what's left before closing", "what's still outstanding", "deal check", "how's the Smith closing going", "what does the TC still need", or types /deal followed by a client or an address. Read-only in reZEN. Drafts only. Never sends.
+description: Where one deal stands, on one page, for a real estate agent's chief of staff. Reads the transaction in reZEN (dates, people on the file, the compliance checklist), the deal's own file in Google Drive, email, texts, the calendar and memory, works out which workflow steps are done, open or unknown from the evidence, then gives the stage, the next three dates, what is still open on the contract, what was promised and by whom, what is overdue, the next step, and at most two yes-or-no questions for steps that leave no trail. Saves a dated deal file, puts the deal's stretch on the deals board, and offers to draft the next email. Use when the agent says "where are we on the Johnsons", "where do we stand on 381 South Ames", "status on the Lakewood deal", "what's open on the contract", "what's left before closing", "what's still outstanding", "deal check", "how's the Smith closing going", "what does the TC still need", or types /deal followed by a client or an address. Read-only in reZEN. Drafts only. Never sends.
 ---
 
 # Deal: where one deal stands
@@ -61,6 +61,8 @@ How each kind of step is usually proven:
 **Late** means the due date passed and nothing shows it was done. **A promise** is a line in sent mail or texts like "I'll send", "I'll get back to you", "by Friday"; a promise by them is the client, the other agent or the TC saying the same. A later message that shows it was kept closes it.
 
 Never mark a step done because it should have been. Never move a date because an email proposed one; a date changes when reZEN or a signed amendment says so, and until then you report both and flag it.
+
+**The stretch** is what the deals board shows for this deal: the steps in the current leg and the next, with their marks, in the reference's order, at most 12 (keep the current leg whole and cut the next leg's farthest steps, counting what you cut). Name the leg by the reference's heading. It runs toward the next checkpoint: 1 before the agreement is signed, 2 from the signed agreement to the accepted offer, 3 under contract, 4 from closing day, 5 after checkpoint 4. One question goes with it, the first of the page's Ask you. The owner is `you`, `assistant`, `TC` or `team lead` (`you` for everything when the agent is solo), and each step carries its role.
 
 ## 5. The page
 
@@ -129,6 +131,8 @@ If any key date isn't on their calendar, also offer: "Want the dates on your cal
 **Memory.** Save what still matters next week, each as its own short line naming the client: the address and side, the stage, the closing date and the other key dates, the TC, lender, title and other agent by name. Update a line when it changes. Don't save the page, the questions, or any money.
 
 **An answer to a question.** When the agent answers "yes, the sign is up", save it to memory as a dated fact ("Johnsons, 381 South Ames: sign installed, confirmed by you 2026-11-27") so you never ask again.
+
+**The card on the board.** If memory has "My Deals board: [link]": find this deal's document in the `deals` collection by its key (the deals skill's deal document table says how a key is made) and write to it, pinned to the version you read: `stage`, `phase`, `closing`, `nextWhat`, `nextDate`, `openRequired`, `checkpoint`, `checkpointDue`, `health` (by the deals skill's rules), `lastTouch`, `lastEditBy`, `updatedAt`, and `stretch` as the deals skill's The stretch says, with `at` today and `hear` as you found it. Write the fields; never replace the whole document, and leave every other field as it is. If there's no document, add one with every field in the table, `active` true. Leave `meta/board` alone; the deals skill owns it. If the page can't be reached, say so in one line and carry on; never hold up the page for the board.
 
 ## When the morning message calls this skill
 

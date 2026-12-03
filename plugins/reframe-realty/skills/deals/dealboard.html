@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- deals board page 2 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* The deals board. One column on a phone, two on a laptop. Needs you first, then every deal under contract as a card with its five checkpoint dots and a health stripe, then active listings, then the pipeline before contract in the three physical stages with a dollar on every line, then the shape against 60 / 30 / 10. Read-only: the agent talks to Claude, the page shows. */
+/* The deals board. One column on a phone, two on a laptop. Needs you first, then every deal under contract as a card with its five checkpoint dots and a health stripe, then active listings, then the pipeline before contract in the three physical stages with a dollar on every line, then the shape against 60 / 30 / 10. Every deal and client opens into its stretch: the steps between here and the next checkpoint, marked done, open or can't tell by Claude from the evidence. Read-only: the agent talks to Claude, the page shows. */
 :root{
   --paper:#F2F4F6; --surface:#FFFFFF; --ink:#1B2733; --muted:#5A6672; --line:#D7DDE3;
   --accent:#C4461A; --accent-ink:#FFFFFF; --accent-soft:#FBE7DE;
@@ -32,6 +33,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 72px;display:flex;flex-direction:column;gap:28px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -89,6 +91,35 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:20px;letter-spa
 .cp span{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.1}
 .cp.on span{color:var(--ink)}
 .cp.due span{color:var(--accent);font-weight:700}
+
+/* the stretch: the steps between here and the next checkpoint */
+.stretch{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;min-width:0}
+.row .stretch{grid-column:1 / -1;margin-top:2px}
+.stretch summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:14px;color:var(--muted)}
+.stretch summary::-webkit-details-marker{display:none}
+.stretch summary b{color:var(--ink);font-weight:600}
+.stretch summary .late{color:var(--accent);font-weight:600}
+.stretch summary .tog{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.stretch summary .tog::after{content:"Steps"}
+.stretch[open] summary .tog::after{content:"Hide"}
+.sbody{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.step .mk{display:flex;align-items:center;justify-content:center;width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid var(--line);font-size:12px;font-weight:700;font-style:normal;color:var(--surface);background:transparent}
+.step.m-done .mk{background:var(--win);border-color:var(--win)}
+.step.m-cant .mk{background:var(--warn);border-color:var(--warn)}
+.step.m-done{color:var(--muted)}
+.step .who{font-size:12.5px;color:var(--muted)}
+.step .due{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px}
+.step.m-cant .due{color:var(--warn);font-weight:600}
+.step.late .due{color:var(--accent);font-weight:600}
+.more,.marked{margin:0;font-size:13px;color:var(--muted)}
+.hear{margin:0;padding:10px 12px;background:var(--paper);border-radius:8px;font-size:14.5px}
+.hear span{color:var(--muted)}
+.ask{margin:0;font-size:14.5px}
+.ask b{font-weight:600}
+.ask .how{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* pipeline rows */
 .rows{display:flex;flex-direction:column;gap:8px}
@@ -166,6 +197,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 
   <footer>
     <span id="runLine">Say "deals" in Claude and this page updates. Say "deal" and a name for the full page on any one of them.</span>
+    <span>Each deal opens into its stretch: the steps between here and the next checkpoint, marked done, open or can't tell from what Claude could see.</span>
     <span>Read-only. Nothing here sends anything, and nothing here writes to reZEN.</span>
   </footer>
 </div>
@@ -203,6 +235,49 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     return w;
   }
 
+  function dueWord(st,mark,n,late){
+    if(st.due){
+      var d=parse(st.due); if(!d) return String(st.due);
+      var md=d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+      if(late) return "late, "+(n===-1?"yesterday":md);
+      return n===0?"today":(n===1?"tomorrow":(n>1&&n<7?d.toLocaleDateString(undefined,{weekday:"short"}):md));
+    }
+    return st.when?String(st.when):"";
+  }
+  function stepRow(st){
+    var mark=st.mark==="done"?"done":(st.mark==="cant"?"cant":"open");
+    var n=daysFrom(st.due), late=mark!=="done"&&n!=null&&n<0;
+    var li=el("li","step m-"+mark+(late?" late":""));
+    var ic=el("i","mk",mark==="done"?"\u2713":(mark==="cant"?"?":"")); ic.setAttribute("aria-hidden","true"); li.appendChild(ic);
+    var mid=el("div"); mid.appendChild(el("span","sr",mark==="done"?"Done: ":(mark==="cant"?"Can't tell: ":"Open: ")));
+    mid.appendChild(document.createTextNode(String(st.what||"")));
+    var who=[st.owner,st.role].filter(Boolean).join(" \u00b7 "); if(who) mid.appendChild(el("span","who"," \u00b7 "+who));
+    li.appendChild(mid);
+    li.appendChild(el("span","due",dueWord(st,mark,n,late)));
+    return li;
+  }
+  function stretchBlock(d,withDots){
+    var s=d.stretch; if(!s||typeof s!=="object") return null;
+    var steps=Array.isArray(s.steps)?s.steps.filter(function(x){ return x&&typeof x==="object"; }):[];
+    if(!steps.length&&!s.leg) return null;
+    var nDone=0,nOpen=0,nCant=0,nLate=0;
+    steps.forEach(function(st){ var m=st.mark==="done"?"done":(st.mark==="cant"?"cant":"open"); if(m==="done") nDone++; else if(m==="cant") nCant++; else nOpen++; var n=daysFrom(st.due); if(m!=="done"&&n!=null&&n<0) nLate++; });
+    var det=el("details","stretch"), sum=el("summary");
+    sum.appendChild(el("b",null,"This stretch"));
+    var bits=[]; if(s.leg) bits.push(String(s.leg)); if(s.toward) bits.push("toward checkpoint "+s.toward); if(bits.length) sum.appendChild(el("span",null,bits.join(" \u00b7 ")));
+    if(steps.length){ var c=[]; if(nDone) c.push(nDone+" done"); if(nOpen) c.push(nOpen+" open"); if(nCant) c.push(nCant+" to answer"); sum.appendChild(el("span",null,c.join(", "))); }
+    if(nLate) sum.appendChild(el("span","late",nLate+" late"));
+    sum.appendChild(el("span","tog")); det.appendChild(sum);
+    var body=el("div","sbody"), name=d.client||d.title||"";
+    if(withDots) body.appendChild(dots(d));
+    if(steps.length){ var ul=el("ul","steps"); steps.forEach(function(st){ ul.appendChild(stepRow(st)); }); body.appendChild(ul); }
+    var more=Number(s.more||0); if(more>0) body.appendChild(el("p","more",more+" more in this stretch. Say \"deal "+name+"\" for all of them."));
+    if(s.hear){ var h=el("p","hear"); h.appendChild(el("span",null,"Their update: ")); h.appendChild(document.createTextNode(String(s.hear))); body.appendChild(h); }
+    if(s.ask){ var a=el("p","ask"); a.appendChild(el("b",null,"Ask you: ")); a.appendChild(document.createTextNode(String(s.ask))); a.appendChild(el("span","how"," Tell Claude yes or no.")); body.appendChild(a); }
+    if(s.at){ var da=daysFrom(s.at); body.appendChild(el("p","marked","Marked "+(da===0?"today":shortDate(s.at))+" from what Claude could see."+(da!=null&&da<-7?" Say \"deal "+name+"\" to refresh it.":""))); }
+    det.appendChild(body); return det;
+  }
+
   function dealCard(d){
     var k=el("article","deal "+health(d));
     var eb=el("div","eyebrow");
@@ -224,6 +299,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     if(d.nextWhat){ var nx=el("p","next"); nx.appendChild(el("b",null,"Next: ")); nx.appendChild(document.createTextNode(d.nextWhat+(d.nextDate?", "+shortDate(d.nextDate):""))); var nd=daysFrom(d.nextDate); if(nd!=null&&nd<0){ nx.appendChild(document.createTextNode(" ")); nx.appendChild(el("span","late","(late)")); } k.appendChild(nx); }
     if(d.openRequired!=null && stage(d)!=="listing"){ var o=Number(d.openRequired); k.appendChild(el("span","open"+(o===0?" none":""),o===0?"Contract checklist complete":o+" required item"+(o===1?"":"s")+" open on the contract")); }
     k.appendChild(dots(d));
+    var sb=stretchBlock(d,false); if(sb) k.appendChild(sb);
     if(d.notes) k.appendChild(el("p","who",d.notes));
     return k;
   }
@@ -236,6 +312,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     r.appendChild(mv);
     var bits=[]; if(d.lastTouch){ var t=daysFrom(d.lastTouch); bits.push("Last touch "+shortDate(d.lastTouch)+(t!=null&&t<-30?", "+(-t)+" days":"")); } if(d.nextWhat) bits.push("Next: "+d.nextWhat+(d.nextDate?", "+shortDate(d.nextDate):"")); if(d.address) bits.push(d.address);
     if(bits.length) r.appendChild(el("div","small",bits.join(" · ")));
+    var sb=stretchBlock(d,true); if(sb) r.appendChild(sb);
     return r;
   }
 

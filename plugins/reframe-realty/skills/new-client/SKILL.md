@@ -93,6 +93,7 @@ If memory has "My Deals board: [link]": write one document to the `deals` collec
 - `stage`: `initial`, `nurturing`, `searching` or `preparing`, from step 3. `side`: `buyer` or `listing`. `type`: `sale` for a buyer, `listing` for a seller. `price`: the number, or null.
 - `nextWhat`: the Next step line from your page, in a few words. `nextDate`: its date, or null when it waits on a date you don't have.
 - `checkpoint` 0. `checkpointDue` 1 for a buyer whose agreement is signed, otherwise 0. `health` `ok`; before contract the board doesn't read health yet. `lastTouch`: the start date. `notes`: "Started [date]". `active` true.
+- `stretch`, as the deals skill's The stretch says: `toward` 1; `leg` the reference's heading for the leg they're in; `at` today; `steps` the current leg's and the next leg's steps from step 4, in the reference's order, each with its mark, owner, role and date (or `when` in plain words while the date waits on one you don't have), at most 12 with `more` for any left out; `ask` the first question under Ask you, or empty; `hear` empty.
 
 Leave `meta/board` alone; the deals skill owns it. If memory has no board link and doesn't say "My Deals board: off", say once at the end: "Want this on a board? Say 'set up my deals board'." If the page can't be reached, say so in one line and carry on; never hold up the start for the page.
 

@@ -17,7 +17,7 @@ Do this inside the morning message, the Monday report and every `/deals` run, fr
 
 - **U**: deals under contract (sales and leases, not referrals).
 - **C**: checkpoints that have landed and not been run.
-- **L**: late items: a key date passed with nothing showing it was done, a required contract item past due, a promise past due.
+- **L**: late items: a key date passed with nothing showing it was done, a required contract-stage item past due (the deals skill says which items count; closing papers wait for the closing date), a promise past due.
 - **A**: client appointments and showings today and in the next 7 days, from the calendar.
 - **N**: days since the last showing, consult or client appointment on the calendar.
 

@@ -29,7 +29,7 @@ Your morning message tells you when a deal has reached a checkpoint and when a r
 
 ## It looks after you too
 
-The same pace that fills your board changes what Claude asks of you. On a busy stretch, three or more in contract or a closing stacked on a late item, your morning message adds one line: thirty minutes with nothing in it, lunch sitting down, phone face down at nine. Say "block it" and the break goes on your calendar like a showing. On a quiet stretch, it puts one person you closed with in the last six months in front of you each day, with a short note already written, asking how they are and nothing else. Not whether they need anything. Just how they're doing. One line a day at most, and "stop the pace lines" turns it off.
+The same pace that fills your board changes what Claude asks of you. On a busy stretch, three or more in contract or two deals running late, your morning message adds one line: thirty minutes with nothing in it, lunch sitting down, phone face down at nine. Say "block it" and the break goes on your calendar like a showing. On a quiet stretch, it puts one person you closed with in the last six months in front of you each day, with a short note already written, asking how they are and nothing else. Not whether they need anything. Just how they're doing. One line a day at most, and "stop the pace lines" turns it off.
 
 ## Where things show up
 
@@ -45,7 +45,7 @@ The same pace that fills your board changes what Claude asks of you. On a busy s
 - It reads reZEN. It never creates, edits, sends or signs anything there.
 - It drafts. It never sends an email or a text.
 - It never shows a client a step that didn't happen.
-- It leaves commission figures out unless you ask, and never stores them.
+- Your board shows each deal's potential commission, before splits. Splits and payouts stay in reZEN, and commission never goes into your files or memory.
 - The first two weeks it will ask more than it should. Answer, and it stops asking the same thing.
 
 ## If something looks wrong

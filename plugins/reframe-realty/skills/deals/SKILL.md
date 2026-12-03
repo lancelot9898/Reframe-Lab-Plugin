@@ -53,6 +53,10 @@ Past clients, paused buyers and anyone with no stated intent stay off the board.
 
 Check a Late item against email and texts before you call it late. A sent email or a text that did the thing clears it.
 
+## 4a. Read the pace
+
+From the same counts, read the pace the way the pace skill says (busy, quiet or steady) and keep its day's line. It goes on the page and in the Monday report; the morning message carries it on its own run. Save the day's pace to memory as the pace skill says.
+
 ## 5. The board
 
 Under about 400 words for a solo agent. These headings, in this order. Leave out a heading with nothing under it, except the pipeline counts.
@@ -117,7 +121,7 @@ The board above is text. For the team, the same board lives as a page pinned in 
 Its link is in memory, saved as "My Deals board: [link]". You read and write it with the ArtifactData tool (in some versions, the Artifact tool's read_db and write_db), passing that link as the url.
 
 - Collection `deals`: one document per deal or client on the board.
-- Collection `meta`, document `board`: `lastRun`, `note`, `needsYou` (up to three lines), `shapeNote` (one line), `team` (true for the team leader's board), `sample`.
+- Collection `meta`, document `board`: `lastRun`, `note`, `needsYou` (up to three lines), `shapeNote` (one line), `pace` (`{level, line, at}`, from the pace skill), `team` (true for the team leader's board), `sample`.
 
 If memory has no "My Deals board" link, there's no page. Give the board in chat as usual and, once, offer: "Want this pinned in your sidebar? Say 'set up my deals board'." If memory says "My Deals board: off", don't offer.
 
@@ -174,7 +178,7 @@ Every time you build the board, attended or in the Monday report, and memory has
 1. List every document in `deals` (page through if there are more than one page) and get `meta/board`. Keep each document's version for the writes.
 2. For every line on the board you just built, make its key and find its document. Update it if it exists (same key), otherwise add it. Set every field in the table; set `active` true.
 3. Every document in `deals` with `active` true that is not on the board you just built gets `active` false, with `notes` "Closed [date]" or "Off the board [date]". Never delete.
-4. Write `meta/board`: `lastRun` now; `note` one short line, such as "9 under contract, 5 listings, 12 before contract"; `needsYou` the NEEDS YOU lines, at most three; `shapeNote` THE SHAPE's one line; `team` true only for `deals team`. Create it the first time.
+4. Write `meta/board`: `lastRun` now; `note` one short line, such as "9 under contract, 5 listings, 12 before contract"; `needsYou` the NEEDS YOU lines, at most three; `shapeNote` THE SHAPE's one line; `pace` as `{level, line, at}` from step 4a (for steady, `line` empty); `team` true only for `deals team`. Create it the first time.
 5. Send the writes as one batch (up to 50 a batch), each pinned with if_version to the version you read. If a write fails on version, read that document again and redo it.
 6. In your reply, one line at the end: "Your deals board is updated."
 

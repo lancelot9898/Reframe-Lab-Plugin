@@ -97,6 +97,10 @@ From My People, and from memory, find anyone whose home anniversary or birthday 
 - **A birthday note needs one real detail** from memory, a meeting note or a recent email, such as the trip they mentioned or the kitchen they were redoing. Without one, don't draft it. Under ALSO, write: "[Name]'s birthday is [day]. Tell me one thing you know about them and I'll draft it."
 - Every note carries one real detail and nothing invented. No market update, no request for a referral or a review, no "checking in". A few sentences, in their voice, signed the way they sign.
 
+### The pace, for the Reframe Realty team
+
+If the pace skill (Reframe Realty plugin) is installed and memory doesn't say "Pace: off", read the pace from what this run already has (deals under contract, checkpoints due, late items, the week's appointments) the way that skill says, save the day's pace to memory, and do what it says for the day: on a busy day one rest line under ALSO; on a quiet day one past-client check-in under ALSO with its draft (a copy-ready text after the message, or an email draft). At most one line a day from it. On a Friday in a busy week, the scoreboard ends with its Friday line. During a busy stretch, skip the gone-quiet offers and extra notes. Without the pace skill, skip this.
+
 ### Rate notes for paused buyers
 
 If My People or memory has paused buyers who asked to hear about rates, use the rates skill's morning check. It decides who, if anyone, gets a note today, and drafts it. Its notes go under ALSO, not in the five replies. If the rates skill isn't installed, skip this.

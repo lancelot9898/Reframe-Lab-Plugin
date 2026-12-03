@@ -88,6 +88,7 @@ Drafted: the client's what-happens-next email, and the handoff to [TC name]. In 
 Deal file: saved in My Brain/Clients/[Client].
 Still blank: [any dates with no value].
 Then one line: "Say 'deal [client]' any time for where it stands."
+Then, on its own line: "The next thirty days are the heavy ones. Put one evening a week with nothing in it on your calendar now. Say which and I'll add it." If they name an evening, create one weekly event "Evening off" on their own calendar, 6:00 to 9:00 PM that day, shown as busy, no guests, through the closing date, and say so. Skip the line if memory says "Pace: off".
 
 ## How drafts sound
 

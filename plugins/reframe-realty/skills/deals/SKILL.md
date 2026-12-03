@@ -49,11 +49,19 @@ A client started with the new-client skill carries their stage and their next st
 
 ## 4. Health, for everything under contract and every listing
 
-- **Late:** a key date passed and nothing shows it was done; a required checklist item is past its due date and not accepted; a promise by the agent is past due.
-- **Watch:** a required checklist item is due in the next 3 days and not accepted; a key date is in the next 3 days; a promise is due tomorrow; or there has been no email, text or calendar event on the deal in 14 days while under contract.
+- **Late:** a key date passed and nothing shows it was done; a required contract-stage checklist item (below) is past its due date and not accepted; a promise by the agent is past due.
+- **Watch:** a required contract-stage checklist item is due in the next 3 days and not accepted; a key date is in the next 3 days; a promise is due tomorrow; or there has been no email, text or calendar event on the deal in 14 days while under contract.
 - **On track:** none of the above.
 
 Check a Late item against email and texts before you call it late. A sent email or a text that did the thing clears it.
+
+**Which checklist items can be late.** reZEN gives every item on a checklist the same due date, closing papers included, so the date says when the file was opened, not when each paper is needed. Sort every required item that isn't accepted into one of three groups. Only the first can make a deal Late or Watch.
+
+1. **Contract-stage items.** Everything not in the next two groups: the disclosures, the informed consents, the contract and its addenda, the earnest money receipt, the lender letter, the buyer or listing agreement, the MLS printout for the current status. These keep reZEN's due date.
+2. **Closing papers.** Anything reZEN labels "Closing Docs", and anything whose name says final, closed, settlement statement, proof of payment, or closing instructions used for closing. Due on the closing date. Before then they never count; once the closing date passes with one still open, it's Late.
+3. **Items the contract dates.** Inspection objection and inspection resolution are due on the contract's inspection dates; if reZEN has no inspection date, they're open, not late. Notice to terminate and earnest money release count only on a file with termination requested.
+
+"Open on the contract" still counts every required item that isn't accepted. Only group 1, and group 2 after closing, count as late.
 
 ## 4a. Read the pace
 
@@ -67,7 +75,7 @@ Under about 400 words for a solo agent. These headings, in this order. Leave out
 At most three lines, the most consequential first: a late item, a date in the next 2 days with something open, a promise due.
 
 **UNDER CONTRACT**
-- [Client], [address], [buyer or listing side]. Closes [date], [N] days. Checkpoint [N] of 5. Next: [what, date]. Open on the contract: [N] required. [Late, Watch, or On track.]
+- [Client], [address], [buyer or listing side]. Closes [date], [N] days. Checkpoint [N] of 5. Next: [what, date]. Open on the contract: [N] required, [N] late. [Late, Watch, or On track.]
 
 **ACTIVE LISTINGS**
 - [Address], listed [date], [N] days. Checkpoint 1 [passed or not run]. Next: [what, date]. [Late, Watch, or On track.]

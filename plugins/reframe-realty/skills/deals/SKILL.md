@@ -1,6 +1,6 @@
 ---
 name: deals
-description: The board, for a real estate agent's chief of staff, as a page in chat and as a pinned Deals board in their Claude sidebar. Every active buyer, seller and listing on one page, in the agent's stages: under contract by phase with days to close, the next date and a health flag; active listings; then pre-contract clients in the three physical stages (searching or preparing to list, nurturing, initial contact) with a dollar on every line and the 60/30/10 read. Built from the open transactions in reZEN, the deal files in Google Drive, My People, memory and the calendar. For a team leader, "deals team" shows the team's deals by agent. Use when the agent says "what's on my board", "where do all my deals stand", "what's closing this month", "what's under contract", "show me my pipeline", "how many buyers do I have", "what's late", "deals team", "set up my deals board", "my deals board", "where's my deals board", "update my deals board", or types /deals. Read-only. Never sends.
+description: The board, for a real estate agent's chief of staff, as a page in chat and as a pinned Deals board in their Claude sidebar. Every active buyer, seller and listing on one page, in the agent's stages: under contract by phase with days to close, the next date, the potential GCI and a health flag; active listings with their potential GCI; then pre-contract clients in the three physical stages (searching or preparing to list, nurturing, initial contact) with a dollar on every line and the 60/30/10 read. Built from the open transactions in reZEN, the deal files in Google Drive, My People, memory and the calendar. For a team leader, "deals team" shows the team's deals by agent. Use when the agent says "what's on my board", "where do all my deals stand", "what's closing this month", "what's under contract", "show me my pipeline", "how many buyers do I have", "what's late", "deals team", "set up my deals board", "my deals board", "where's my deals board", "update my deals board", or types /deals. Read-only. Never sends.
 ---
 
 # Deals: the board
@@ -18,7 +18,7 @@ Keep it short. Never send anything. Never invent anything.
 
 ## 2. Read
 
-- **reZEN:** `rezen_transactions` for the open transactions and the active listings. For each open sale or lease closing in the next 45 days, `rezen_transaction` for the dates and `rezen_checklist` with `onlyOpen` true for the required count. Skip referral transactions unless the agent asks. Never pass `includeMoney`.
+- **reZEN:** `rezen_transactions` for the open transactions and the active listings. For each open sale or lease closing in the next 45 days, `rezen_transaction` for the dates and `rezen_checklist` with `onlyOpen` true for the required count. For every open sale or lease and every active listing, `rezen_transaction` with `includeMoney` true for the potential GCI (step 4b). Skip referral transactions unless the agent asks.
 - **Deal files:** the newest "Deal," file in each client folder, for stage, promises and the last next step.
 - **My People:** the Google Sheet "My People" in My Brain/People. Rows with Type client and a Stage of buyer, seller, under contract, or any stage the agent uses. Read the Last contact and Budget or price columns.
 - **Memory:** every client with an active search, a listing in preparation or a deal, and every budget or expected price the agent has given.
@@ -67,6 +67,12 @@ Check a Late item against email and texts before you call it late. A sent email 
 
 From the same counts, read the pace the way the pace skill says (busy, quiet or steady) and keep its day's line. It goes on the page and in the Monday report; the morning message carries it on its own run. Save the day's pace to memory as the pace skill says.
 
+## 4b. Potential GCI, for everything under contract and every listing
+
+The potential GCI is `money.grossCommission` from `rezen_transaction` with `includeMoney` true: the gross commission on the agent's side of the deal, before any split. On a listing it is the list price times the listing commission. Round it to the dollar. If reZEN has no gross commission on the file, write "GCI $[NEEDS REVIEW]"; never work one out from a rate you assumed.
+
+Keep that one number and nothing else from the money section. Splits, net payouts, the team leader's share and the commission rates never go on the board, in chat, in a file or in memory. The GCI itself goes on the board in chat and on the deals board page, nowhere else: never in a deal file, in memory, or in the Google Doc copy of the board.
+
 ## 5. The board
 
 Under about 400 words for a solo agent. These headings, in this order. Leave out a heading with nothing under it, except the pipeline counts.
@@ -74,11 +80,11 @@ Under about 400 words for a solo agent. These headings, in this order. Leave out
 **NEEDS YOU**
 At most three lines, the most consequential first: a late item, a date in the next 2 days with something open, a promise due.
 
-**UNDER CONTRACT**
-- [Client], [address], [buyer or listing side]. Closes [date], [N] days. Checkpoint [N] of 5. Next: [what, date]. Open on the contract: [N] required, [N] late. [Late, Watch, or On track.]
+**UNDER CONTRACT** · $[total] potential GCI
+- [Client], [address], [buyer or listing side]. Closes [date], [N] days. GCI $[N]. Checkpoint [N] of 5. Next: [what, date]. Open on the contract: [N] required, [N] late. [Late, Watch, or On track.]
 
-**ACTIVE LISTINGS**
-- [Address], listed [date], [N] days. Checkpoint 1 [passed or not run]. Next: [what, date]. [Late, Watch, or On track.]
+**ACTIVE LISTINGS** · $[total] potential GCI
+- [Address], listed [date], [N] days. GCI $[N]. Checkpoint 1 [passed or not run]. Next: [what, date]. [Late, Watch, or On track.]
 
 A deal sitting at a checkpoint it hasn't run (closing inside 5 business days with checkpoint 3 not passed, for example) is Watch at least, and the NEEDS YOU line says "checkpoint [client]".
 
@@ -101,12 +107,12 @@ Rules for the board:
 
 - One line per client. Couples are one client, spelled the way the agent spells them. A client who is selling and buying has two lines, one per side.
 - Dates from reZEN first, the deal file second, memory third. Name a conflict under Gaps.
-- Never put commission, splits or payouts on the board.
+- The only commission figure on the board is each deal's potential GCI (step 4b). Never splits, payouts, rates or anyone's share.
 - Referral transactions appear only as a count under Gaps ("3 referrals open in reZEN"), unless asked.
 
 ## 6. Team mode
 
-When a team leader says "deals team": the reZEN reader already returns every transaction where they are a participant, which on a team includes the team's deals (the leader is on each file as PRO_TEAM_LEADER). Group UNDER CONTRACT and ACTIVE LISTINGS by agent, using the SELLERS_AGENT or BUYERS_AGENT participant's name on each file. Leave out the pre-contract stages, which live in each agent's own Claude. Add one line at the end: "[N] open, [N] closing in 30 days, [N] late."
+When a team leader says "deals team": the reZEN reader already returns every transaction where they are a participant, which on a team includes the team's deals (the leader is on each file as PRO_TEAM_LEADER). Group UNDER CONTRACT and ACTIVE LISTINGS by agent, using the SELLERS_AGENT or BUYERS_AGENT participant's name on each file. Leave out the pre-contract stages, which live in each agent's own Claude. Add one line at the end: "[N] open, [N] closing in 30 days, [N] late, $[N] potential GCI."
 
 If `rezen_me` has no team, say so and give the solo board.
 
@@ -114,7 +120,7 @@ If `rezen_me` has no team, say so and give the solo board.
 
 If memory has "My Deals board", update the page (Your deals board, below) on every run.
 
-Only when they ask ("save my board", "file this"), or on a Monday run from the monday skill: create a Google Doc "YYYY-MM-DD Deals" in My Brain/Deals, with the board as written. Create only. Never edit or delete an earlier one.
+Only when they ask ("save my board", "file this"), or on a Monday run from the monday skill: create a Google Doc "YYYY-MM-DD Deals" in My Brain/Deals, with the board as written, leaving out the GCI figures. Create only. Never edit or delete an earlier one.
 
 Save to memory any stage change you learned (for example, a buyer who moved from nurturing to searching), as one short line naming the client. Don't save the board itself.
 
@@ -150,6 +156,7 @@ If you can't reach it (the tool isn't there, or a read fails twice), give the bo
 | stage | `under-contract`, `listing`, `searching`, `preparing`, `nurturing`, `initial`, or `closed`. |
 | phase | For a deal under contract, the phase in plain words: "Inspections", "Title and financing", "Getting to closing". Empty otherwise. |
 | price | A number: contract price, list price, a buyer's budget or a seller's expected price. Null when there is none; never a guess. |
+| gci | A number: the potential GCI from step 4b, rounded to the dollar. Null for anyone before contract, and when reZEN has none. |
 | closing | `YYYY-MM-DD`, or null. |
 | listed | `YYYY-MM-DD` for a listing, or null. |
 | nextWhat, nextDate | The next step in a few words, and its date or null. |
@@ -196,7 +203,7 @@ The page never changes a document. Only you write to it, so there are no conflic
 
 ### What the page never holds
 
-Commission, splits, payouts, account numbers, loan figures, access codes, anyone's health or family details, and anything from a family or personal text thread. A deal's `notes` is one plain line about the deal.
+Splits, payouts, commission rates, anyone's share of a commission, account numbers, loan figures, access codes, anyone's health or family details, and anything from a family or personal text thread. The one commission figure it holds is each deal's `gci`. A deal's `notes` is one plain line about the deal.
 
 ## When the Monday report calls this skill
 

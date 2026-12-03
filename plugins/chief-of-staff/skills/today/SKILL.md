@@ -99,7 +99,7 @@ From My People, and from memory, find anyone whose home anniversary or birthday 
 
 ### The pace, for the Reframe Realty team
 
-If the pace skill (Reframe Realty plugin) is installed and memory doesn't say "Pace: off", read the pace from what this run already has (deals under contract, checkpoints due, late items, the week's appointments) the way that skill says, save the day's pace to memory, and do what it says for the day: on a busy day one rest line under ALSO; on a quiet day one past-client check-in under ALSO with its draft (a copy-ready text after the message, or an email draft). At most one line a day from it. On a Friday in a busy week, the scoreboard ends with its Friday line. During a busy stretch, skip the gone-quiet offers and extra notes. Without the pace skill, skip this.
+If the pace skill (Reframe Realty plugin) is installed and memory doesn't say "Pace: off", read the pace from what this run already has (deals under contract, checkpoints due, deals running late, the week's appointments) the way that skill says, save the day's pace to memory, and do what it says for the day: on a busy day one rest line under ALSO; on a quiet day one past-client check-in under ALSO with its draft (a copy-ready text after the message, or an email draft). At most one line a day from it. On a Friday in a busy week, the scoreboard ends with its Friday line. During a busy stretch, skip the gone-quiet offers and extra notes. Without the pace skill, skip this.
 
 ### Rate notes for paused buyers
 

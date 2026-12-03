@@ -1,6 +1,6 @@
 {
   "name": "reframe-realty",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "For the Reframe Realty team at Real. Adds the deal layer to your chief of staff: the start of a new buyer or seller, where every deal stands, the one-time setup when you go under contract, the five checkpoints with a client update at each, and the board. Reads reZEN through the reZEN reader. Drafts only, never sends.",
   "author": {
     "name": "Lance Pendleton"

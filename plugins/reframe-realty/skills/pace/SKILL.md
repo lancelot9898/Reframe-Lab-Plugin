@@ -17,7 +17,7 @@ Do this inside the morning message, the Monday report and every `/deals` run, fr
 
 - **U**: deals under contract (sales and leases, not referrals).
 - **C**: checkpoints that have landed and not been run.
-- **L**: late items: a key date passed with nothing showing it was done, a required contract-stage item past due (the deals skill says which items count; closing papers wait for the closing date), a promise past due.
+- **L**: late deals: each deal with something late on it, counted once however many things are late. Late means a key date passed with nothing showing it was done, a required contract-stage item past due (the deals skill says which items count; closing papers wait for the closing date), or a promise on the deal past due. One file missing six disclosures is one late deal, not six. A late promise to someone with no deal counts as one on its own.
 - **A**: client appointments and showings today and in the next 7 days, from the calendar.
 - **N**: days since the last showing, consult or client appointment on the calendar.
 
@@ -39,7 +39,7 @@ On a busy day, the morning message gets at most one line under ALSO. Pick one th
 - "Busy week. Eat lunch sitting down."
 - "Your calm is the deliverable this week. Phone face down at nine tonight."
 - "Block the break the way you'd block a showing. Say a time and I'll put it on your calendar."
-- "Two late items and three closings is a lot. Pick the one thing that has to happen today; the rest can be tomorrow's."
+- "Two deals running late and three closings is a lot. Pick the one thing that has to happen today; the rest can be tomorrow's."
 - "Water, a walk, then the inbox. In that order."
 - "Nobody closes on a Saturday. Take Saturday."
 

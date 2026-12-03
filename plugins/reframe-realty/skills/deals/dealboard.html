@@ -203,6 +203,9 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     return w;
   }
 
+  function gciFact(n){ var s=el("span"); s.appendChild(document.createTextNode("GCI ")); s.appendChild(el("b",null,money(n))); return s; }
+  function gciSum(list){ var t=0, any=false; list.forEach(function(d){ var v=Number(d.gci); if(d.gci!=null&&d.gci!==""&&!isNaN(v)){ t+=v; any=true; } }); return any?t:null; }
+
   function dealCard(d){
     var k=el("article","deal "+health(d));
     var eb=el("div","eyebrow");
@@ -216,9 +219,11 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     if(stage(d)==="listing"){
       if(d.listed){ var dl=daysFrom(d.listed); f.appendChild(el("span",null,"Listed "+shortDate(d.listed)+(dl!=null?", "+Math.abs(dl)+" days":""))); }
       if(d.price!=null) f.appendChild(el("span",null,"List "+money(d.price)));
+      if(d.gci!=null) f.appendChild(gciFact(d.gci));
     } else {
       if(d.closing){ var n=daysFrom(d.closing); var s=el("span"); s.appendChild(el("b",null,"Closes "+shortDate(d.closing))); if(n!=null){ s.appendChild(document.createTextNode(n<0?", "+(-n)+" days ago":(n===0?", today":", in "+n+" days"))); if(n<0) s.className="late"; } f.appendChild(s); }
       if(d.price!=null) f.appendChild(el("span",null,money(d.price)));
+      if(d.gci!=null) f.appendChild(gciFact(d.gci));
     }
     k.appendChild(f);
     if(d.nextWhat){ var nx=el("p","next"); nx.appendChild(el("b",null,"Next: ")); nx.appendChild(document.createTextNode(d.nextWhat+(d.nextDate?", "+shortDate(d.nextDate):""))); var nd=daysFrom(d.nextDate); if(nd!=null&&nd<0){ nx.appendChild(document.createTextNode(" ")); nx.appendChild(el("span","late","(late)")); } k.appendChild(nx); }
@@ -241,7 +246,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 
   function fillCards(id,countId,list,emptyText){
     var host=$(id); host.textContent="";
-    if(countId) $(countId).textContent=list.length?list.length+(list.length===1?" deal":" deals"):"";
+    if(countId){ var gs=gciSum(list); $(countId).textContent=list.length?list.length+(list.length===1?" deal":" deals")+(gs!=null?" · "+money(gs)+" potential GCI":""):""; }
     if(!list.length){ host.appendChild(el("div","empty",emptyText)); return; }
     var team=meta&&meta.team===true;
     if(team){

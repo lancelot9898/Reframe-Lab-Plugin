@@ -53,4 +53,4 @@ Tell Lance what it said and what reZEN says. Every answer names its source, so a
 
 ## To turn it off
 
-Plugins, Reframe Realty, the three dots, Remove. Then generate a new key in reZEN so the old one is dead.
+Plugins, Reframe Realty, the three dots, Remove. Then Settings, Extensions, reZEN reader, Remove, and your key goes with it. Generating a new key in reZEN does not retire the old one, so if you want a key dead, look for a revoke in reZEN's Security Settings or ask Real support.

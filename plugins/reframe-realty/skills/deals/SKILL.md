@@ -179,10 +179,10 @@ Every card and every pre-contract line opens into its stretch. It is one object 
 
 | Field | What goes in it |
 |---|---|
-| toward | The next checkpoint the deal hasn't passed: `checkpoint` plus 1, 5 at most. |
+| toward | The next checkpoint ahead of the deal: the larger of `checkpoint` and `checkpointDue`, plus 1, 5 at most. A deal that went under contract with no checkpoint recorded (`checkpoint` 0, `checkpointDue` 2) runs toward 3, not 1. |
 | leg | The step reference's own heading for where the deal is: "After the consultation", "Inspections", "On the market". |
 | at | `YYYY-MM-DD`, the day the steps were marked. |
-| steps | The steps in the current leg and the next, in the reference's order, at most 12. Each one: `what` (the step in a few words), `mark` (`done`, `open` or `cant`), `owner` (`you`, `assistant`, `TC` or `team lead`; `you` for everything when the agent is solo), `role` (`Consultant`, `Advisor`, `Advocate` or `Educator`), `due` (`YYYY-MM-DD`, or null), and `when` (plain words when there's no date yet, such as "after the consultation is booked" or "as the search runs"; empty when there's a date). |
+| steps | The steps in the current leg and the next, in the reference's order, at most 12. Each one: `what` (the step in a few words), `mark` (`done`, `open` or `cant`), `owner` (`you`, `assistant`, `TC` or `team lead`; `you` for everything when the agent is solo; on a team leader's board, a deal another agent owns carries that agent's first name in place of `you`, because the page prints the owner as written), `role` (`Consultant`, `Advisor`, `Advocate` or `Educator`), `due` (`YYYY-MM-DD`, or null), and `when` (plain words when there's no date yet, such as "after the consultation is booked" or "as the search runs"; empty when there's a date). For a deal in its first leg after acceptance, the three acceptance steps at the end of Making an offer (record the dates, share the contract, the earnest money) go first and count toward the 12, as the under-contract skill lays them out. |
 | more | How many steps of the stretch were left out to stay at 12, or 0. Keep the current leg whole and cut the next leg's farthest steps. |
 | ask | The one yes-or-no question for the most consequential step marked `cant`, or empty. |
 | hear | The opening line of the latest client update drafted for this deal (the checkpoint skill's "Where we are" line, or the under-contract skill's what-happens-next email), or empty. Never a step that didn't happen. |

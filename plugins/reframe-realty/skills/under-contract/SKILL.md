@@ -1,6 +1,6 @@
 ---
 name: under-contract
-description: The one-time setup when a real estate agent goes under contract, for their chief of staff. Finds the deal in reZEN, takes every contract date from it and asks once for any the workflow needs that reZEN doesn't hold, puts each deadline on the agent's calendar with a reminder two days before, drafts the client's "here is what happens next" email and the handoff email to the TC, creates the first deal file in the client's folder, and saves the dates and people to memory. Use when the agent says "we're under contract", "we went under contract on 381 South Ames", "the contract was accepted", "offer accepted", "set up the Johnson deal", "new deal", "put the contract dates on my calendar", "start the file for", or types /under-contract followed by a client or an address. Read-only in reZEN. Drafts only. Never sends.
+description: The one-time setup when a real estate agent goes under contract, for their chief of staff. Finds the deal in reZEN, takes every contract date from it and asks once for any the workflow needs that reZEN doesn't hold, puts each deadline on the agent's calendar with a reminder two days before, drafts the client's "here is what happens next" email and the handoff email to the TC, creates the first deal file in the client's folder, and saves the dates and people to memory. Use when the agent says "we're under contract", "we went under contract on 14 Oak Lane", "the contract was accepted", "offer accepted", "set up the Johnson deal", "new deal", "put the contract dates on my calendar", "start the file for", or types /under-contract followed by a client or an address. Read-only in reZEN. Drafts only. Never sends.
 ---
 
 # Under contract: set the deal up once
@@ -40,7 +40,7 @@ If they paste the dates and deadlines page or the contract, read the dates from 
 
 For every date you have, put one all-day event on the agent's own calendar (Google Calendar, or Outlook through Microsoft 365, on the same account as their email):
 
-- Title: "[Street address]: [what]", such as "381 South Ames: inspection objection deadline".
+- Title: "[Street address]: [what]", such as "14 Oak Lane: inspection objection deadline".
 - All day, on the date. Shown as free. No guests. Send no invitation.
 - A popup reminder 2 days before at 9:00 AM, and one the morning of.
 - Closing gets a second event titled "[Street address]: closing week" on the Monday of that week, so the week starts with it in view.

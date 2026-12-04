@@ -147,8 +147,8 @@ If you can't reach it (the tool isn't there, or a read fails twice), give the bo
 
 | Field | What goes in it |
 |---|---|
-| key | `client|street`, lower case with hyphens, such as `johnsons|381-south-ames`; `client|buyer` for a buyer with no address yet, such as `parkers|buyer`; `client|seller` for a seller whose address you don't have. How you tell a deal you already have from a new one. |
-| title | The street address, short: "381 South Ames". For a pre-contract client with no address, their name. |
+| key | `client|street`, lower case with hyphens, such as `johnsons|14-oak-lane`; `client|buyer` for a buyer with no address yet, such as `parkers|buyer`; `client|seller` for a seller whose address you don't have. How you tell a deal you already have from a new one. |
+| title | The street address, short: "14 Oak Lane". For a pre-contract client with no address, their name. |
 | address | The full address, or empty. |
 | client | The client's name, spelled the way the agent spells it. |
 | side | `buyer`, `listing`, `both`, or empty. |

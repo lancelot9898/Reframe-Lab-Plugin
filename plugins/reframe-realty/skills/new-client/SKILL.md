@@ -88,7 +88,7 @@ Without Drive, the same contents go in your reply under "Your deal file".
 
 If memory has "My Deals board: [link]": write one document to the `deals` collection the way the deals skill's "Update the page" says, pinned to the version you read if the key already exists. Fill every field in the deals skill's deal document table, `stretch` included:
 
-- `key`: `client|street` for a seller with an address, such as `johnsons|14-oak`; `client|seller` when the address was skipped; `client|buyer` for a buyer, such as `parkers|buyer`.
+- `key`: `client|street` for a seller with an address, such as `johnsons|14-oak-lane`; `client|seller` when the address was skipped; `client|buyer` for a buyer, such as `parkers|buyer`.
 - `title`: the street address, or the client's name when there isn't one.
 - `stage`: `initial`, `nurturing`, `searching` or `preparing`, from step 3. `side`: `buyer` or `listing`. `type`: `sale` for a buyer, `listing` for a seller. `price`: the number, or null.
 - `nextWhat`: the Next step line from your page, in a few words. `nextDate`: its date, or null when it waits on a date you don't have.

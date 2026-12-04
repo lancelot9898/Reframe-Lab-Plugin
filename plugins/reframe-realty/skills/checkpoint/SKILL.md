@@ -34,7 +34,7 @@ Take the client or address from the request and find the deal the way the deal s
 
 - If they named it ("pre-closing check"), use that one.
 - Otherwise, from the dates: no contract yet and a listing or buyer agreement signed, checkpoint 1; accepted inside 14 days, checkpoint 2; closing inside 10 business days, checkpoint 3; closed inside 30 days, checkpoint 4; a home anniversary inside 30 days, checkpoint 5. If two fit, ask which. Before the agreement is signed there's no checkpoint to run yet; the new-client skill carries the stretch up to checkpoint 1.
-- Memory holds which checkpoints this deal has passed ("Johnsons, 381 South Ames: checkpoint 2 passed 2026-11-26"). Never run one the deal already passed unless the agent asks.
+- Memory holds which checkpoints this deal has passed ("Johnsons, 14 Oak Lane: checkpoint 2 passed 2026-11-26"). Never run one the deal already passed unless the agent asks.
 
 ## 3. Gather
 

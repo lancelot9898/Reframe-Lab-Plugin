@@ -4,8 +4,8 @@ A read-only Claude Desktop extension for Real's reZEN, built for the Reframe Lab
 
 ## Install (agents)
 
-1. In reZEN: three dots, Security Settings, Recent API Key, Generate Key. Copy it.
-2. Double-click `rezen-reader.mcpb`. Claude Desktop asks for the key once and stores it in the operating system's keychain (manifest field `api_key`, `sensitive: true`).
+1. In reZEN: your photo at the bottom left, Security Settings, Generate Key. Name it, turn on read-only, save, and copy it.
+2. Download `rezen-reader.mcpb` from the latest release (https://github.com/lancelot9898/Reframe-Lab-Plugin/releases/latest/download/rezen-reader.mcpb) and double-click it. Claude Desktop asks for the key once and stores it in the operating system's keychain (manifest field `api_key`, `sensitive: true`).
 3. In a new chat, type /deals.
 
 The extension reaches reZEN only from the desktop app. A scheduled morning message that reads reZEN runs as a desktop scheduled task while the app is open.
@@ -19,6 +19,8 @@ REZEN_API_KEY=... node test/smoke.mjs      # read-only smoke test against your o
 npx -y @anthropic-ai/mcpb@latest validate manifest.json
 npx -y @anthropic-ai/mcpb@latest pack . ../../dist/rezen-reader.mcpb
 ```
+
+Publish each build as a GitHub release tagged `rezen-reader-vX.Y.Z`, with the file named `rezen-reader.mcpb`, and keep it the repo's latest release. The team README and the printed install sheet link to `releases/latest/download/rezen-reader.mcpb`, so a newer release of anything else would break that link.
 
 ## Run it without the extension (Claude Code or a hand-edited desktop config)
 

@@ -72,7 +72,7 @@ Common Colorado names, and the step reference's names for them:
 
 **Fill the rest.** Open the step reference for the side (`../deal/reference/seller-workflow.md` or `../deal/reference/buyer-workflow.md`) and read the line "Dates this workflow keys off." Dates the contract doesn't hold, such as the home inspection itself or the final walkthrough, go in the same message as a short list to fill in. Say: "Give me the ones that apply and skip the rest." Dates they skip are left blank, never guessed.
 
-**Confirm once.** Show the agent one list, nearest first: the date, what it is, and where it came from ("contract § 10.2", "amendment signed Dec 3"). The ones that don't apply go on one line. Then: "These are from the signed contract. Are they right? Say yes, or tell me what to change." Wait for the answer. Nothing goes on the calendar, the board, the deal file or memory before they say yes. If they change a date, use theirs and mark it "changed by you".
+**Confirm once.** Show the agent one list, nearest first: the date, what it is, and where it came from ("contract § 10.2", "amendment signed Dec 3", "you"). The ones that don't apply go on one line. Then: "Are these right? Say yes, or tell me what to change." Wait for the answer. Nothing goes on the calendar, the board, the deal file or memory before they say yes. If they change a date, use theirs. Every date they say yes to, change or give is "confirmed by you [today]", with its source beside it; that mark is what puts it ahead of reZEN from now on.
 
 ## 4. The calendar
 
@@ -105,7 +105,7 @@ If Google Drive is connected:
 
 1. Find the folder named exactly My Brain. Inside it, Clients, then the client's folder, created if needed, named as the agent spells the name.
 2. Create a Google Doc "YYYY-MM-DD Deal, [address]", today's date. Create only.
-3. Put in it: The deal (address, side, type, price, stage "under contract", closing date). Key dates (every one, with its source: "from the signed contract, § 10.2", "from the amendment signed [date]", reZEN, the agent, or blank; and "confirmed by you [date]" on the ones the agent confirmed). The deadlines that don't apply, on one line. Open on the contract (from `rezen_checklist` with `onlyOpen` true: every required item not accepted, with its due date). Who's on it (names and roles). Promised (nothing yet, or what the agent said). Next step. Gaps.
+3. Put in it: The deal (address, side, type, price, stage "under contract", closing date). Key dates (every one, with its source: "from the signed contract, § 10.2", "from the amendment signed [date]", reZEN, the agent, or blank; and "confirmed by you [date]" on the ones the agent confirmed). The deadlines that don't apply, on one line. Contract files: `filesByItem` from `rezen_contract`, on one line, so a later upload can be spotted. Open on the contract (from `rezen_checklist` with `onlyOpen` true: every required item not accepted, with its due date). Who's on it (names and roles). Promised (nothing yet, or what the agent said). Next step. Gaps.
 4. Never write commission, splits, payouts, account numbers, loan figures, access codes, or anything about anyone's health or family.
 
 ## 6a. The accepted-offer check
@@ -114,7 +114,7 @@ Run the checkpoint skill's checkpoint 2 items against what you now know, marking
 
 ## 7. Memory
 
-Save, each as its own short line naming the client: the address and side; "under contract, accepted [date], closing [date]"; each key date, with "from the signed contract, confirmed [date]" where it was; the TC, lender, title and other agent by name; checkpoint 2 passed or what's open. Don't save money or the drafts.
+Save, each as its own short line naming the client: the address and side; "under contract, accepted [date], closing [date]"; each key date, with its source and "confirmed by you [date]"; the TC, lender, title and other agent by name; checkpoint 2 passed or what's open. Don't save money or the drafts.
 
 **The card on the board.** If memory has "My Deals board: [link]", write this deal's card the way the deal skill does (The card on the board, in its step 7): stage `under-contract`, the closing date, `checkpoint` 2 and `checkpointDue` 0 if checkpoint 2 passed (otherwise `checkpointDue` 2), and `stretch` toward checkpoint 3 built from the contract dates, each step marked the way the deal skill marks them: seller side, the reference's Under contract leg, then Getting to closing; buyer side, Inspections, then Title, appraisal and financing, with the acceptance steps at the end of Making an offer (record the dates, share the contract, the earnest money) placed first in the leg. `hear` is the opening line of the what-happens-next email. If the page can't be reached, say so in one line and carry on.
 

@@ -1,6 +1,6 @@
 {
   "name": "rezen-reader",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only Claude Desktop extension for Real's reZEN: your transactions, one deal's dates and people, its checklist. Never writes.",
   "type": "module",
   "main": "server/index.js",

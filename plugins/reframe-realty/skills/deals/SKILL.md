@@ -106,7 +106,7 @@ What you couldn't reach, clients with no dollar, and any two sources that disagr
 Rules for the board:
 
 - One line per client. Couples are one client, spelled the way the agent spells them. A client who is selling and buying has two lines, one per side.
-- Dates from reZEN first, the deal file second, memory third. Name a conflict under Gaps.
+- Dates: the ones the agent confirmed (marked "confirmed by you" in the deal file or memory) first, then reZEN, then the deal file's other dates, then memory. Never one marked not yet confirmed. Name a conflict under Gaps.
 - The only commission figure on the board is each deal's potential GCI (step 4b). Never splits, payouts, rates or anyone's share.
 - Referral transactions appear only as a count under Gaps ("3 referrals open in reZEN"), unless asked.
 

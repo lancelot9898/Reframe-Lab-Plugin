@@ -25,7 +25,7 @@ They're real estate agents, mostly not technical. Keep it short. Never send anyt
 
 ## 1. Check what's connected
 
-- **The reZEN reader:** `rezen_transactions`, `rezen_transaction`, `rezen_checklist`. The source for dates, people and what's signed. Without it, carry on from the deal file, email and memory, and say once at the end: "Install the reZEN reader and the checkpoint reads the contract checklist too."
+- **The reZEN reader:** `rezen_transactions`, `rezen_transaction`, `rezen_checklist`, `rezen_contract`. The source for dates, people and what's signed; `rezen_contract` reads the deadlines from the signed contract itself. Without it, carry on from the deal file, email and memory, and say once at the end: "Install the reZEN reader and the checkpoint reads the contract checklist too."
 - **Email, calendar, Google Drive, texts:** as in the deal skill. Without a connector, carry on and note it under Gaps.
 
 ## 2. Which deal, which checkpoint
@@ -69,7 +69,7 @@ Each item shows its role in brackets. Keep the agent's version short: one line p
 ### Checkpoint 2, both sides: accepted offer
 
 1. The executed contract is in reZEN and the checklist item for it is pending or accepted. [Advocate]
-2. Every deadline is recorded and on your calendar: earnest money, disclosures, inspection objection and resolution, appraisal, HOA documents, loan commitment, title, survey, closing, possession. [Consultant]
+2. Every deadline is read from the signed contract, confirmed by you, and on your calendar: earnest money, disclosures, inspection objection and resolution, appraisal, HOA documents, loan commitment, title, survey, closing, possession. [Consultant]
 3. Earnest money is delivered and the receipt is filed. [Advocate]
 4. Seller side: disclosures delivered to the buyer with proof. Buyer side: disclosures received and reviewed with the buyer. [Educator]
 5. Inspections are scheduled, and access is arranged. [Consultant]

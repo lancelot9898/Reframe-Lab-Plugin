@@ -105,12 +105,21 @@ export async function pdfLines(bytes) {
   }
 }
 
+// The page where an e-signature certificate starts, if one is appended. Its pages
+// are full of text and dates that aren't the contract's.
+const CERT_RE = /certificate of completion|envelope summary|signer events/i;
+export function certPage(pages) {
+  const i = pages.findIndex((lines) => lines.slice(0, 12).some((l) => CERT_RE.test(l)));
+  return i > 0 ? i : pages.length;
+}
+
 // A page of a real contract carries thousands of characters. A scan carries a
-// stamped header at most. Less than 150 a page on average means a scan.
-export function looksScanned({ pageChars }) {
-  if (!pageChars.length) return true;
-  const avg = pageChars.reduce((a, b) => a + b, 0) / pageChars.length;
-  return avg < 150;
+// stamped header at most. Less than 150 a page on average, before any
+// certificate, means a scan.
+export function looksScanned({ pages, pageChars }) {
+  const body = pageChars.slice(0, certPage(pages));
+  if (!body.length) return true;
+  return body.reduce((a, b) => a + b, 0) / body.length < 150;
 }
 
 // ---------- blanking ----------
@@ -178,8 +187,8 @@ export function datesPart(pages, { whole = false } = {}) {
     // later in the same file comes back whole from its first page; otherwise the
     // later pages give only their lines with a date or a deadline.
     const after = rows.slice(end);
-    // A later document starts where its title sits in the first few lines of a page.
-    const docStart = after.findIndex((r) => r.idx < 4 && LATER_DOC_RE.test(r.text));
+    // A later document starts where its title sits on a short line of its own near the top of a page.
+    const docStart = after.findIndex((r) => r.idx < 4 && r.text.length < 60 && LATER_DOC_RE.test(r.text));
     let later = [];
     if (docStart >= 0) {
       const firstPage = after[docStart].p;
@@ -194,7 +203,8 @@ export function datesPart(pages, { whole = false } = {}) {
   // Any other form: the first page whole, then every line with a date, a day count or a deadline word.
   const first = rows.filter((r) => r.p === 0);
   const rest = rows.filter((r) => r.p > 0 && (DATE_RE.test(r.text) || TERMS_RE.test(r.text)));
-  const dated = rows.filter((r) => DATE_RE.test(r.text)).length;
+  const cp = certPage(pages);
+  const dated = rows.filter((r) => r.p < cp && DATE_RE.test(r.text)).length;
   return { part: "first page, then the lines with dates, day counts and deadlines", head, lines: withMarkers([...first, ...rest]), signatureDates: sigs, found: false, dated };
 }
 

@@ -17,6 +17,7 @@ The extension reaches reZEN only from the desktop app. A scheduled morning messa
 ```
 cd extensions/rezen-reader
 npm install
+npm test                                   # offline contract tests on invented PDFs; GitHub runs them on every pull request
 REZEN_API_KEY=... node test/smoke.mjs      # read-only smoke test against your own account
 REZEN_API_KEY=... CONTRACT_TX=<transactionId> node test/smoke.mjs   # also reads that deal's signed contract; prints its shape, never its text
 npx -y @anthropic-ai/mcpb@latest validate manifest.json

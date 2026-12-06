@@ -54,7 +54,11 @@ The same pace that fills your board changes what Claude asks of you. On a busy s
 
 ## If something looks wrong
 
-Tell Lance what it said and what reZEN says. Every answer names its source, so a wrong line is a fast fix.
+Say "that's wrong" and what's right. Claude fixes it for you on the spot, so it doesn't happen to you again. Then it puts a short note to Lance in your Gmail drafts: what it said, what's right, and where it got it. Send it, and he fixes why it happened, for the whole team.
+
+If it was news, like a closing that moved this morning, Claude just updates it. No note.
+
+If the workflow doesn't fit how you work, say so the same way: "that's wrong, my TC orders the sign." Claude remembers it as how you work and changes the steps for you.
 
 ## To turn it off
 

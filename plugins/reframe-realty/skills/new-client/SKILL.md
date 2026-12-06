@@ -52,7 +52,7 @@ Use the deals skill's physical definitions, from what they told you and what ema
 
 ## 4. The first stretch, one leg at a time
 
-Open the step reference for the side: `../deal/reference/buyer-workflow.md` or `../deal/reference/seller-workflow.md`. The stretch to checkpoint 1 runs in legs, the reference's own phase headings:
+Open the step reference for the side: `../deal/reference/buyer-workflow.md` or `../deal/reference/seller-workflow.md`. Apply the agent's "How I work:" lines from memory, as the deal skill's step reference says. The stretch to checkpoint 1 runs in legs, the reference's own phase headings:
 
 | Side | Legs, in the reference's own headings | Checkpoint 1 lands |
 |---|---|---|
@@ -149,3 +149,4 @@ With the reZEN reader installed, the today skill reads the newest "Deal," file i
 - Ask at most two questions, and only for steps that are due or past due. Never run down the list asking "did you do this, how about this."
 - Never commission, splits, payouts, account numbers or loan figures anywhere. The budget or expected price is the one dollar that belongs on the line.
 - Plain words. Never say MCP, API, database or artifact to the agent. Call it "your deals board" and "the reZEN reader".
+- If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.

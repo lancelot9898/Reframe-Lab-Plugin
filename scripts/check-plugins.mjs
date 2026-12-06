@@ -1,14 +1,13 @@
 // Checks the plugin files are well formed: every plugin in the marketplace exists and
 // has a name and a version, every skill has a name that matches its folder and a
-// description, every file a skill points to exists, and the deals board page says
-// which page it is. Run with: node scripts/check-plugins.mjs
+// description of 1024 characters or fewer, every file a skill points to exists, and
+// the deals board page says which page it is. Run with: node scripts/check-plugins.mjs
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
-const warn = (m) => console.log(`::warning::${m}`);
 const fail = (m) => errors.push(m);
 
 const market = JSON.parse(readFileSync(join(root, ".claude-plugin/marketplace.json"), "utf8"));
@@ -30,7 +29,7 @@ for (const p of market.plugins) {
     const desc = fm[1].match(/^description:\s*(.+)$/m)?.[1].trim();
     if (name !== s) fail(`${p.name}/${s}: name is "${name}", not the folder's name`);
     if (!desc) fail(`${p.name}/${s}: no description`);
-    else if (desc.length > 1024) warn(`${p.name}/${s}: description is ${desc.length} characters; past 1024 some apps cut it off`);
+    else if (desc.length > 1024) fail(`${p.name}/${s}: description is ${desc.length} characters; claude.ai cuts it at 1024, and the phrases that call the skill sit at the end`);
     // Files the skill points to: a path with a folder in backticks, or an .html file on a line that says it's in this skill's folder.
     const refs = new Set([
       ...[...text.matchAll(/`((?:\.\.\/)?[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_.-]+)+\.(?:md|html|json))`/g)].map((m) => m[1]),

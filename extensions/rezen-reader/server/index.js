@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // reZEN reader: a read-only MCP server for Real's reZEN.
 //
-// Five tools, all GET: who am I, my open deals, one deal, its checklist, my team.
-// It never creates, edits, sends or signs anything. The key comes from the
-// REZEN_API_KEY environment variable, which the Claude Desktop extension fills
-// from the Mac Keychain. Nothing is written to disk.
+// Six tools, all GET: who am I, my open deals, one deal, its checklist, my team,
+// and the signed contract's dates. It never creates, edits, sends or signs
+// anything. The key comes from the REZEN_API_KEY environment variable, which the
+// Claude Desktop extension fills from the Mac Keychain. Nothing is written to
+// disk: contract files are read in memory and dropped.
 //
 // Money (commission splits, payouts, gross commission) is left out of every
 // answer unless a tool is asked for it, because the deal file and Claude's
@@ -13,12 +14,19 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
+import { pdfLines, looksScanned, datesPart, blank, kindOf, cap } from "./contract.js";
 
 const HOSTS = {
   yenta: "https://yenta.therealbrokerage.com/api/v1",     // users, agents, teams
   arrakis: "https://arrakis.therealbrokerage.com/api/v1", // transactions
   sherlock: "https://sherlock.therealbrokerage.com/api/v1", // checklists
+  dropbox: "https://dropbox.therealbrokerage.com/api/v1",   // files on checklist items
 };
+
+// Where reZEN's signed file links may point. The key is never sent there.
+// S3 bucket hosts only (bucket.s3.amazonaws.com, bucket.s3.us-west-2.amazonaws.com), or reZEN's own.
+const FILE_HOSTS = [/^(?:[a-z0-9.-]+\.)?s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com$/i, /^[a-z0-9-]+\.therealbrokerage\.com$/i];
+const MAX_FILE_BYTES = 30 * 1024 * 1024;
 
 const KEY = process.env.REZEN_API_KEY;
 const TIMEOUT_MS = 25000;
@@ -39,7 +47,8 @@ async function get(host, path, params) {
   const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   let res;
   try {
-    res = await fetch(url, { method: "GET", headers: { "X-API-KEY": KEY, Accept: "application/json" }, signal: ctrl.signal });
+    // No redirects: a redirect would carry the key to wherever it points.
+    res = await fetch(url, { method: "GET", headers: { "X-API-KEY": KEY, Accept: "application/json" }, redirect: "error", signal: ctrl.signal });
   } finally {
     clearTimeout(t);
   }
@@ -187,6 +196,8 @@ function fullTransaction(t, includeMoney) {
 }
 
 function checklistItem(i) {
+  // reZEN keeps uploads in fileReferences now; the older documents list stays empty.
+  const refs = ((i.fileReferences && i.fileReferences.references) || []).filter((r) => r && r.fileId && r.status !== "DELETED" && r.status !== "ARCHIVED");
   const docs = Array.isArray(i.documents) ? i.documents : [];
   return {
     id: i.id,
@@ -199,7 +210,7 @@ function checklistItem(i) {
     dueDate: i.dueDate || null,
     completedAt: isoDate(i.completedAt),
     assignee: i.assignee ? (typeof i.assignee === "string" ? i.assignee : [i.assignee.firstName, i.assignee.lastName].filter(Boolean).join(" ") || i.assignee.id || null) : null,
-    documents: docs.length,
+    documents: docs.length + refs.length,
     latestDocument: docs.length ? (docs[docs.length - 1]?.name || docs[docs.length - 1]?.title || null) : null,
     labels: (i.labels || []).map((l) => (typeof l === "string" ? l : l?.text || l?.name)).filter(Boolean),
     position: i.position ?? null,
@@ -208,7 +219,31 @@ function checklistItem(i) {
 
 // ---------- server ----------
 
-const server = new McpServer({ name: "rezen-reader", version: "0.1.0" });
+// Downloads one checklist file into memory. reZEN hands back a short-lived signed
+// link; that link is fetched with no key attached.
+async function fileBytes(fileId) {
+  const r = await get("dropbox", `files/${encodeURIComponent(fileId)}/url`);
+  const link = typeof r === "string" ? r : r?.url || r?.signedUrl || null;
+  if (!link) throw new Error("reZEN gave no link for this file.");
+  const u = new URL(link);
+  if (u.protocol !== "https:" || !FILE_HOSTS.some((h) => h.test(u.hostname))) throw new Error(`reZEN's file link points somewhere unexpected (${u.hostname}), so it wasn't opened.`);
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 60000);
+  let res;
+  try {
+    res = await fetch(u, { method: "GET", redirect: "error", signal: ctrl.signal });
+    if (!res.ok) throw new Error(`The file link returned ${res.status}.`);
+    const len = Number(res.headers.get("content-length") || 0);
+    if (len > MAX_FILE_BYTES) throw new Error("The file is over 30 MB, too big to read here.");
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > MAX_FILE_BYTES) throw new Error("The file is over 30 MB, too big to read here.");
+    return buf;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+const server = new McpServer({ name: "rezen-reader", version: "0.2.0" });
 
 server.registerTool(
   "rezen_me",
@@ -338,6 +373,104 @@ server.registerTool(
       };
       if (onlyOpen) items = items.filter((i) => !i.complete && i.status !== "ACCEPTED" && !i.skipped);
       return text({ summary, items });
+    } catch (e) {
+      return fail(e.message);
+    }
+  }
+);
+
+server.registerTool(
+  "rezen_contract",
+  {
+    title: "The signed contract on one deal",
+    description: "Reads the signed purchase contract uploaded to a deal's reZEN checklist, plus any counterproposal, amendment or addendum on file, and returns their text. From the main contract it returns the part with the dates: on Colorado's Contract to Buy and Sell, section 3 (Dates and Deadlines), then any counterproposal or amendment bundled later in the same file whole, and the later pages' dated lines; on any other form, the first page and every line with a date, a day count or a deadline. Counterproposals, amendments and addenda come back whole. Dollar figures, emails and phone numbers are blanked. Use it when reZEN's date fields are empty or may be out of date. Pass the transactionId, or the checklistId. Read-only: it downloads the files to read them and saves nothing.",
+    inputSchema: {
+      transactionId: z.string().optional().describe("Transaction id from rezen_transactions."),
+      checklistId: z.string().optional().describe("Checklist id from rezen_transaction, if you have it."),
+      wholeContract: z.boolean().optional().describe("Return the whole main contract instead of the part with the dates. Default false."),
+    },
+  },
+  async ({ transactionId, checklistId, wholeContract }) => {
+    try {
+      let cid = checklistId;
+      if (!cid) {
+        if (!transactionId) return fail("Give a transactionId or a checklistId.");
+        const t = await get("arrakis", `transactions/${transactionId}`);
+        cid = t.checklistId;
+        if (!cid) return fail("This transaction has no checklist yet, so there's no contract file in reZEN. Look for the signed contract in email, or ask the agent to drop it into the chat.");
+      }
+      const c = await get("sherlock", `checklists/${cid}`);
+      const ORDER = ["contract", "counterproposal", "amendment", "addendum"];
+      const items = (c.items || [])
+        .map((i) => ({ i, kind: kindOf(i.name) }))
+        .filter((x) => x.kind)
+        .sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || (a.i.position ?? 0) - (b.i.position ?? 0));
+      if (!items.some((x) => x.kind === "contract")) return fail("This deal's checklist has no purchase contract item. A listing that isn't under contract won't have one yet. Otherwise, look for the signed contract in email, or ask the agent to drop it into the chat.");
+
+      // Each kind has its own share, so a long contract can't crowd out the amendment that moves a date.
+      const budget = { contract: wholeContract ? 40000 : 24000, counterproposal: 14000, amendment: 16000, addendum: 8000 };
+      const perFile = { contract: wholeContract ? 40000 : 16000, counterproposal: 10000, amendment: 10000, addendum: 5000 };
+      const documents = [];
+      const withoutFiles = [];
+      const filesByItem = {};
+      for (const { i, kind } of items) {
+        const refs = ((i.fileReferences && i.fileReferences.references) || []).filter((r) => r && r.fileId && r.status !== "DELETED" && r.status !== "ARCHIVED");
+        filesByItem[i.name] = refs.length;
+        if (!refs.length) {
+          withoutFiles.push(i.name);
+          continue;
+        }
+        // Taken to be in upload order, newest last. The signature dates settle which is newest.
+        const pick = refs.slice(kind === "contract" ? -2 : -3);
+        for (let n = 0; n < pick.length; n++) {
+          const doc = { item: i.name, kind, itemStatus: i.status || null, file: `${refs.length - pick.length + n + 1} of ${refs.length}` };
+          documents.push(doc);
+          if (budget[kind] <= 500) {
+            doc.error = "Skipped: this answer is already long. Open this file in reZEN, or ask the agent to drop it into the chat.";
+            continue;
+          }
+          try {
+            const bytes = await fileBytes(pick[n].fileId);
+            if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-") {
+              doc.error = "This file isn't a PDF (it may be a photo of the page). Open it in reZEN, or ask the agent to drop it into the chat.";
+              continue;
+            }
+            const read = await pdfLines(bytes);
+            doc.pages = read.pageCount;
+            if (looksScanned(read)) {
+              doc.textLayer = false;
+              doc.error = "This PDF is a scan, with no text to read. Look for the same document in email, or ask the agent to drop it into the chat, where Claude can read the page images.";
+              continue;
+            }
+            doc.textLayer = true;
+            const part = datesPart(read.pages, { whole: kind !== "contract" || !!wholeContract });
+            const body = cap(part.lines.map(blank), Math.min(budget[kind], perFile[kind]));
+            doc.part = part.part;
+            doc.form = blank(part.head.join(" / ")).slice(0, 240);
+            doc.text = body.text;
+            const notes = [];
+            if (body.cut) notes.push("The text was cut short to keep the answer readable.");
+            if (read.truncatedPages) notes.push(`Only the first 60 of ${read.pageCount} pages were read.`);
+            if (read.unreadable) notes.push(`${read.unreadable} page(s) couldn't be read.`);
+            if (kind === "contract" && !wholeContract && part.found === false && (part.dated ?? 0) < 3) notes.push("Few dates were found in this file. It may be partly scanned, or a form this reader doesn't know. Check the email copy, or ask the agent to drop it into the chat.");
+            if (notes.length) doc.note = notes.join(" ");
+            if (part.signatureDates.length) doc.signatureDates = part.signatureDates.map(blank);
+            budget[kind] -= body.text.length;
+          } catch (e) {
+            doc.error = "Couldn't read this file: " + e.message;
+          }
+        }
+      }
+      const contractOnFile = documents.some((d) => d.kind === "contract");
+      return text({
+        checklistId: cid,
+        contractOnFile,
+        ...(contractOnFile ? {} : { contractNote: "The signed contract isn't uploaded to this deal's reZEN checklist yet. Look for it in email, or ask the agent to drop it into the chat." }),
+        filesByItem,
+        documents,
+        itemsWithoutFiles: withoutFiles,
+        howToRead: "Dates come from the text. N/A, blank, struck or Deleted means that deadline doesn't apply. A deadline written as a count of days runs from the event it names (mutual acceptance, MEC); compute it only by the contract's own counting rule and show the rule beside the date. A later signed counterproposal or amendment changes only the dates it names; the signature dates tell which document is newest. An unsigned file decides nothing. filesByItem is how many files each item holds now: keep it with the deal so a new upload can be spotted.",
+      });
     } catch (e) {
       return fail(e.message);
     }

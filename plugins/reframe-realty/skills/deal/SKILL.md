@@ -11,7 +11,7 @@ They're real estate agents, mostly not technical. Keep it short. Never send anyt
 
 ## 1. Check what's connected
 
-- **The reZEN reader:** the tools `rezen_transactions`, `rezen_transaction` and `rezen_checklist`. With them, reZEN is the source of truth for dates, people and the checklist. Without them, carry on from the deal file, email and memory, and say once at the end: "Install the reZEN reader and I can read the contract checklist too." Say nothing more about it.
+- **The reZEN reader:** the tools `rezen_transactions`, `rezen_transaction`, `rezen_checklist` and `rezen_contract`. With them, reZEN is the source of truth for people and the checklist, and the signed contract it holds is the source for dates. Without them, carry on from the deal file, email and memory, and say once at the end: "Install the reZEN reader and I can read the contract checklist too." Say nothing more about it.
 - **Email:** Gmail or Microsoft 365. Without one, carry on and note it under Gaps.
 - **Calendar:** Google Calendar or Microsoft 365. Without one, carry on.
 - **Google Drive:** for the deal file and the client's folder. Without it, give the page in your reply and say the deal file couldn't be saved.
@@ -30,7 +30,8 @@ Take the client's name or the address from the request. Then:
 Read only. Change nothing in reZEN, email or the calendar.
 
 - **reZEN:** `rezen_transaction` for the deal (address, type, side, status, every date, the people with their roles). Then `rezen_checklist` with `onlyOpen` true for what is still open, and once more without it if you need to confirm something is accepted. Leave money out: never pass `includeMoney`.
-- **The deal file:** the newest "Deal," file in the client's folder. It holds last time's stage, promises and open questions.
+- **The deal file:** the newest "Deal," file in the client's folder. It holds last time's stage, promises and open questions, and the dates the agent confirmed from the signed contract.
+- **The signed contract, only when it's needed:** when the newest deal file has no dates the agent confirmed and reZEN is missing deadlines, or when a contract, counterproposal, amendment or addendum item on the checklist holds more files than the deal file's "Contract files" line recorded (or the deal file has no such line). Count them from `rezen_checklist` without `onlyOpen`, since an accepted amendment item can get a new file. Then call `rezen_contract` and read the dates by the under-contract skill's "Read every deadline" rules (in its step 3), nothing else from that step. A date read this way is "from the contract, not yet confirmed". It goes on the page with that mark and nowhere else: not on the board, not in memory, not in the deal file's key dates, until the agent says yes. Every date it would change is a question under Ask you, nearest first ("The amendment signed Dec 3 moves the inspection objection deadline to Dec 9. Is that right?"); past the two-question limit, the rest go under Gaps.
 - **Email:** the last 90 days with anyone on the file: the client, the other agent, the TC, title, the lender, the inspector. Sent and received. Search results can show only the oldest messages in a thread, so open the whole thread.
 - **Calendar:** events for this address or these people, the last 30 days and the next 60.
 - **Texts:** conversations with the client, the TC and the other agent. "Me" is the agent.
@@ -56,11 +57,11 @@ How each kind of step is usually proven:
 | Something scheduled (inspection, appraisal, walkthrough, closing) | The calendar, or a confirmation email |
 | Something ordered (sign, photos, lockbox, title, HOA documents) | A vendor's confirmation email, or the TC saying it's done |
 | A TC step | The checklist, or the TC's email. If the TC isn't on the file in reZEN and there's no email, it's Can't tell |
-| A deadline | The date itself, from reZEN first, the deal file second |
+| A deadline | The date itself: confirmed by the agent first, then reZEN, then the contract read now |
 
 **Late** means the due date passed and nothing shows it was done. **A promise** is a line in sent mail or texts like "I'll send", "I'll get back to you", "by Friday"; a promise by them is the client, the other agent or the TC saying the same. A later message that shows it was kept closes it.
 
-Never mark a step done because it should have been. Never move a date because an email proposed one; a date changes when reZEN or a signed amendment says so, and until then you report both and flag it.
+Never mark a step done because it should have been. Never move a date because an email proposed one; a date changes when reZEN says so or the agent confirms a signed amendment's date, and until then you report both and flag it.
 
 **The stretch** is what the deals board shows for this deal: the steps in the current leg and the next, with their marks, in the reference's order, at most 12 (keep the current leg whole and cut the next leg's farthest steps, counting what you cut). For a deal in its first leg after acceptance (a buyer's Inspections, a seller's Under contract), the three acceptance steps at the end of Making an offer (record the contract dates, share the contract, confirm the earnest money) go first and count toward the 12, the way the under-contract skill lays them out. Name the leg by the reference's heading. It runs toward the next checkpoint ahead of the deal: the larger of `checkpoint` and `checkpointDue`, plus 1, 5 at most, so a contract with no checkpoint recorded runs toward 3. One question goes with it, the first of the page's Ask you. The owner is `you`, `assistant`, `TC` or `team lead` (`you` for everything when the agent is solo). When the agent you're working for doesn't own the file, a team leader reading a teammate's deal, write the file owner's first name in place of `you`. Each step carries its role.
 
@@ -101,7 +102,7 @@ What you couldn't reach, every [NEEDS REVIEW], and any two sources that disagree
 
 Rules for the page:
 
-- Every date comes from reZEN first, the deal file second, email third. Name the source when they disagree.
+- Dates: the ones the agent confirmed (marked "confirmed by you" in the deal file or memory, whether read from the signed contract, from a signed amendment, or given by the agent) come first, then reZEN, then a contract or amendment read in this run and not yet confirmed, then email. Name both sources when two disagree.
 - The checklist count comes from `rezen_checklist`'s summary: `requiredOpen`.
 - Never put commission, splits or payouts on the page, even if the agent asks about "getting paid"; for that, say "That's in reZEN under the deal" and stop.
 - Never fill a gap with a guess.
@@ -117,7 +118,7 @@ If they say yes:
 - **No email connector:** a copy-ready draft.
 - Never draft contract terms, legal positions or dollar figures. Where the email needs one, write [NEEDS REVIEW: the figure].
 
-If any key date isn't on their calendar, also offer: "Want the dates on your calendar?" If yes, follow the under-contract skill's calendar step.
+If any confirmed key date isn't on their calendar, also offer: "Want the dates on your calendar?" If yes, follow the under-contract skill's calendar step.
 
 ## 7. Save the deal file and what you learned
 
@@ -125,14 +126,14 @@ If any key date isn't on their calendar, also offer: "Want the dates on your cal
 
 1. Find My Brain/Clients/[Client Name]. Create the client folder if it isn't there.
 2. Create a new Google Doc named "YYYY-MM-DD Deal, [address]", today's date. Create only. Never edit, move or delete an earlier one; the dated copies are the record of what you knew and when.
-3. Put in it, in this order: The deal. Flight plan (each of the five checkpoints, passed or not, with its date). Key dates (all of them, not just three). Open on the contract (every required item not accepted, with due dates). Promised. Overdue. Who's on it (names and roles). Steps marked done this run, with the evidence for each. Questions asked and answers given. Next step. Gaps.
+3. Put in it, in this order: The deal. Flight plan (each of the five checkpoints, passed or not, with its date). Key dates (all of them, not just three, each with its source; carry over "confirmed by you [date]" from the last deal file for every date that hasn't changed; a date not yet confirmed stays out). Contract files (`filesByItem` from `rezen_contract`, or each contract, counterproposal, amendment and addendum item's document count from `rezen_checklist`), on one line. Open on the contract (every required item not accepted, with due dates). Promised. Overdue. Who's on it (names and roles). Steps marked done this run, with the evidence for each. Questions asked and answers given. Next step. Gaps.
 4. Never write commission, splits, payouts, account numbers, loan figures, access codes, or anything about anyone's health or family into it.
 
-**Memory.** Save what still matters next week, each as its own short line naming the client: the address and side, the stage, the closing date and the other key dates, the TC, lender, title and other agent by name. Update a line when it changes. Don't save the page, the questions, or any money.
+**Memory.** Save what still matters next week, each as its own short line naming the client: the address and side, the stage, the closing date and the other key dates (confirmed ones only, never one marked not yet confirmed), the TC, lender, title and other agent by name. Update a line when it changes. Don't save the page, the questions, or any money.
 
-**An answer to a question.** When the agent answers "yes, the sign is up", save it to memory as a dated fact ("Johnsons, 14 Oak Lane: sign installed, confirmed by you 2026-11-27") so you never ask again.
+**An answer to a question.** When the agent answers "yes, the sign is up", save it to memory as a dated fact ("Johnsons, 14 Oak Lane: sign installed, confirmed by you 2026-11-27") so you never ask again. A date they confirm is saved the same way, with where it came from ("Johnsons, 14 Oak Lane: inspection objection deadline 2026-12-09, from the amendment signed 2026-12-03, confirmed by you 2026-12-05"). If it moved a date that's on their calendar, offer: "Want the new date on your calendar?", and follow the under-contract skill's calendar step.
 
-**The card on the board.** If memory has "My Deals board: [link]": find this deal's document in the `deals` collection by its key (the deals skill's deal document table says how a key is made) and write to it, pinned to the version you read: `stage`, `phase`, `closing`, `nextWhat`, `nextDate`, `openRequired`, `checkpoint`, `checkpointDue`, `health` (by the deals skill's rules), `lastTouch`, `lastEditBy`, `updatedAt`, and `stretch` as the deals skill's The stretch says, with `at` today and `hear` carried over from the document you read. Write the fields; never replace the whole document, and carry every other field over as you read it. If there's no document, add one with every field in the table, `active` true. Leave `meta/board` alone; the deals skill owns it. If the page can't be reached, say so in one line and carry on; never hold up the page for the board.
+**The card on the board.** Dates on it are confirmed ones or reZEN's, never one not yet confirmed. If memory has "My Deals board: [link]": find this deal's document in the `deals` collection by its key (the deals skill's deal document table says how a key is made) and write to it, pinned to the version you read: `stage`, `phase`, `closing`, `nextWhat`, `nextDate`, `openRequired`, `checkpoint`, `checkpointDue`, `health` (by the deals skill's rules), `lastTouch`, `lastEditBy`, `updatedAt`, and `stretch` as the deals skill's The stretch says, with `at` today and `hear` carried over from the document you read. Write the fields; never replace the whole document, and carry every other field over as you read it. If there's no document, add one with every field in the table, `active` true. Leave `meta/board` alone; the deals skill owns it. If the page can't be reached, say so in one line and carry on; never hold up the page for the board.
 
 ## When the morning message calls this skill
 
@@ -151,6 +152,6 @@ The today skill reads the same sources for its YOUR DEALS lines. It doesn't make
 ## Rules
 
 - Read only in reZEN. Nothing in this skill creates, changes, sends or signs anything there.
-- Draft, never send. Never create, change or answer a calendar event from this skill; the under-contract skill owns the calendar.
+- Draft, never send. Never change or answer a calendar event. The only events this skill creates are deadline events the agent said yes to, made by the under-contract skill's calendar step.
 - Create the deal file, never edit one.
 - Plain words. Never say MCP, API or tool call to the agent. Call it "the reZEN reader".

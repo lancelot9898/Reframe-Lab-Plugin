@@ -15,12 +15,14 @@ You already added the Reframe Lab marketplace in week one of the class. Now:
 
 If it says reZEN refused the key, make a new key the same way. Then in Claude go to Settings, then Extensions (on some screens it's Settings, Desktop app, then Manage next to Extensions), open the reZEN reader and paste the new key in. Then revoke the first key in reZEN's Security Settings, because a new key doesn't retire the old one.
 
+Already have the reader? Download it again from step 3 and double-click it. The current version reads your signed contracts, and older ones don't. If it asks for the key again, paste it in.
+
 If you haven't run `/setup` yet, do that first. It takes 45 minutes and it is how Claude knows who you are.
 
 ## The five commands
 
 - **`/new-client`**, or just "new buyer, the Parkers, up to 640 in Golden". The day you meet someone who wants to buy or sell. Their file is started, they're on your people list and your board with a dollar on the line, and the first stretch of the workflow has dates: the reply, the consultation, the agreement. You see one leg at a time, never the whole list, and it asks you at most two yes-or-no questions.
-- **`/under-contract`** and the address, the day a contract is accepted. Ten minutes: every deadline on your calendar with a reminder two days before, the client's what-happens-next email and the handoff to your TC drafted, the deal file started. It is also checkpoint 2.
+- **`/under-contract`** and the address, the day a contract is accepted. Ten minutes. Claude reads every deadline from the signed contract (in reZEN, in your email, or dropped into the chat), you say yes, and each one goes on your calendar with a reminder two days before. The client's what-happens-next email and the handoff to your TC are drafted, and the deal file is started. It is also checkpoint 2.
 - **`/deal`** and a client or an address. Where that deal stands on one page: the stage, the next three dates, what's still open on the contract, what was promised and by whom, what's overdue, the next step. It asks you at most two yes-or-no questions for things that leave no trail, like the sign. The steps between here and the next checkpoint go on your board.
 - **`/deals`**. The board. Everything under contract with its checkpoint and health, your active listings, then everyone before contract in the three stages, with a dollar on every line.
 - **`/checkpoint`** and a client. The flight plan's five moments: before launch or the search, accepted offer, before closing, after closing, the yearly check-in. A short quality check for you, pre-filled from what Claude can see, and a plain update drafted for your client on where things stand and the work done for them.

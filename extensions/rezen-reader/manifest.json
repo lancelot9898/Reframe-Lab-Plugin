@@ -2,9 +2,9 @@
   "manifest_version": "0.2",
   "name": "rezen-reader",
   "display_name": "reZEN reader",
-  "version": "0.1.1",
-  "description": "Lets your chief of staff read your deals in reZEN: open transactions, contract dates, who is on each file, and the checklist. Read-only. It never creates, edits, sends or signs anything.",
-  "long_description": "A read-only window into Real's reZEN for the Reframe Lab Chief of Staff. Generate an API key in reZEN (your photo at the bottom left, Security Settings, Generate Key, with read-only on), paste it here once, and Claude can answer: where are we on the Johnsons, what is still open on the contract, what closes in the next ten days. The key is stored in your computer's keychain, never in a file. Nothing is ever written to reZEN. Commission and payout figures are left out unless you ask for them.",
+  "version": "0.2.0",
+  "description": "Lets your chief of staff read your deals in reZEN: open transactions, contract dates, who is on each file, the checklist, and the deadlines in the signed contract. Read-only. It never creates, edits, sends or signs anything.",
+  "long_description": "A read-only window into Real's reZEN for the Reframe Lab Chief of Staff. Generate an API key in reZEN (your photo at the bottom left, Security Settings, Generate Key, with read-only on), paste it here once, and Claude can answer: where are we on the Johnsons, what is still open on the contract, what closes in the next ten days. It can also read the deadlines from the signed contract uploaded to a deal, so your calendar doesn't wait on the dates being typed into reZEN. The key is stored in your computer's keychain, never in a file. Nothing is ever written to reZEN. Commission and payout figures are left out unless you ask for them.",
   "author": {
     "name": "Lance Pendleton",
     "url": "https://lancependleton.com"
@@ -28,6 +28,7 @@
     { "name": "rezen_transactions", "description": "Your open deals and active listings, one line each." },
     { "name": "rezen_transaction", "description": "One deal in full: dates, people, status, checklist id." },
     { "name": "rezen_checklist", "description": "A deal's checklist: every item, its status, required, due date." },
+    { "name": "rezen_contract", "description": "The signed contract on a deal: its dates and deadlines, plus any counterproposal or amendment." },
     { "name": "rezen_team", "description": "Your team and the agents on it." }
   ],
   "tools_generated": false,

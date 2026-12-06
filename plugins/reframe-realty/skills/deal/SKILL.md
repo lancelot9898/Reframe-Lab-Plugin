@@ -36,7 +36,7 @@ Read only. Change nothing in reZEN, email or the calendar.
 - **Calendar:** events for this address or these people, the last 30 days and the next 60.
 - **Texts:** conversations with the client, the TC and the other agent. "Me" is the agent.
 - **Memory:** everything you hold about this client and this deal.
-- **The step reference:** read `reference/seller-workflow.md` if the agent's side is listing, `reference/buyer-workflow.md` if buyer. It lists every step by phase, who owns it and when it's due relative to the deal's dates. It is what you infer against. Memory lines that start "How I work:" change it for this agent only: a step they've said they don't do is left out, and an owner they name (their TC, their assistant) replaces the reference's owner.
+- **The step reference:** read `reference/seller-workflow.md` if the agent's side is listing, `reference/buyer-workflow.md` if buyer. It lists every step by phase, who owns it and when it's due relative to the deal's dates. It is what you infer against. Memory lines that start "How I work:" change it for this agent's own deals, never for a teammate's deal a team leader is reading: an owner they name (their TC, their assistant) replaces the reference's owner, and a step they've said they don't do is left out, unless it's tied to a checklist item, a contract deadline or a checkpoint, which always stay.
 
 ## 4. Work out where it stands
 
@@ -61,7 +61,7 @@ How each kind of step is usually proven:
 
 **Late** means the due date passed and nothing shows it was done. **A promise** is a line in sent mail or texts like "I'll send", "I'll get back to you", "by Friday"; a promise by them is the client, the other agent or the TC saying the same. A later message that shows it was kept closes it.
 
-Never mark a step done because it should have been. Never move a date because an email proposed one; a date changes when reZEN says so or the agent confirms a signed amendment's date, and until then you report both and flag it.
+A memory line that says a step isn't done, confirmed by the agent on a date, keeps it Open (or Late once it's due) until something dated after that line shows it done. Never mark a step done because it should have been. Never move a date because an email proposed one; a date changes when reZEN says so, when the agent confirms a signed amendment's date, or when the agent corrects it (the wrong skill), and until then you report both and flag it.
 
 **The stretch** is what the deals board shows for this deal: the steps in the current leg and the next, with their marks, in the reference's order, at most 12 (keep the current leg whole and cut the next leg's farthest steps, counting what you cut). For a deal in its first leg after acceptance (a buyer's Inspections, a seller's Under contract), the three acceptance steps at the end of Making an offer (record the contract dates, share the contract, confirm the earnest money) go first and count toward the 12, the way the under-contract skill lays them out. Name the leg by the reference's heading. It runs toward the next checkpoint ahead of the deal: the larger of `checkpoint` and `checkpointDue`, plus 1, 5 at most, so a contract with no checkpoint recorded runs toward 3. One question goes with it, the first of the page's Ask you. The owner is `you`, `assistant`, `TC` or `team lead` (`you` for everything when the agent is solo). When the agent you're working for doesn't own the file, a team leader reading a teammate's deal, write the file owner's first name in place of `you`. Each step carries its role.
 
@@ -102,7 +102,7 @@ What you couldn't reach, every [NEEDS REVIEW], and any two sources that disagree
 
 Rules for the page:
 
-- Dates: the ones the agent confirmed (marked "confirmed by you" in the deal file or memory, whether read from the signed contract, from a signed amendment, or given by the agent) come first, then reZEN, then a contract or amendment read in this run and not yet confirmed, then email. Name both sources when two disagree.
+- Dates: the ones the agent confirmed (marked "confirmed by you" in the deal file or memory, whether read from the signed contract, from a signed amendment, or given by the agent) come first, then reZEN, then a contract or amendment read in this run and not yet confirmed, then email. When two confirmed dates disagree, the later confirmation wins. A date memory holds as pending ("per you", "waiting on the amendment") never replaces a signed one: show both under Gaps. Name both sources when two disagree.
 - The checklist count comes from `rezen_checklist`'s summary: `requiredOpen`.
 - Never put commission, splits or payouts on the page, even if the agent asks about "getting paid"; for that, say "That's in reZEN under the deal" and stop.
 - Never fill a gap with a guess.
@@ -126,7 +126,7 @@ If any confirmed key date isn't on their calendar, also offer: "Want the dates o
 
 1. Find My Brain/Clients/[Client Name]. Create the client folder if it isn't there.
 2. Create a new Google Doc named "YYYY-MM-DD Deal, [address]", today's date. Create only. Never edit, move or delete an earlier one; the dated copies are the record of what you knew and when.
-3. Put in it, in this order: The deal. Flight plan (each of the five checkpoints, passed or not, with its date). Key dates (all of them, not just three, each with its source; carry over "confirmed by you [date]" from the last deal file for every date that hasn't changed; a date not yet confirmed stays out). Contract files (`filesByItem` from `rezen_contract`, or each contract, counterproposal, amendment and addendum item's document count from `rezen_checklist`), on one line. Open on the contract (every required item not accepted, with due dates). Promised. Overdue. Who's on it (names and roles). Steps marked done this run, with the evidence for each. Questions asked and answers given. Next step. Gaps.
+3. Put in it, in this order: The deal. Flight plan (each of the five checkpoints, passed or not, with its date). Key dates (all of them, not just three, each with its source; carry over "confirmed by you [date]" from the last deal file for every date that hasn't changed, and a later confirmation in memory counts as a change; a date not yet confirmed stays out). Contract files (`filesByItem` from `rezen_contract`, or each contract, counterproposal, amendment and addendum item's document count from `rezen_checklist`), on one line. Open on the contract (every required item not accepted, with due dates). Promised. Overdue. Who's on it (names and roles). Steps marked done this run, with the evidence for each. Questions asked and answers given. Next step. Gaps.
 4. Never write commission, splits, payouts, account numbers, loan figures, access codes, or anything about anyone's health or family into it.
 
 **Memory.** Save what still matters next week, each as its own short line naming the client: the address and side, the stage, the closing date and the other key dates (confirmed ones only, never one marked not yet confirmed), the TC, lender, title and other agent by name. Update a line when it changes. Don't save the page, the questions, or any money.

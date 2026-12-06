@@ -4,8 +4,9 @@
 // which page it is. Run with: node scripts/check-plugins.mjs
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 const warn = (m) => console.log(`::warning::${m}`);
 const fail = (m) => errors.push(m);
@@ -30,15 +31,20 @@ for (const p of market.plugins) {
     if (name !== s) fail(`${p.name}/${s}: name is "${name}", not the folder's name`);
     if (!desc) fail(`${p.name}/${s}: no description`);
     else if (desc.length > 1024) warn(`${p.name}/${s}: description is ${desc.length} characters; past 1024 some apps cut it off`);
-    // Files the skill points to, written in backticks with a folder or as an .html file.
-    for (const m of text.matchAll(/`((?:\.\.\/)?[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_.-]+)+\.(?:md|html|json)|[A-Za-z0-9_-]+\.html)`/g)) {
-      if (!existsSync(join(skills, s, m[1]))) fail(`${p.name}/${s}: points to ${m[1]}, which isn't there`);
+    // Files the skill points to: a path with a folder in backticks, or any .html file named anywhere.
+    const refs = new Set([
+      ...[...text.matchAll(/`((?:\.\.\/)?[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_.-]+)+\.(?:md|html|json))`/g)].map((m) => m[1]),
+      ...[...text.matchAll(/(?<![\w\/.-])([A-Za-z0-9_-]+\.html)\b/g)].map((m) => m[1]),
+    ]);
+    for (const ref of refs) {
+      if (!existsSync(join(skills, s, ref))) fail(`${p.name}/${s}: points to ${ref}, which isn't there`);
     }
   }
 }
 
 const board = join(root, "plugins/reframe-realty/skills/deals/dealboard.html");
-if (existsSync(board) && !/^<!-- deals board page \d+ -->$/.test(readFileSync(board, "utf8").split("\n")[1] || "")) {
+if (!existsSync(board)) fail("deals/dealboard.html is missing");
+else if (!/^<!-- deals board page \d+ -->$/.test(readFileSync(board, "utf8").split("\n")[1] || "")) {
   fail("deals/dealboard.html: the second line must be <!-- deals board page N -->");
 }
 

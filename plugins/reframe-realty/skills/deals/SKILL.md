@@ -106,7 +106,8 @@ What you couldn't reach, clients with no dollar, and any two sources that disagr
 Rules for the board:
 
 - One line per client. Couples are one client, spelled the way the agent spells them. A client who is selling and buying has two lines, one per side.
-- Dates: the ones the agent confirmed (marked "confirmed by you" in the deal file or memory) first, then reZEN, then the deal file's other dates, then memory. Never one marked not yet confirmed. Name a conflict under Gaps.
+- Dates: the ones the agent confirmed (marked "confirmed by you" in the deal file or memory) first, and when two confirmed dates disagree, the later confirmation wins; then reZEN, then the deal file's other dates, then memory. Never one marked not yet confirmed, and never one memory holds as pending an amendment. Name a conflict under Gaps.
+- Leave off any deal memory marks "Not my deal: [address]".
 - The only commission figure on the board is each deal's potential GCI (step 4b). Never splits, payouts, rates or anyone's share.
 - Referral transactions appear only as a count under Gaps ("3 referrals open in reZEN"), unless asked.
 
@@ -137,7 +138,7 @@ The board above is text. For the team, the same board lives as a page pinned in 
 Its link is in memory, saved as "My Deals board: [link]". You read and write it with the ArtifactData tool (in some versions, the Artifact tool's read_db and write_db), passing that link as the url.
 
 - Collection `deals`: one document per deal or client on the board.
-- Collection `meta`, document `board`: `lastRun`, `note`, `needsYou` (up to three lines), `shapeNote` (one line), `pace` (`{level, line, at}`, from the pace skill), `team` (true for the team leader's board), `sample`, `page` (which version of the page is published; Keep the page current, below).
+- Collection `meta`, document `board`: `lastRun`, `note`, `needsYou` (up to three lines; the wrong skill may remove one a correction settled), `shapeNote` (one line), `pace` (`{level, line, at}`, from the pace skill), `team` (true for the team leader's board), `sample`, `page` (which version of the page is published; Keep the page current, below).
 
 If memory has no "My Deals board" link, there's no page. Give the board in chat as usual and, once, offer: "Want this pinned in your sidebar? Say 'set up my deals board'." If memory says "My Deals board: off", don't offer.
 
@@ -163,7 +164,7 @@ If you can't reach it (the tool isn't there, or a read fails twice), give the bo
 | openRequired | The count of required checklist items not accepted, from `rezen_checklist`, or null. |
 | checkpoint | 0 to 5: the last checkpoint passed, from memory. |
 | checkpointDue | 1 to 5 when a checkpoint has landed and not been passed, else 0. |
-| stretch | The steps between here and the next checkpoint, with their marks (The stretch, below). The deal, new-client, under-contract and checkpoint skills write it. A board run carries it as it is: never clear it, never rebuild it here. |
+| stretch | The steps between here and the next checkpoint, with their marks (The stretch, below). The deal, new-client, under-contract and checkpoint skills write it, and the wrong skill corrects what an agent says is wrong. A board run carries it as it is: never clear it, never rebuild it here. |
 | health | `late`, `watch` or `ok`, by the rules in step 4. |
 | lastTouch | `YYYY-MM-DD` of the last email, text, meeting or showing, or null. |
 | agent | The agent's name, for the team board. Empty on a solo board. |
@@ -187,7 +188,7 @@ Every card and every pre-contract line opens into its stretch. It is one object 
 | ask | The one yes-or-no question for the most consequential step marked `cant`, or empty. |
 | hear | The opening line of the latest client update drafted for this deal (the checkpoint skill's "Where we are" line, or the under-contract skill's what-happens-next email), or empty. Never a step that didn't happen. |
 
-Who writes it: the new-client skill when a client starts, the deal skill on every run, the under-contract skill at the contract, and the checkpoint skill when it runs or passes a checkpoint. Every mark comes from evidence, the way the deal skill reads it; nobody ticks a box. A board run carries the stretch as it finds it.
+Who writes it: the new-client skill when a client starts, the deal skill on every run, the under-contract skill at the contract, the checkpoint skill when it runs or passes a checkpoint, and the wrong skill for what a correction touched. Every mark comes from evidence, the way the deal skill reads it; nobody ticks a box. A board run carries the stretch as it finds it.
 
 ### Set it up
 

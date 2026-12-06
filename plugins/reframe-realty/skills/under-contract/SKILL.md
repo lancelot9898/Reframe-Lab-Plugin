@@ -70,7 +70,7 @@ Common Colorado names, and the step reference's names for them:
 
 **Check it against reZEN.** From `rezen_transaction`, take its dates: contract acceptance, closing, inspection, financing, HOA documents, sale of buyer's property, other conditions, possession. Where reZEN and the signed contract disagree, use the contract and put the difference under Gaps, so the TC can fix reZEN.
 
-**Fill the rest.** Open the step reference for the side (`../deal/reference/seller-workflow.md` or `../deal/reference/buyer-workflow.md`) and read the line "Dates this workflow keys off." Dates the contract doesn't hold, such as the home inspection itself or the final walkthrough, go in the same message as a short list to fill in. Say: "Give me the ones that apply and skip the rest." Dates they skip are left blank, never guessed.
+**Fill the rest.** Open the step reference for the side (`../deal/reference/seller-workflow.md` or `../deal/reference/buyer-workflow.md`) and read the line "Dates this workflow keys off." Its steps, and who owns them, change by the agent's "How I work:" lines in memory, as the deal skill's step reference says. Dates the contract doesn't hold, such as the home inspection itself or the final walkthrough, go in the same message as a short list to fill in. Say: "Give me the ones that apply and skip the rest." Dates they skip are left blank, never guessed.
 
 **Confirm once.** Show the agent one list, nearest first: the date, what it is, and where it came from ("contract § 10.2", "amendment signed Dec 3", "you"). The ones that don't apply go on one line. Then: "Are these right? Say yes, or tell me what to change." Wait for the answer. Nothing goes on the calendar, the board, the deal file or memory before they say yes. If they change a date, use theirs. Every date they say yes to, change or give is "confirmed by you [today]", with its source beside it; that mark is what puts it ahead of reZEN from now on.
 
@@ -149,3 +149,4 @@ Then, on its own line: "The next thirty days are the heavy ones. Put one evening
 - Draft, never send. The only calendar events you create are the deadline events in step 4, on the agent's own calendar, with no guests. Never change, delete or answer an event.
 - Create the deal file, never edit one.
 - Plain words. Never say MCP, API or tool call to the agent. Call it "the reZEN reader".
+- If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.

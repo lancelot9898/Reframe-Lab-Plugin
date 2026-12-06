@@ -237,3 +237,4 @@ The monday skill may include the board under its own headings. Build it the same
 - Never invent a client, a date, a number or a stage. [NEEDS REVIEW] where something is missing.
 - Plain words. Never say MCP, API, database or artifact to the agent. Call it "the reZEN reader" and "your deals board".
 - The deals board page is read-only for the agent. Never give them a page that lets them edit a deal; they tell you, and you write it.
+- If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.

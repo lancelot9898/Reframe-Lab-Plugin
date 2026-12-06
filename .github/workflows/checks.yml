@@ -1,0 +1,42 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  reader:
+    name: reZEN reader (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    defaults:
+      run:
+        working-directory: extensions/rezen-reader
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: extensions/rezen-reader/package-lock.json
+      - run: npm ci
+      - name: Contract tests (invented contracts only, no reZEN key)
+        run: npm test
+      - name: Manifest
+        run: npx -y @anthropic-ai/mcpb@latest validate manifest.json
+
+  plugins:
+    name: Plugin files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node scripts/check-plugins.mjs

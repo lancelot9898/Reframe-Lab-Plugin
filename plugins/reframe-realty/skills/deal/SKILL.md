@@ -36,7 +36,7 @@ Read only. Change nothing in reZEN, email or the calendar.
 - **Calendar:** events for this address or these people, the last 30 days and the next 60.
 - **Texts:** conversations with the client, the TC and the other agent. "Me" is the agent.
 - **Memory:** everything you hold about this client and this deal.
-- **The step reference:** read `reference/seller-workflow.md` if the agent's side is listing, `reference/buyer-workflow.md` if buyer. It lists every step by phase, who owns it and when it's due relative to the deal's dates. It is what you infer against.
+- **The step reference:** read `reference/seller-workflow.md` if the agent's side is listing, `reference/buyer-workflow.md` if buyer. It lists every step by phase, who owns it and when it's due relative to the deal's dates. It is what you infer against. Memory lines that start "How I work:" change it for this agent only: a step they've said they don't do is left out, and an owner they name (their TC, their assistant) replaces the reference's owner.
 
 ## 4. Work out where it stands
 
@@ -155,3 +155,4 @@ The today skill reads the same sources for its YOUR DEALS lines. It doesn't make
 - Draft, never send. Never change or answer a calendar event. The only events this skill creates are deadline events the agent said yes to, made by the under-contract skill's calendar step.
 - Create the deal file, never edit one.
 - Plain words. Never say MCP, API or tool call to the agent. Call it "the reZEN reader".
+- If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.

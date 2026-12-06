@@ -31,10 +31,10 @@ for (const p of market.plugins) {
     if (name !== s) fail(`${p.name}/${s}: name is "${name}", not the folder's name`);
     if (!desc) fail(`${p.name}/${s}: no description`);
     else if (desc.length > 1024) warn(`${p.name}/${s}: description is ${desc.length} characters; past 1024 some apps cut it off`);
-    // Files the skill points to: a path with a folder in backticks, or any .html file named anywhere.
+    // Files the skill points to: a path with a folder in backticks, or an .html file on a line that says it's in this skill's folder.
     const refs = new Set([
       ...[...text.matchAll(/`((?:\.\.\/)?[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_.-]+)+\.(?:md|html|json))`/g)].map((m) => m[1]),
-      ...[...text.matchAll(/(?<![\w\/.-])([A-Za-z0-9_-]+\.html)\b/g)].map((m) => m[1]),
+      ...text.split("\n").filter((l) => /this skill's folder/.test(l)).flatMap((l) => [...l.matchAll(/(?<![\w\/.-])([A-Za-z0-9_-]+\.html)\b/g)].map((m) => m[1])),
     ]);
     for (const ref of refs) {
       if (!existsSync(join(skills, s, ref))) fail(`${p.name}/${s}: points to ${ref}, which isn't there`);

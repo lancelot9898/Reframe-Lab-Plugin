@@ -12,5 +12,5 @@ Every file here is invented: made-up people, made-up addresses, 555 phone number
 | amend.pdf | An amendment, read whole, with its new price blanked |
 | pkg.pdf | A signed package with a counterproposal bundled after the contract |
 | falsestart.pdf | A contract whose body mentions "addendum" in a long paragraph, which must not be taken for a later document |
-| odd.pdf | Dates written as 2026-12-09, December 9th, 2026 and 12-15-2026, and figures with no dollar sign or commas |
+| odd.pdf | Dates written as 2027-03-10, March 10th, 2027 and 03-16-2027, and figures with no dollar sign or commas |
 | scan.pdf, scancert.pdf | Scans, one with a stamped header on every page and one with an e-signature certificate at the end |

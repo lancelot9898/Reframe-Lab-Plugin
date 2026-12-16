@@ -5,13 +5,13 @@ description: The board, for a real estate agent's chief of staff, as a page in c
 
 # Deals: the board
 
-The agent wants every deal on one page, once a week or whenever they feel behind. Not one deal (that's /deal), all of them, with the ones that need them first. You build it from what reZEN, the deal files, My People and memory already hold. You never ask them to update anything.
+The agent wants every deal on one page, with the ones that need them first. Not one deal (that's /deal), all of them. You build it from what reZEN, the deal files, My People and memory already hold. You never ask them to update anything, and once their board is set up it updates itself every day without them asking (Every day, by itself, below).
 
 Keep it short. Never send anything. Never invent anything.
 
 ## 1. Check what's connected
 
-- **The reZEN reader:** `rezen_transactions`, `rezen_transaction`, `rezen_checklist`, `rezen_me`, `rezen_team`. With it, reZEN is the source for everything under contract and every active listing. Without it, build the board from deal files, My People and memory, and say once at the end: "Install the reZEN reader and the board will read your contracts too."
+- **The reZEN reader:** `rezen_transactions`, `rezen_transaction`, `rezen_checklist`, `rezen_me`, `rezen_team`. With it, reZEN is the source for everything under contract and every active listing. Without it, build the board from deal files, My People and memory, follow When reZEN doesn't answer (below) for the page, and say once at the end: "Install the reZEN reader and the board will read your contracts too."
 - **Google Drive:** for the deal files (My Brain/Clients/*/ "Deal," files) and My People (My Brain/People). Without it, use memory alone and say so under Gaps.
 - **Calendar:** for dates in the next 30 days. Without one, carry on.
 - **Email and texts:** only to check whether a late item was actually done. Don't read the whole inbox for this.
@@ -129,6 +129,10 @@ Save to memory any stage change you learned (for example, a buyer who moved from
 
 In an attended run, end with one line: "Say 'deal' and a name for the full page on any of these." If a client has no dollar, add: "Give me a budget or price for [names] and the shape will be honest."
 
+If memory has a "My Deals board" link but no "My Deals board updates daily" line, and doesn't say "My Deals board: no daily update", their board was made before it updated itself. Set up Every day, by itself (below) now, in one line of explanation: "Your board can update itself once a day, so you never have to ask. Here's the schedule."
+
+The daily scheduled run has its own ending; see The daily run, below.
+
 ## Your deals board, the pinned page
 
 The board above is text. For the team, the same board lives as a page pinned in their Claude sidebar, so they can glance at it the way they glance at My Board: a card per deal with its five checkpoint dots and a health stripe, the active listings, the three pre-contract stages with a dollar on every line, and the shape against 60 / 30 / 10. Every card and every pre-contract line opens into its stretch: the steps between where the deal is and the next checkpoint, each marked done, open or can't tell from the evidence, with one yes-or-no question when a step left no trail. It is read-only. They talk to Claude; the page shows.
@@ -204,24 +208,65 @@ Only in a chat they're in. Never in a scheduled run.
    If there's no Artifact tool, or the publish is refused, stop and say: "Your Claude account can't make the deals board yet. Tell Lance." Don't build a substitute.
 3. **Save to memory:** "My Deals board: [link]. Set up [date]."
 4. **First fill.** Build the board (steps 1 to 5 above) and write it to the page (Update the page, below), with the meta note "First fill." and `page` set to the number on the file's second line (Keep the page current, below).
-5. **Tell them,** in a few short lines: "Your deals board is pinned in the left sidebar in Claude. It updates whenever you say 'deals', and with your Monday report. The dots on each card are the five checkpoints; a red ring means one is due. Open any deal on it for the stretch: the steps to the next checkpoint, marked from what I can see. Say 'deal' and a name for the full page on any of them."
+5. **Put it on a schedule.** Do Every day, by itself, next. It's part of the setup, not an extra.
+6. **Tell them,** in a few short lines: "Your deals board is pinned in the left sidebar in Claude. It updates itself once a day while your computer is on, so you don't have to ask. The dots on each card are the five checkpoints; a red ring means one is due. Open any deal on it for the stretch: the steps to the next checkpoint, marked from what I can see. Say 'deal' and a name for the full page on any of them, or 'deals' if you want it fresh this minute."
+
+### Every day, by itself
+
+Nobody should have to type "deals" to keep the board current. A scheduled task updates it once a day. Set it up only in a chat they're in, as step 5 of Set it up, or when step 8 finds a board without it.
+
+1. **Pick a time their computer is on.** The reZEN reader lives on their computer, so the run needs the computer awake and the Claude desktop app open. Suggest 12:49 PM, or a time they're usually at their desk, a few minutes off the hour.
+2. **Propose a scheduled task** named "Deals board", every day at that time, with no folder, set to run on their computer. Use these instructions, word for word:
+
+```
+This is my scheduled deals board update. Use the deals skill from the Reframe Realty plugin, unattended, and follow its section called The daily run. Read my open deals and active listings in reZEN, my deal files, My People, my calendar and what you remember about my clients, and bring my Deals board up to date. Read only in reZEN. Never send, reply to or forward an email or a text. Never create, change, delete or answer a calendar event. Never create or change a document in my Drive. Never invent a client, a date, a number or a stage. Write [NEEDS REVIEW] instead. If you can't reach reZEN, leave the contracts and listings on my board as they are. Ask me nothing. End with one line.
+```
+
+3. They check the task names no folder, then click Schedule.
+4. They open the task and click Run now once, with the desktop app open. If it asks to allow reading reZEN or updating the board, they choose the option that allows it for all scheduled runs. If it ever asks to send, reply to or forward an email, the answer is no.
+5. Save to memory: "My Deals board updates daily at [time]."
+
+If they don't want it, save "My Deals board: no daily update" and don't offer again. "Update my deals board every day" turns it back on. For a new time, they open Scheduled in the left sidebar, open Deals board and change it there; save the new time to memory.
+
+If the computer is off at that time, the board catches up on the next run, or when they say "deals".
+
+### The daily run
+
+This is the scheduled "Deals board" task, or the request says it's the scheduled deals board update. Nobody is watching. Ask nothing and offer nothing.
+
+1. If memory has no "My Deals board" link, or says "My Deals board: off", stop and end with "No deals board to update."
+2. Build the board: steps 1 to 4b. Build the kind the page already holds: when `meta/board` has `team` true, build it the team way (step 6); otherwise the agent's own.
+3. Update the page (below). That includes `needsYou` and `shapeNote`, written the way step 5 says. Save any stage change you learned (step 7).
+4. Save the day's pace to memory on a weekday, only if today's isn't there yet. On a weekend, write it to the page and leave memory alone.
+5. Last of all, Keep the page current. Every deal is already written by then, so a page that can't be refreshed never holds up the deals.
+6. End with one line and nothing else: "Deals board updated. [N] under contract, [N] listings, [N] before contract." If a source didn't answer, add which one.
+
+No board in the reply, no Google Doc, no calendar event, no notification, no draft. The page is how they see it.
 
 ### Keep the page current
 
-The second line of dealboard.html in this skill's folder says which page it is: `<!-- deals board page N -->`. On a run in a chat they're in that reaches the page, compare N with `meta/board`'s `page`. When `page` is missing or lower than N: read the page for its current version, then publish the file, byte for byte, as a new version of the same page against that version (the same link, with the same icon, description and capabilities as Set it up), then write `page` N into `meta/board` with the rest of the run's fields. A new version of the page changes nothing in the documents; every deal stays. In a scheduled run (the Monday report), carry on with the old page and leave `page` as it is. If the publish is refused, carry on with the old page and say once: "Your deals board page needs a refresh I can't do from here. Tell Lance."
+The second line of dealboard.html in this skill's folder says which page it is: `<!-- deals board page N -->`. On a run in a chat they're in that reaches the page, compare N with `meta/board`'s `page`. When `page` is missing or lower than N: read the page for its current version, then publish the file, byte for byte, as a new version of the same page against that version (the same link, with the same icon, description and capabilities as Set it up), then write `page` N into `meta/board` with the rest of the run's fields. A new version of the page changes nothing in the documents; every deal stays. The daily run does the same, after the deals are written. In the Monday report, carry on with the old page and leave `page` as it is. If the publish is refused, carry on with the old page and, in a chat they're in, say once: "Your deals board page needs a refresh I can't do from here. Tell Lance."
 
 ### Update the page
 
-Every time you build the board, attended or in the Monday report, and memory has a "My Deals board" link:
+Every time you build the board, in a chat, in the daily run or in the Monday report, and memory has a "My Deals board" link:
 
 1. List every document in `deals` (page through if there are more than one page) and get `meta/board`. Keep each document's version for the writes.
 2. For every line on the board you just built, make its key and find its document. Update it if it exists (same key), otherwise add it. Set every field in the table except `stretch`, which you carry over from the document you read (write the fields; never replace the document with one that drops it); set `active` true.
-3. Every document in `deals` with `active` true that is not on the board you just built gets `active` false, with `notes` "Closed [date]" or "Off the board [date]". Never delete.
+3. Every document in `deals` with `active` true that is not on the board you just built gets `active` false, with `notes` "Closed [date]" or "Off the board [date]". Never delete. The one exception is When reZEN doesn't answer, next.
 4. Write `meta/board`: `lastRun` now; `note` one short line, such as "9 under contract, 5 listings, 12 before contract"; `needsYou` the NEEDS YOU lines, at most three; `shapeNote` THE SHAPE's one line; `pace` as `{level, line, at}` from step 4a (for steady, `line` empty); `team` true only for `deals team`; `page` the number now published: N after a publish this run, otherwise the number you read. Create it the first time.
 5. Send the writes as one batch (up to 50 a batch), each pinned with if_version to the version you read. If a write fails on version, read that document again and redo it.
 6. In your reply, one line at the end: "Your deals board is updated."
 
 The page never changes a document. Only you write to it, so there are no conflicts to resolve except your own runs crossing.
+
+### When reZEN doesn't answer
+
+A deal missing from a run that couldn't read reZEN is not a deal that closed. If the reZEN reader isn't there, or a call to it failed twice:
+
+- Never set a document whose stage is `under-contract` or `listing` to `active` false, and never overwrite its dates, price, `gci`, `openRequired` or `health` from an older source. A deal file or memory can still add a new deal or a newer next step.
+- Update the pre-contract lines as usual.
+- Set `meta/board`'s `note` to "Couldn't read reZEN [date]. Contracts and listings are as of the last update." Leave `needsYou` as it is. In a scheduled run, leave `lastRun` as it was too, so the page shows its real age and says so when it gets old.
 
 ### What the page never holds
 

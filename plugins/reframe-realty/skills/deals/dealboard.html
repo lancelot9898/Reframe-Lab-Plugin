@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- deals board page 3 -->
+<!-- deals board page 4 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -151,7 +151,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 <div class="wrap">
   <header class="top">
     <h1>Deals</h1>
-    <p class="sub">Every deal, where it stands, and what's next. Claude keeps it current when you say "deals" or on your Monday report.</p>
+    <p class="sub">Every deal, where it stands, and what's next. Claude updates it once a day, by itself.</p>
   </header>
 
   <div id="sample" class="banner" hidden>This is a sample board. The clients on it are made up.</div>
@@ -197,7 +197,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
   </section>
 
   <footer>
-    <span id="runLine">Say "deals" in Claude and this page updates. Say "deal" and a name for the full page on any one of them.</span>
+    <span id="runLine">Claude updates this page once a day while your computer is on. Say "deal" and a name for the full page on any one of them.</span>
     <span>Each deal opens into its stretch: the steps between here and the next checkpoint, marked done, open or can't tell from what Claude could see.</span>
     <span>Read-only. Nothing here sends anything, and nothing here writes to reZEN.</span>
   </footer>
@@ -350,7 +350,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     });
     var note=$("shapeNote");
     if(meta&&meta.shapeNote) note.textContent=meta.shapeNote;
-    else if(!total) note.textContent=loaded?"Nobody before contract yet. Say 'deals' after your next consult and this fills in.":"";
+    else if(!total) note.textContent=loaded?"Nobody before contract yet. Say 'new buyer' or 'new seller' and a name in Claude to add one.":"";
     else { var pi=Math.round(sInit/total*100); note.textContent=pi<45?"Thin at the top. Next spring comes from the initial-contact column, and it is short.":(pi>75?"Heavy at the top. Time to move a few into conversation.":"The shape is about right. Keep the top column fed."); }
   }
 
@@ -379,7 +379,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 
     $("sample").hidden=!(meta&&meta.sample===true);
     var b=$("banner"), last=meta&&meta.lastRun?parse(meta.lastRun):null;
-    if(last && (Date.now()-last.getTime())>10*86400000){ b.hidden=false; b.textContent="Claude hasn't updated this since "+shortDate(meta.lastRun)+". Say \"deals\" in Claude to refresh it."; } else b.hidden=true;
+    if(last && (Date.now()-last.getTime())>3*86400000){ b.hidden=false; b.textContent="Claude hasn't updated this since "+shortDate(meta.lastRun)+". It updates once a day while your computer is on and the Claude app is open. Say \"deals\" in Claude to refresh it now."; } else b.hidden=true;
     if(last){ $("runLine").textContent="Claude last updated this "+last.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+"."+(meta.note?" "+meta.note:"")+" Say \"deal\" and a name for the full page on any one."; }
   }
 

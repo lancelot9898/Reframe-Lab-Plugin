@@ -29,7 +29,7 @@ If you haven't run `/setup` yet, do that first. It takes 45 minutes and it is ho
 
 Your morning message tells you when a deal has reached a checkpoint and when a required contract item is due. Your Monday report carries the board.
 
-**Want the board on a page?** Say "set up my deals board". It pins a page in your Claude sidebar, next to My Board: a card for every deal with its five checkpoint dots and a color for on track, watch or late, your active listings, everyone before contract with a dollar on every line, and the shape of your pipeline against 60 / 30 / 10. It updates whenever you say "deals" and with your Monday report. Open any deal on it and it shows the stretch: the steps between where it is and the next checkpoint, marked done, open or can't tell from what Claude can see, with one yes-or-no question when a step left no trail. You don't edit it; you tell Claude.
+**Want the board on a page that keeps itself current?** Say "set up my deals board". It pins a page in your Claude sidebar, next to My Board: a card for every deal with its five checkpoint dots and a color for on track, watch or late, your active listings, everyone before contract with a dollar on every line, and the shape of your pipeline against 60 / 30 / 10. It updates itself once a day, so you never have to ask. Setting it up puts a daily task called Deals board under Scheduled; click Schedule, then Run now once. It reads reZEN through your computer, so it runs while your computer is on and the Claude app is open. If your computer was off, it catches up the next day, or say "deals" and it's fresh that minute. Already have a board? Say "deals" once and it offers you the daily schedule. Open any deal on it and it shows the stretch: the steps between where it is and the next checkpoint, marked done, open or can't tell from what Claude can see, with one yes-or-no question when a step left no trail. You don't edit it; you tell Claude.
 
 ## It looks after you too
 
@@ -42,7 +42,7 @@ The same pace that fills your board changes what Claude asks of you. On a busy s
 - **Gmail drafts:** every client update, the TC handoff, the next email. Unsent until you send it.
 - **Your calendar:** the contract deadlines, the closing week, next year's check-in.
 - **Google Drive, My Brain/Clients:** a dated deal file for each deal, from the first conversation on, and the client's one-page flight plan if you want them to have one.
-- **Your sidebar:** the Deals board, if you set it up.
+- **Your sidebar:** the Deals board, if you set it up, updated once a day by itself.
 
 ## What it will and won't do
 
@@ -62,4 +62,4 @@ If the workflow doesn't fit how you work, say so the same way: "that's wrong, my
 
 ## To turn it off
 
-Plugins, Reframe Realty, the three dots, Remove. Then Settings, Extensions, reZEN reader, Remove. That stops Claude reading reZEN, but the key still works until you revoke it in reZEN's Security Settings. Generating a new key doesn't retire the old one. Revoking it does.
+Open Scheduled in the left sidebar, open Deals board and switch off Active. Then Plugins, Reframe Realty, the three dots, Remove. Then Settings, Extensions, reZEN reader, Remove. That stops Claude reading reZEN, but the key still works until you revoke it in reZEN's Security Settings. Generating a new key doesn't retire the old one. Revoking it does.

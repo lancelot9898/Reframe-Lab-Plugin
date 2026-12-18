@@ -1,6 +1,6 @@
 ---
 name: backup
-description: Backs up everything Claude remembers about a real estate agent and their clients into a dated Google Doc, "Claude memory backup YYYY-MM-DD", in My Brain/Backups in their Google Drive. Writes memory out word for word, adds their Instructions for Claude if they paste it in, and says how to restore. Also runs as a monthly scheduled task. Use when the agent says "back up my memory", "back up Claude", "back up what you know", "save what you remember about me", "export my memory", "make a backup", "set up my monthly backup", "how do I restore my memory", or types /backup.
+description: Backs up everything Claude remembers about a real estate agent and their clients into a dated Google Doc, "Claude memory backup YYYY-MM-DD", in My Brain/Backups in their Google Drive. Writes memory out word for word, adds their Instructions for Claude if they paste it in, and says how to restore. Also runs as a monthly scheduled task. Use when the agent says "back up my memory", "back up Claude", "back up what you know", "save what you remember about me", "export my memory", "make a backup", "set up my monthly backup", "how do I restore my memory", or types /backup. Also "turn on my backup" or "turn off my backup".
 ---
 
 # Backup: what Claude remembers, saved to a Google Doc
@@ -10,7 +10,7 @@ Claude's memory lives in the agent's Claude account. Claude's own Export button,
 ## 1. Attended or unattended
 
 - **Attended:** someone typed /backup or asked. Start with step 2.
-- **Unattended:** this is a scheduled task, or the request says it's the scheduled backup. Ask nothing. Skip step 2, and note in the Doc that the instructions weren't included.
+- **Unattended:** this is a scheduled task, the request says it's the scheduled backup, or the today skill's morning run called you. Ask nothing. Skip step 2, and note in the Doc that the instructions weren't included.
 
 ## 2. Instructions for Claude (attended only)
 
@@ -65,7 +65,9 @@ Instructions for Claude
 
 When they want this as a monthly task:
 
-1. Propose a scheduled task named "Monthly memory backup", on the 1st of each month, early morning, with no folder. If monthly isn't offered, weekly works too. Use these instructions, word for word:
+If memory has "Morning run: one task", don't propose a task. Do Turning a job on or off in the today skill, with the line "Memory backup". To turn it off, do the same with "off". The steps below are only for someone who still has separate tasks and has said no to Moving to one morning run in the today skill. Offer that first.
+
+1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then propose a scheduled task named "Monthly memory backup", on the 1st of each month, early morning, with no folder. If monthly isn't offered, weekly works too. Use these instructions, word for word:
 
 ```
 This is my scheduled monthly backup. Use the backup skill from the Chief of Staff plugin, unattended. Write out everything you remember about me and my clients, verbatim, exactly as it appears in your memory. Create a new Google Doc called "Claude memory backup YYYY-MM-DD", with today's date, in My Brain/Backups in my Google Drive. Create only. Never edit or delete a file. Ask me nothing. Write no report.
@@ -79,3 +81,4 @@ This is my scheduled monthly backup. Use the backup skill from the Chief of Staf
 - Never send, share or move anything. Never delete anything.
 - Never invent a memory. Write out only what's there.
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.

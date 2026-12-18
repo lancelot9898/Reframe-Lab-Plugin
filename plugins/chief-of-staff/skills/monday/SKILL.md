@@ -1,6 +1,6 @@
 ---
 name: monday
-description: The Monday report for a real estate agent's chief of staff, and what their Monday scheduled task runs. Puts the agent's week on one page (appointments and deadlines, who's waiting on them, active clients gone quiet, their listings, and this week's birthdays and home anniversaries), drafts one seller update per active listing by following the seller-update skill, drafts home anniversary notes, and saves the report as a Google Doc in My Brain/Reports. Use when the agent says "Monday report", "my Monday report", "run my Monday", "what's my week", "what does my week look like", "plan my week", "who's waiting on me", "who's gone quiet", "who haven't I talked to", "anniversaries this week", "set up my Monday report", or types /monday. Drafts only. Never sends.
+description: The Monday report for a real estate agent's chief of staff, and what their Monday scheduled task runs. Puts the agent's week on one page (appointments and deadlines, who's waiting on them, active clients gone quiet, their listings, and this week's birthdays and home anniversaries), drafts one seller update per active listing by following the seller-update skill, drafts home anniversary notes, and saves the report as a Google Doc in My Brain/Reports. Use when the agent says "Monday report", "my Monday report", "run my Monday", "what's my week", "what does my week look like", "plan my week", "who's waiting on me", "who's gone quiet", "who haven't I talked to", "anniversaries this week", "set up my Monday report", or types /monday. Drafts only. Never sends. Also "turn on my Monday report" or "turn off my Monday report".
 ---
 
 # Monday: your week on one page
@@ -21,7 +21,8 @@ Look at the tools you have in this conversation.
 ## 2. Attended or unattended
 
 - **Attended:** someone typed /monday or asked. Do the steps and finish with the report in step 8. Ask a question only where these steps say to.
-- **Unattended:** this is the Monday scheduled task, or the request says it's the scheduled Monday run. Nobody is watching. Ask nothing. Mark anything missing with [NEEDS REVIEW]. Do every step, then end with the report in step 8 and nothing else. Put any copy-ready drafts after the report.
+- **Unattended:** this is the Monday scheduled task, or the request says it's the scheduled Monday run. Nobody is watching. Ask nothing. Mark anything missing with [NEEDS REVIEW]. First, if a Doc named with today's date and "Monday report" is already in My Brain/Reports, do nothing and end with "Monday report: already done today." Otherwise do every step, then end with the report in step 8 and nothing else. Put any copy-ready drafts after the report.
+- **Inside the morning run:** the today skill's morning run called you. Work unattended. First, if a Doc named with today's date and "Monday report" is already in My Brain/Reports, do nothing and hand back "Monday report: already done today." Otherwise do every step, save the Doc and make the event in 8a, but don't end with the report. Hand back one line, "Monday report: on your calendar at [time] and in My Brain/Reports", and any copy-ready drafts to go at the end of the run's reply.
 
 ## 3. Read
 
@@ -125,7 +126,9 @@ For when no email connector can hold a draft, such as Microsoft 365 without its 
 
 When they want this every Monday:
 
-1. With Gmail, ask them to check that send, reply and forward are set to Blocked, on the Gmail page in Plugins, under Permissions. With Microsoft 365, ask them to check that every tool that sends something for them is set to Blocked, on the Microsoft 365 page in Plugins, under Permissions: send mail, forward mail, send draft and respond to event, and on a work account the Teams tools that send or post, automatic replies and inbox rules. If any is set to something else, stop and help them set it to Blocked first. Never test it by sending.
+If memory has "Morning run: one task", don't propose a task. Do Turning a job on or off in the today skill, with the line "Monday report". To turn it off, do the same with "off". The steps below are only for someone who still has separate tasks and has said no to Moving to one morning run in the today skill. Offer that first.
+
+1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done.
 2. Propose a scheduled task named "Monday report", every Monday at 7:20 AM or the time they pick, with no folder. Use these instructions, word for word:
 
 ```
@@ -143,3 +146,5 @@ This is my scheduled Monday report. Use the monday skill from the Chief of Staff
 - Never recommend a price. That's the agent's call.
 - Never draft to a client who's gone quiet unless the agent asks.
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

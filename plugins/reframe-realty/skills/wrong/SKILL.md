@@ -108,3 +108,5 @@ When the team leader says "corrections", "what's been wrong", "show me the misse
 - Their word wins over anything you inferred or read in reZEN, email or memory. A signed contract gives way only to a signed amendment, or to your own misreading of it.
 - Never save money anywhere, and never put it in the note or the log.
 - Plain words. Never say MCP, API or tool call to the agent. Call it "the reZEN reader" and "your deals board".
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

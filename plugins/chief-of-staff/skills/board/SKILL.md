@@ -78,7 +78,7 @@ Only in a chat they're in. Never in a scheduled run.
    - capabilities, exactly: `{"db":{"rules":[{"path":"","read":"admin","write":"owner"}]},"user":{}}`
    - pin: true, so it's pinned in their sidebar.
 
-   If there's no Artifact tool, or the publish is refused, stop and say: "Your Claude account can't make the board yet. Post a screenshot of this in Questions in the community." Don't build a substitute.
+   If there's no Artifact tool, or the publish is refused, stop and say: "I can't make your board in this chat. Close the Claude app, open it again, start a new chat and say 'set up my board'. Still stuck? Send Lance or Ana a screenshot of this message." Until then, answer "what's on my board" as a short list in the chat. Don't build another page in its place.
 3. **Save to memory:** "My Board: [link]. Set up [date]."
 4. **First fill.** Read the last 7 days the way the today skill does (email, sent mail, texts if they have the text export, calendar, memory, the Compass file and meeting notes in their client folders), and drop promises a later email or text shows they already kept. Don't draft replies or make prep pages. Then do Update the board, steps 1 to 7, and set the meta note to "First fill, from the last 7 days." If they have nothing open, that's fine. The page tells them to add one.
 5. **Tell them,** in a few short lines:

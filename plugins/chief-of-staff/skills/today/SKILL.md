@@ -1,6 +1,6 @@
 ---
 name: today
-description: The morning message for a real estate agent's chief of staff, and what their "Morning message" scheduled task runs every weekday. Reads the last day of email, today's calendar, My People and memory, then writes one short message for their phone: the three things that matter today, today's appointments and dated deal items. Drafts the replies they owe in Gmail or Outlook, a prep page for each client appointment and any home anniversary, birthday or rate note that's due, then updates their board, with the Friday scoreboard on Fridays. Use when the agent says "what do I owe", "what do I owe people", "what's on my plate", "what did I miss", "catch me up", "catch me up on my inbox", "who do I need to get back to", "draft my replies", "run my morning", "my morning message", "what's on today", "prep me for today", "set up my morning message", "change my morning message", "put this first in my morning message", or types /today. Drafts only. Never sends.
+description: The morning message for a real estate agent's chief of staff, and what their "Morning message" scheduled task runs every weekday. Reads the last day of email, today's calendar, My People and memory, then writes one short message for their phone: the three things that matter today, today's appointments and dated deal items. Drafts the replies they owe in Gmail or Outlook, a prep page for each client appointment and any home anniversary, birthday or rate note that's due, then updates their board, with the Friday scoreboard on Fridays. Use when the agent says "what do I owe", "lock sending", "what do I owe people", "what's on my plate", "what did I miss", "catch me up", "catch me up on my inbox", "who do I need to get back to", "draft my replies", "run my morning", "my morning message", "what's on today", "prep me for today", "set up my morning message", "change my morning message", "put this first in my morning message", or types /today. Drafts only. Never sends.
 ---
 
 # Today: your morning message
@@ -22,8 +22,8 @@ Look at the tools you have in this conversation.
 
 How drafts work depends on their email:
 
-- **Gmail:** create each draft in Gmail. Never use Gmail's send, reply or forward tools. Reply and forward send at once. The agent set them to Blocked in week 1. If one ever looks allowed, still never use it.
-- **Microsoft 365 (Outlook):** create each draft in Outlook with Microsoft 365's draft tools, as a reply draft inside the thread when there is one. Never use its tools that send mail, forward mail, send a draft, answer an event, post in Teams, set automatic replies or make inbox rules. They send at once, and the agent set them to Blocked. If Microsoft 365 has no draft tool, or it fails, write copy-ready drafts (below) instead and say once, under ALSO: "Your Microsoft 365 connection can't save drafts in Outlook, so they're below to copy." Never say a draft is in Outlook unless the tool confirmed it.
+- **Gmail:** create each draft in Gmail. Never use Gmail's send, reply or forward tools. Reply and forward send at once. In a chat they're in, if memory doesn't have "Send lock: confirmed", do Lock sending (below) before the first draft. If a send tool ever looks allowed, still never use it.
+- **Microsoft 365 (Outlook):** create each draft in Outlook with Microsoft 365's draft tools, as a reply draft inside the thread when there is one. Never use its tools that send mail, forward mail, send a draft, answer an event, post in Teams, set automatic replies or make inbox rules. They send at once. In a chat they're in, if memory doesn't have "Send lock: confirmed", do Lock sending (below) before the first draft. If Microsoft 365 has no draft tool, or it fails, write copy-ready drafts (below) instead and say once, under ALSO: "Your Microsoft 365 connection can't save drafts in Outlook, so they're below to copy." Never say a draft is in Outlook unless the tool confirmed it.
 - **Both connected:** read both. Gmail threads get Gmail drafts. Outlook threads get Outlook drafts.
 
 ## 2. Attended or unattended
@@ -186,11 +186,36 @@ In an unattended run, after you've written the message, put it on their own cale
 - When you list TODAY, leave out events titled "Morning message".
 
 
+## Lock sending
+
+Do this once, in a chat they're in, before the first draft goes into their mail and before any schedule. If memory has "Send lock: confirmed", skip it. If the memory line doesn't name an email that's connected now, do the steps for that one and update the line. If no email is connected, there is nothing to lock. Skip it and go on. Do it the day they connect one.
+
+In an unattended run, never do these steps and never hold a draft back for them. If memory has no "Send lock: confirmed", add one line under ALSO: "One safety step is waiting, two minutes. Say 'lock sending' next time you're here."
+
+Say why in one line: "First, let's make sure I can never send an email for you. Two minutes, and you only do it once." If they say they did this in week 1: "Good. Let's confirm it once so I never ask again." Then one step at a time, waiting for "done" after each.
+
+With Gmail:
+
+1. "Click Plugins in the left sidebar."
+2. "Click Gmail, then Permissions."
+3. "Set send, reply and forward to Blocked. Leave create draft alone."
+4. Ask one question: "Do all three say Blocked now?"
+
+With Microsoft 365:
+
+1. "Click Plugins in the left sidebar."
+2. "Click Microsoft 365, then Permissions."
+3. "Find these four and set each one to Blocked: send mail, forward mail, send draft, respond to event. Don't change anything with 'draft' at the start of its name."
+4. "Is this a work account? If yes, also block anything that says Teams, automatic replies or inbox rules."
+5. Ask one question: "Do they all say Blocked now?"
+
+On yes, save to memory: "Send lock: confirmed [date], [Gmail, Microsoft 365 or both]." With both connected, do each in turn. If they can't find a screen, ask what they see and guide them from there. If it still isn't set, say "Until that's locked, I'll write your replies here in the chat for you to copy", put no drafts in their mail and propose no schedule. Never test it by sending. If a send tool ever looks allowed, still never use it.
+
 ## 9. Set up the Morning message
 
 When they say "set up my morning message", or want this on a schedule:
 
-1. **Check the send lock.** With Gmail, ask them to check that send, reply and forward are set to Blocked, on the Gmail page in Plugins, under Permissions. With Microsoft 365, ask them to check that every tool that sends something for them is set to Blocked, on the Microsoft 365 page in Plugins, under Permissions: send mail, forward mail, send draft and respond to event, and on a work account the Teams tools that send or post, automatic replies and inbox rules. If any is set to something else, stop and help them set it to Blocked first. Never test it by sending.
+1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps above first, and propose no schedule until they are done.
 2. **Propose a scheduled task** named "Morning message", every weekday at 6:40 AM, or the time they pick, a few minutes off the hour, with no folder. Use these instructions, word for word:
 
 ```

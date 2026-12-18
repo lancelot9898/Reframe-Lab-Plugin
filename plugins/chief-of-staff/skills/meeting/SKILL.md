@@ -158,3 +158,5 @@ Short, in this order:
 - The only events you create are reminders on their own calendar, with no guests. Never change, move, delete or answer an event.
 - Never invent anything. Flag gaps with [NEEDS REVIEW].
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

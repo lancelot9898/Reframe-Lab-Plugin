@@ -119,7 +119,7 @@ For "make a just listed post for 14 Oak Lane" and the like:
 
 When they want the review every month:
 
-1. Propose a scheduled task named "Marketing review", on the 1st of every month at 8:10 AM or the time they pick, with no folder. Before they save it, they check the schedule it shows says monthly. If the app can't set a monthly schedule, use the first Monday of each month instead.
+1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then propose a scheduled task named "Marketing review", on the 1st of every month at 8:10 AM or the time they pick, with no folder. Before they save it, they check the schedule it shows says monthly. If the app can't set a monthly schedule, use the first Monday of each month instead.
 2. Use these instructions, word for word:
 
 ```
@@ -137,3 +137,4 @@ This is my scheduled marketing review. Use the marketing skill from the Chief of
 - Clients stay private unless the agent says otherwise.
 - Fair housing in every caption, graphic and newsletter.
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.

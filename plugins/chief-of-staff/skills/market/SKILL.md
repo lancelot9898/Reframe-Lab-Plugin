@@ -27,7 +27,7 @@ Use the first of these that you have, and name it:
 3. **Flexmls or their MLS,** if their MLS has switched on a connector for them.
 4. **Zillow,** if it's connected. It shows homes for sale and recently sold, with counts and examples. It doesn't give median prices, inventory trends or month-over-month changes, so don't work those out from a sample of listings. Use Zillow only for "how many are for sale right now" and named examples, with the date you looked.
 
-If you have none of these, ask for an export: "Download your MLS's market statistics report for [area], or an RPR market activity report, and attach it here." Don't build anything until you have a source.
+If you have none of these, ask for an export: "Download your MLS's market statistics report for [area], or an RPR market activity report, and attach it here." Don't build anything until you have a source. If they don't know where to find either report, say: "Ask your MLS or your office for the monthly market statistics for [area]. A PDF or a screenshot is fine. Drop it here and I'll build from it."
 
 Never use your own sense of the market, numbers from your training, or a news article's national figures as local numbers. If the source doesn't give a figure, leave it off the page.
 

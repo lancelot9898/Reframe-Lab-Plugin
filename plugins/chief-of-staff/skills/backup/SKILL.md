@@ -65,7 +65,7 @@ Instructions for Claude
 
 When they want this as a monthly task:
 
-1. Propose a scheduled task named "Monthly memory backup", on the 1st of each month, early morning, with no folder. If monthly isn't offered, weekly works too. Use these instructions, word for word:
+1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then propose a scheduled task named "Monthly memory backup", on the 1st of each month, early morning, with no folder. If monthly isn't offered, weekly works too. Use these instructions, word for word:
 
 ```
 This is my scheduled monthly backup. Use the backup skill from the Chief of Staff plugin, unattended. Write out everything you remember about me and my clients, verbatim, exactly as it appears in your memory. Create a new Google Doc called "Claude memory backup YYYY-MM-DD", with today's date, in My Brain/Backups in my Google Drive. Create only. Never edit or delete a file. Ask me nothing. Write no report.
@@ -79,3 +79,4 @@ This is my scheduled monthly backup. Use the backup skill from the Chief of Staf
 - Never send, share or move anything. Never delete anything.
 - Never invent a memory. Write out only what's there.
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.

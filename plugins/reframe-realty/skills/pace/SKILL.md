@@ -66,7 +66,7 @@ On a quiet day, the morning message gets one past client to check in on, with th
 
 **The line under ALSO:** "Quiet stretch. [Name], who closed in [month]: a check-in is written below." Or, for an email: "a check-in is in your drafts."
 
-On the first quiet day, add: "A quiet week is not a failing week. One person a day, then let the day be what it is." On a **long quiet** (ten days), add once: "Your thirty minutes of outreach is the floor. Is it on the calendar? Say the day and time and I'll put it there." If they give one, create a weekly event "Outreach, thirty minutes", that day and time, shown as busy, no guests, and save it to memory.
+On the first quiet day, add: "A quiet week is not a failing week. One person a day, then let the day be what it is." On a **long quiet** (ten days), add once: "Thirty minutes a week with the people you already know is the floor. Is it on the calendar? Say the day and time and I'll put it there." If they give one, create a weekly event "People I know, thirty minutes", that day and time, shown as busy, no guests, and save it to memory.
 
 ## 4. The checkpoints that cost the most
 
@@ -104,7 +104,8 @@ That is the whole set. Don't add rest lines anywhere else.
 ## Rules
 
 - One line a day from this skill, at most. Never two days running with the same line. Never on a day the agent turned it off.
-- Draft, never send. The only calendar events this skill creates are "Break" and "Outreach, thirty minutes", on the agent's own calendar, with no guests.
+- Draft, never send. The only calendar events this skill creates are "Break" and "People I know, thirty minutes", on the agent's own calendar, with no guests.
 - A check-in never asks for anything.
 - Never clinical, never a lecture. No "self-care" as a label, no "you should", no "remember to".
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

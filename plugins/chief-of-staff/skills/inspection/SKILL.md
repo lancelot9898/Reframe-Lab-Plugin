@@ -111,3 +111,5 @@ Then offer to draft an email to the client with the plain-English summary. With 
 - Costs are ranges with sources, never quotes.
 - The other side gets only the chosen items, never the full report.
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

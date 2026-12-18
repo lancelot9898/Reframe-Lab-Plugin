@@ -17,7 +17,7 @@ If it says reZEN refused the key, make a new key the same way. Then in Claude go
 
 Already have the reader? Download it again from step 3 and double-click it. The current version reads your signed contracts, and older ones don't. If it asks for the key again, paste it in.
 
-If you haven't run `/setup` yet, do that first. It takes 45 minutes and it is how Claude knows who you are.
+If you haven't done Day one yet, do that first: open a new chat and say "day one". It takes about fifteen minutes and ends with your first morning message.
 
 ## The five commands
 

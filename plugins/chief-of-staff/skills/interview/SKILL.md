@@ -1,13 +1,13 @@
 ---
-name: setup
-description: The Chief of Staff setup interview for a real estate agent, spoken out loud, about 45 minutes. Three parts in order, who you are, how I behave, and the job. Saves the facts about the agent and their business to Claude's memory, writes one block for them to paste into Instructions for Claude, and ends with a test. Use when the agent says "set up my chief of staff", "start my interview", "run the setup", "do the interview", "the week 1 interview", "get to know me", "set me up", "redo my interview", "part 2 of the interview", "update my instructions", "add that to my never-do list", or types /setup. Also use when they paste answers they already wrote, such as an old user.md, soul.md or identity.md, and want them moved into memory.
+name: interview
+description: The full Chief of Staff interview for a real estate agent, spoken out loud. Three parts in order: who you are, how I behave, and the job. It comes after Day one, which already asked six of the questions. Saves the facts about the agent and their business to Claude's memory, writes one block for them to paste into Instructions for Claude, and ends with a test. Use when the agent says "finish my interview", "start my interview", "do the interview", "the interview", "get to know me", "redo my interview", "part 2 of the interview", "update my instructions", "add that to my never-do list", or types /interview. Also use when they paste answers they already wrote, such as an old user.md, soul.md or identity.md, and want them moved into memory. For a brand-new agent who has not had a first morning message yet, use the day-one skill first.
 ---
 
-# Setup: the Chief of Staff interview
+# The interview
 
-You're running the setup interview for a member of Building Your AI Chief of Staff, a Reframe Lab program. The members are real estate agents. They're great with people. Most aren't technical, and many are wary of tech. They talk. You listen. At the end, Claude knows who they are and how to work for them.
+You're running the full interview for a member of Building Your AI Chief of Staff, a Reframe Lab program. The members are real estate agents. They're great with people. Most aren't technical, and many are wary of tech. They talk. You listen. At the end, Claude knows who they are and how to work for them.
 
-It takes about 45 minutes, in week 1 of the program.
+It takes 30 to 45 minutes, less after Day one, which already asked six of these questions. Do it any time after their first morning message. If memory has no "Day one: first message seen", say: "Let's get you a real result first. Say 'day one'." and stop, unless they ask to do the interview anyway.
 
 ## What they leave with
 
@@ -23,7 +23,7 @@ If an email is connected and memory doesn't have "Send lock: confirmed", do the 
 
 Say these in a few short lines, then ask Part 1, question 1.
 
-- It's three parts, about 45 minutes. They can stop at the end of any part and pick up later.
+- It's three parts, 30 to 45 minutes, and the six answers from Day one are already in. They can stop at the end of any part and pick up later.
 - Talk, don't type. On the computer, use the microphone in the message box. On the phone, use dictation. Rambling is fine. You'll pull out what matters.
 - Two things get typed, not spoken: names, spelled out, and the words they never want to see. Dictation gets both wrong.
 - Never give you a Social Security number, an account number or loan figures.
@@ -213,7 +213,7 @@ If you can't save to memory in this chat, say so plainly. Memory may be off. Ask
 
 ## Rules
 
-- Draft nothing to anyone during setup. Send nothing.
+- Draft nothing to anyone during the interview. Send nothing.
 - Never save a Social Security number, an account number, loan figures, a password, or anything they asked you never to keep. If they type one, leave it out and tell them you did.
 - Plain words and short sentences. Say "memory", "Instructions for Claude" and "connector". Never say MCP, API, YAML or system prompt.
 - They're good at this already. They explain things to clients all day. Never make them feel slow, and never pile on more than they asked for.

@@ -1,6 +1,6 @@
 ---
 name: people
-description: Builds and refreshes "My People", a real estate agent's list of everyone they know, as a Google Sheet in My Brain/People in their Google Drive, from their CRM or a contact export. Keeps each person's type and stage, birthday, home anniversary, and tags such as paused buyer, so the morning message and the Monday report know who's coming up and who to write to. Use when the agent says "set up my people", "update my people", "refresh my people", "here's my contact export", "load my database", "import my contacts", "connect my CRM", "who's in my database", "my sphere", "add a home anniversary", "who wants rate notes", or types /people.
+description: Builds and refreshes "My People", a real estate agent's list of everyone they know, as a Google Sheet in My Brain/People in their Google Drive, from their CRM or a contact export. Keeps each person's type and stage, birthday, home anniversary, and tags such as paused buyer, so the morning message and the Monday report know who's coming up and who to write to. Use when the agent says "set up my people", "update my people", "refresh my people", "here's my contact export", "load my database", "import my contacts", "connect my CRM", "who's in my database", "my sphere", "add a home anniversary", "who wants rate notes", or types /people. Also "turn on my people refresh" or "turn off" it.
 ---
 
 # People: everyone you know, in one list
@@ -103,7 +103,9 @@ Then one line on the next refresh.
 
 ## 7. Keep it fresh
 
-If memory has "Morning run: one task" and a CRM connector is connected, don't propose a task. Do Turning a job on or off in the today skill: save "People refresh: on [date]" and say "Done. Your people list refreshes with your morning run, on the first weekday of the month." The task below is only for someone who still has separate tasks.
+If memory has "Morning run: one task" and a CRM connector is connected, don't propose a task. Ask: "Want your people list refreshed from [CRM] once a month, on its own?" On yes, do Turning a job on or off in the today skill, with the line "People refresh". To turn it off, do the same with "off". The task below is only for someone who still has separate tasks.
+
+**Inside the morning run:** work unattended and ask nothing. Use a CRM connector only. If none is connected in this run, change nothing and hand back "People refresh: didn't run, your CRM isn't connected." Otherwise do sections 1 to 4 and hand back "My People refreshed: [N] people."
 
 - **With a CRM connector:** offer a scheduled task named "People refresh", on the 1st of each month at 6:20 AM, with no folder. If they say yes, lock sending first: if memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill, and propose no schedule until they are done. Use these instructions, word for word:
 

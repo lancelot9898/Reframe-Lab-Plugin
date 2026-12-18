@@ -39,19 +39,12 @@ Everything else arrives on a schedule or starts when you ask in plain words. You
 
 ## What arrives on its own
 
-One scheduled task carries all of it. You set it up once, on day one. To add the Monday report or a monthly job later, you say "turn on my Monday report" and that's it.
+One scheduled task carries all of it. You set it up once, on day one, and it brings your morning message. The rest is off until you ask: say "turn on my Monday report", and the same for your marketing review, your backup or your people refresh.
 
 - **Every weekday morning:** your morning message, as a 7:00 calendar alert on your phone, and by email too if you're on Google Calendar. If you set up your board, the same run updates it.
 - **Every Friday:** the Friday scoreboard, at the top of your morning message and your board.
-- **Every Monday:** your week on one page, with an update drafted for each seller.
-- **The 1st of every month:** your marketing review, with posts and a newsletter planned and drafted.
-
-## The jobs, week by week
-
-- **Week 1, a result first:** day-one (your first morning message, six questions, and tomorrow's on your phone), today (your morning message), interview (the rest of how you work, and your showings on your calendar if you use ShowingTime), brand (your brand kit), people (My People, from your CRM or an export).
-- **Week 2, your day:** meeting (after every conversation, from a voice note or Plaud, Zoom, Fathom, Granola, Otter or Fireflies), client (one page on anyone, and prep pages), backup (a monthly copy of what Claude remembers).
-- **Week 3, your people and your listings:** monday (the Monday report), seller-update (the Monday letter to each seller), rates (notes to paused buyers when rates move), market (a market report when you need one), compass (the weekly Compass check, for Compass agents), texts (your text messages, on a Mac, through the text export in tools/text-export), board (My Board, pinned in your Claude sidebar: five things in Now at most, filled and cleared every weekday morning, with the Friday scoreboard).
-- **Week 4, your marketing:** marketing (the monthly review, posts and newsletter), cma (a CMA), inspection (the inspection response).
+- **Every Monday, once you turn it on:** your week on one page, with an update drafted for each seller.
+- **The first week of every month, once you turn them on:** your marketing review, a backup of what Claude remembers, and a fresh people list.
 
 ## On the Reframe Realty team?
 

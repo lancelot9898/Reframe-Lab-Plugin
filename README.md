@@ -48,7 +48,7 @@ One scheduled task carries all of it. You set it up once, on day one, and it bri
 
 ## On the Reframe Realty team?
 
-Add the Reframe Realty plugin too, from the same marketplace: Plugins, search Reframe Realty, Add. It adds the deal layer, reading your deals in reZEN through the reZEN reader. The team sheet is at `plugins/reframe-realty/README.md`. The Chief of Staff plugin works the same with or without it.
+The team's deal jobs live in their own marketplace. Add it once: Plugins, Add, Add marketplace, Add from a repository, paste `lancelot9898/Reframe-Realty-Plugin`, Sync, then search Reframe Realty and Add. The team sheet is that repository's README. If you added Reframe Realty before 18 December, remove that one first: Plugins, Reframe Realty, the three dots, Remove. Your deals and memory stay. The Chief of Staff plugin works the same with or without it.
 
 ## It drafts. You send.
 

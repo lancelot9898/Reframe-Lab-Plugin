@@ -135,7 +135,7 @@ This is my scheduled weekly Compass check. Use the compass skill from the Chief 
 4. They open the task and click Run now once, with Chrome open and signed in to Compass. If it asks to allow a tool or a site, they choose the option that allows it for all scheduled runs.
 5. Save to memory: "Compass check is scheduled weekly, [day] at [time]."
 
-If the laptop is shut at that time, the run ends with the skipped line from step 2 and tries again the next week. They can run /compass by hand any time.
+If the laptop is shut at that time, the run ends with the skipped line from section 2 and tries again the next week. They can run /compass by hand any time.
 
 ## Rules
 

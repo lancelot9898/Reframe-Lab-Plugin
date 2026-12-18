@@ -143,3 +143,4 @@ From the morning message: nothing. The morning message says the page is ready.
 - Read only, except the prep page, which you create and never edit afterward.
 - Plain words. Never say MCP, API or tool call to the agent.
 - In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

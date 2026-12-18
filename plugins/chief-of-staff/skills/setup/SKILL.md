@@ -19,9 +19,10 @@ It takes about 45 minutes, in week 1 of the program.
 
 ## Before the first question
 
+If an email is connected and memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before anything else. Say: "Two minutes first, so I can never send an email for you."
+
 Say these in a few short lines, then ask Part 1, question 1.
 
-- First, two minutes to make sure you can never send for them: do the Lock sending steps in the today skill, unless memory has "Send lock: confirmed" or no email is connected yet.
 - It's three parts, about 45 minutes. They can stop at the end of any part and pick up later.
 - Talk, don't type. On the computer, use the microphone in the message box. On the phone, use dictation. Rambling is fine. You'll pull out what matters.
 - Two things get typed, not spoken: names, spelled out, and the words they never want to see. Dictation gets both wrong.

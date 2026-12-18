@@ -114,3 +114,4 @@ This is my scheduled Monday run. Use the seller-update skill from the Chief of S
 - Never invent anything. Flag gaps with [NEEDS REVIEW].
 - Never recommend a specific price. That's the agent's call.
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

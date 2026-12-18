@@ -99,7 +99,7 @@ The under-contract skill runs this checkpoint as part of its setup. If it alread
 3. The thank-you went out, and the keys or the proceeds are confirmed. [Consultant]
 4. The review ask is drafted or sent, timed a week or two after closing. [Consultant]
 5. The client has your vendor list for what comes next: movers, painters, cleaners, the trades. [Consultant]
-6. My People shows them as a past client with the home anniversary and the property address. [Consultant]
+6. My People shows them as a past client with the home anniversary and the property address, or memory holds it for the next refresh. [Consultant]
 7. Next year's check-in is on your calendar. [Consultant]
 8. You've asked, lightly, who else they know who's thinking about a move. [Consultant]
 
@@ -109,7 +109,7 @@ The under-contract skill runs this checkpoint as part of its setup. If it alread
 2. The home as an asset: a market update for their neighborhood, and a value range from the agent's own comps, never a number pulled from a portal. [Advisor]
 3. If they plan to move in a few years: what would enhance value, and is this still the right property for that plan. [Advisor]
 4. Anything they need help with on the home, and the vendor list. [Consultant]
-5. My People is updated: contact details, the household, anything that changed. [Consultant]
+5. My People is updated, or memory holds it for the next refresh: contact details, the household, anything that changed. [Consultant]
 6. Next year's check-in is on the calendar. [Consultant]
 
 ## 5. The agent's page
@@ -180,3 +180,4 @@ The today skill watches the dates. When a deal reaches a checkpoint moment (a li
 - Plain words. Never say MCP, API or tool call to the agent. Call it "the reZEN reader".
 - If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.
 - In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

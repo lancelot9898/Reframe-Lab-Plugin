@@ -103,7 +103,7 @@ Then one line on the next refresh.
 
 ## 7. Keep it fresh
 
-- **With a CRM connector:** **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then offer a scheduled task named "People refresh", on the 1st of each month at 6:20 AM, with no folder. Use these instructions, word for word:
+- **With a CRM connector:** offer a scheduled task named "People refresh", on the 1st of each month at 6:20 AM, with no folder. If they say yes, lock sending first: if memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill, and propose no schedule until they are done. Use these instructions, word for word:
 
 ```
 This is my scheduled monthly people refresh. Use the people skill from the Chief of Staff plugin, unattended. Read every contact from my CRM and refresh My People in My Brain/People in my Google Drive. Keep the old sheet in My Brain/People/Old. Never delete a file, and never change anything in my CRM. Ask me nothing.

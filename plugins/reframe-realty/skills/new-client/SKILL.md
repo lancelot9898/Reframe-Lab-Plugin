@@ -1,6 +1,6 @@
 ---
 name: new-client
-description: The start of a new buyer or seller, for a real estate agent's chief of staff. The moment an agent has a new potential buyer or seller, this opens the client's folder and first deal file, puts them in their stage with a dollar on the line, adds them to My People and the deals board, and sets the clock on the first stretch of the workflow, the steps from the first conversation to the signed agreement and checkpoint 1, so the agent sees what is due this week without a checklist. Use when the agent says "new buyer", "new seller", "new client", "I've got a new buyer", "met a seller today", "someone wants to sell their house", "the Parkers want to buy", "start the Parkers", "start a file for", "new lead", "I just got a referral", or types /new-client followed by a side and a name. Drafts only. Never sends. Nothing in reZEN.
+description: The start of a new buyer or seller, for a real estate agent's chief of staff. The moment an agent has a new potential buyer or seller, this opens the client's folder and first deal file, puts them in their stage with a dollar on the line, saves them for My People, adds them to the deals board, and sets the clock on the first stretch of the workflow, the steps from the first conversation to the signed agreement and checkpoint 1, so the agent sees what is due this week without a checklist. Use when the agent says "new buyer", "new seller", "new client", "I've got a new buyer", "met a seller today", "someone wants to sell their house", "the Parkers want to buy", "start the Parkers", "start a file for", "new lead", "I just got a referral", or types /new-client followed by a side and a name. Drafts only. Never sends. Nothing in reZEN.
 ---
 
 # New client: the start of the flight plan
@@ -38,7 +38,7 @@ Take everything you can from what they said. "New buyer, the Parkers, up to 640 
 
 Anything missing, ask for in one message, as a short list: "Give me what you have and skip the rest." Never ask a second round. What they skip stays blank.
 
-**Already have them?** Check memory and My Brain/Clients first. If this client already has a "Deal," file for this side (a "buyer search" file for a buyer; a file named for an address or "listing" for a seller), don't start again: say "I have the Parkers already. Say 'deal Parkers' for where it stands." and stop. A seller's file doesn't block a new buyer search for the same family, or the other way round. If they're in My People as a client but have no deal file, carry on and update their row.
+**Already have them?** Check memory and My Brain/Clients first. If this client already has a "Deal," file for this side (a "buyer search" file for a buyer; a file named for an address or "listing" for a seller), don't start again: say "I have the Parkers already. Say 'deal Parkers' for where it stands." and stop. A seller's file doesn't block a new buyer search for the same family, or the other way round. If they're in My People as a client but have no deal file, carry on.
 
 ## 3. Put them in a stage
 
@@ -80,7 +80,7 @@ Without Drive, the same contents go in your reply under "Your deal file".
 
 ## 6. My People and memory
 
-**My People.** Don't edit the sheet: Google Drive can't change a sheet that's already there. Save one line to memory the way the people skill does for one person: "My People: [name], client, [buyer or seller], $[number], source [what they said], last contact [start date]." It goes into the sheet at the next refresh, and the morning message reads memory, so it counts from tomorrow. If there's no My People sheet, skip this and say once at the end: "Say 'set up my people' and I'll keep them in your list too."
+**My People.** Don't edit the sheet. Google Drive can't change a sheet that's already there. Save one line to memory that names the client: "[Name]: client, [buyer or seller], $[number], source [what they said], last contact [start date]." The people skill adds them to the sheet at the next refresh. The morning message and the deals board read memory, so they count today. If there's no My People sheet, still save the line, and say once at the end: "Say 'set up my people' and I'll keep them in your list too."
 
 **Memory.** Save, as short lines naming the client: the side and the number; the stage; the start date; the areas or address; the consultation date when it's booked; the source; the next step and its due date; and every answer they give you, as a dated fact ("Parkers: first reply sent 12-03"), so nobody asks again. Update a line when it changes. Don't save the page.
 
@@ -115,7 +115,7 @@ Under about 200 words, so it reads on a phone.
 
 **Checkpoint 1** lands [when, from the table]. For a buyer: "When they sign, say 'checkpoint [client]'." For a seller: "The day before it goes live, say 'checkpoint [client]'."
 
-**Filed:** one line on what went where: the deal file, My People, your deals board, memory. Name only what actually happened.
+**Filed:** one line on what went where: the deal file, your deals board, memory. For My People say "in your people list at the next refresh". Name only what actually happened.
 
 **Ask you:**
 - [A yes-or-no question for a Can't tell step.] At most two. Leave the heading out if there are none.
@@ -151,3 +151,4 @@ With the reZEN reader installed, the today skill reads the newest "Deal," file i
 - Plain words. Never say MCP, API, database or artifact to the agent. Call it "your deals board" and "the reZEN reader".
 - If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.
 - In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

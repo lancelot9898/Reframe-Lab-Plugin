@@ -4,13 +4,13 @@ For the Reframe Realty team at Real, on top of the Chief of Staff you already ha
 
 Nothing here sends anything, and nothing here writes to reZEN. It reads, it drafts, you send.
 
-## Install it once, three clicks and a double-click
+## Install it once, about ten minutes
 
 You already added the Reframe Lab marketplace in week one of the class. Now:
 
 1. In the Claude desktop app, click Plugins in the left sidebar, search **Reframe Realty**, and click **Add**.
 2. In reZEN, click your photo at the bottom left, then **Security Settings**, then **Generate Key**. Give the key a name, turn on read-only, and save. Copy it.
-3. [Download rezen-reader.mcpb](https://github.com/lancelot9898/Reframe-Lab-Plugin/releases/latest/download/rezen-reader.mcpb). It's also on the [release page](https://github.com/lancelot9898/Reframe-Lab-Plugin/releases/latest), under **Assets**. Double-click it and Claude asks for the key. Paste it. It stays in your Mac's keychain, not in a file, and nobody else, Lance included, can see it or your deals through it.
+3. [Download rezen-reader.mcpb](https://github.com/lancelot9898/Reframe-Lab-Plugin/releases/latest/download/rezen-reader.mcpb). It's also on the [release page](https://github.com/lancelot9898/Reframe-Lab-Plugin/releases/latest), under **Assets**. Double-click it and Claude asks for the key. Paste it. It stays in your computer's own password store (Keychain on a Mac, Credential Manager on Windows), not in a file, and nobody else, Lance included, can see it or your deals through it.
 4. In a new chat, type `/deals`. If it lists your open deals, you're done.
 
 If it says reZEN refused the key, make a new key the same way. Then in Claude go to Settings, then Extensions (on some screens it's Settings, Desktop app, then Manage next to Extensions), open the reZEN reader and paste the new key in. Then revoke the first key in reZEN's Security Settings, because a new key doesn't retire the old one.

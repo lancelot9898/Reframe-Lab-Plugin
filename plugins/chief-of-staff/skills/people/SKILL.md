@@ -77,7 +77,7 @@ Google Drive can create a new Google Sheet from your list, but it can't change a
 
 Don't put the people themselves in memory. The sheet holds them.
 
-If Google Drive isn't connected, say in one line that connecting Google Drive in Plugins, in the left sidebar, lets you keep My People for them. Then stop. A list this size doesn't belong in a reply.
+If Google Drive isn't connected, say in one line that connecting Google Drive in Plugins, in the left sidebar, lets you keep My People for them, and that once it's connected they say "set up my people" again. Then stop. A list this size doesn't belong in a reply.
 
 ## 5. One person at a time
 
@@ -103,7 +103,7 @@ Then one line on the next refresh.
 
 ## 7. Keep it fresh
 
-- **With a CRM connector:** offer a scheduled task named "People refresh", on the 1st of each month at 6:20 AM, with no folder. Use these instructions, word for word:
+- **With a CRM connector:** **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then offer a scheduled task named "People refresh", on the 1st of each month at 6:20 AM, with no folder. Use these instructions, word for word:
 
 ```
 This is my scheduled monthly people refresh. Use the people skill from the Chief of Staff plugin, unattended. Read every contact from my CRM and refresh My People in My Brain/People in my Google Drive. Keep the old sheet in My Brain/People/Old. Never delete a file, and never change anything in my CRM. Ask me nothing.
@@ -120,3 +120,4 @@ This is my scheduled monthly people refresh. Use the people skill from the Chief
 - Never invite anyone to anything. The only event you ever create here is their own monthly reminder.
 - Never invent a person, a date or a detail. Blank beats a guess.
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.

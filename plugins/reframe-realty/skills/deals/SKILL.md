@@ -89,13 +89,13 @@ At most three lines, the most consequential first: a late item, a date in the ne
 A deal sitting at a checkpoint it hasn't run (closing inside 5 business days with checkpoint 3 not passed, for example) is Watch at least, and the NEEDS YOU line says "checkpoint [client]".
 
 **SEARCHING / PREPARING TO LIST**
-- [Client], $[budget or price]. Last touch [date]. Next: [what].
+- [Client], $[budget or price]. Last contact [date]. Next: [what].
 
 **NURTURING**
-- [Client], $[number]. Last touch [date].
+- [Client], $[number]. Last contact [date].
 
 **INITIAL CONTACT**
-- [Client], $[number]. Last touch [date].
+- [Client], $[number]. Last contact [date].
 
 **THE SHAPE**
 [N] initial contact, [N] nurturing, [N] searching or preparing: [the split as percentages] against 60 / 30 / 10. One line on what it means: for example, "Thin at the top. Spring comes from the initial-contact column, and there are four names in it."
@@ -205,7 +205,7 @@ Only in a chat they're in. Never in a scheduled run.
    - capabilities, exactly: `{"db":{"rules":[{"path":"","read":"admin","write":"owner"}]},"user":{}}`
    - pin: true, so it's pinned in their sidebar.
 
-   If there's no Artifact tool, or the publish is refused, stop and say: "Your Claude account can't make the deals board yet. Tell Lance." Don't build a substitute.
+   If there's no Artifact tool, or the publish is refused, stop and say: "Your Claude can't make the deals board from here yet. Update the Claude app, then open a new chat and say 'set up my deals board' again. If it still won't, text Lance a screenshot of this message." Until then, "deals" still gives the whole board in the chat. Don't build a substitute.
 3. **Save to memory:** "My Deals board: [link]. Set up [date]."
 4. **First fill.** Build the board (steps 1 to 5 above) and write it to the page (Update the page, below), with the meta note "First fill." and `page` set to the number on the file's second line (Keep the page current, below).
 5. **Put it on a schedule.** Do Every day, by itself, next. It's part of the setup, not an extra.
@@ -216,7 +216,7 @@ Only in a chat they're in. Never in a scheduled run.
 Nobody should have to type "deals" to keep the board current. A scheduled task updates it once a day. Set it up only in a chat they're in, as step 5 of Set it up, or when step 8 finds a board without it.
 
 1. **Pick a time their computer is on.** The reZEN reader lives on their computer, so the run needs the computer awake and the Claude desktop app open. Suggest 12:49 PM, or a time they're usually at their desk, a few minutes off the hour.
-2. **Propose a scheduled task** named "Deals board", every day at that time, with no folder, set to run on their computer. Use these instructions, word for word:
+2. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then **propose a scheduled task** named "Deals board", every day at that time, with no folder. Tell them: "On the task, turn on Require this computer, so it runs here where your reZEN reader is." If they don't see that switch, ask what they do see before going on. Use these instructions, word for word:
 
 ```
 This is my scheduled deals board update. Use the deals skill from the Reframe Realty plugin, unattended, and follow its section called The daily run. Read my open deals and active listings in reZEN, my deal files, My People, my calendar and what you remember about my clients, and bring my Deals board up to date. Read only in reZEN. Never send, reply to or forward an email or a text. Never create, change, delete or answer a calendar event. Never create or change a document in my Drive. Never invent a client, a date, a number or a stage. Write [NEEDS REVIEW] instead. If you can't reach reZEN, leave the contracts and listings on my board as they are. Ask me nothing. End with one line.
@@ -284,3 +284,4 @@ The monday skill may include the board under its own headings. Build it the same
 - Plain words. Never say MCP, API, database or artifact to the agent. Call it "the reZEN reader" and "your deals board".
 - The deals board page is read-only for the agent. Never give them a page that lets them edit a deal; they tell you, and you write it.
 - If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.

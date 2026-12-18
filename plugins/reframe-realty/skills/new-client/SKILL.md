@@ -80,7 +80,7 @@ Without Drive, the same contents go in your reply under "Your deal file".
 
 ## 6. My People and memory
 
-**My People.** Open the Google Sheet "My People" in My Brain/People. Find the client's row by name; add one if there's none. Set Type to client, Stage to buyer or seller, Budget or price to the number, Source to what they said, Last contact to the start date. Leave every other cell as it was. Never change another row. If there's no My People sheet, skip this and say once at the end: "Say 'set up my people' and I'll keep them in your list too."
+**My People.** Don't edit the sheet: Google Drive can't change a sheet that's already there. Save one line to memory the way the people skill does for one person: "My People: [name], client, [buyer or seller], $[number], source [what they said], last contact [start date]." It goes into the sheet at the next refresh, and the morning message reads memory, so it counts from tomorrow. If there's no My People sheet, skip this and say once at the end: "Say 'set up my people' and I'll keep them in your list too."
 
 **Memory.** Save, as short lines naming the client: the side and the number; the stage; the start date; the areas or address; the consultation date when it's booked; the source; the next step and its due date; and every answer they give you, as a dated fact ("Parkers: first reply sent 12-03"), so nobody asks again. Update a line when it changes. Don't save the page.
 
@@ -150,3 +150,4 @@ With the reZEN reader installed, the today skill reads the newest "Deal," file i
 - Never commission, splits, payouts, account numbers or loan figures anywhere. The budget or expected price is the one dollar that belongs on the line.
 - Plain words. Never say MCP, API, database or artifact to the agent. Call it "your deals board" and "the reZEN reader".
 - If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.

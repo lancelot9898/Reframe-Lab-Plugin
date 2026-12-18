@@ -179,3 +179,4 @@ The today skill watches the dates. When a deal reaches a checkpoint moment (a li
 - Create the deal file and the flight plan, never edit one.
 - Plain words. Never say MCP, API or tool call to the agent. Call it "the reZEN reader".
 - If the agent says something here is wrong, the wrong skill takes it from there: it puts it right for them and drafts the note to Lance.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.

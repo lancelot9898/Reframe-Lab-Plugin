@@ -97,7 +97,7 @@ From My People, and from memory, find anyone whose home anniversary or birthday 
 - Skip anyone who already has a note for this occasion in their drafts or sent mail.
 - **Home anniversaries come first.** "A year ago this week you got the keys" is a note people keep. If the checkpoint skill (Reframe Realty plugin) is installed, the anniversary of a closing is also checkpoint 5, the yearly check-in: the note asks whether their goals have changed and offers a market update on their home, and YOUR DEALS carries the checkpoint line. Without it, the anniversary note stays as it is.
 - **A birthday note needs one real detail** from memory, a meeting note or a recent email, such as the trip they mentioned or the kitchen they were redoing. Without one, don't draft it. Under ALSO, write: "[Name]'s birthday is [day]. Tell me one thing you know about them and I'll draft it."
-- Every note carries one real detail and nothing invented. No market update, no request for a referral or a review, no "checking in". A few sentences, in their voice, signed the way they sign.
+- Every note carries one real detail and nothing invented. No market update, no request for a referral or a review, no "checking in". A few sentences, in their voice, signed the way they sign. That holds for these notes only. For the Reframe Realty team the workflow leads: its own steps after closing, such as asking whether anyone they know could use help and the home value updates, still happen on the workflow's dates as their own messages.
 
 ### The pace, for the Reframe Realty team
 

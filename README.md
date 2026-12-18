@@ -6,14 +6,14 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 
 - Claude Pro, or any paid Claude plan. Plugins don't work on the free plan.
 - The Claude desktop app, on a Mac or a Windows computer. One job needs a Mac: reading your text messages.
-- Gmail and Google Calendar, or Outlook through Microsoft 365, connected in Plugins, in the left sidebar. Google Drive too, for My People, client notes, prep pages and backups.
-- The Claude app on your phone, signed in with the same email. Your calendar app too, Google Calendar or Outlook, with notifications on, because your morning message arrives there as an alert.
+- A Gmail or Outlook address your clients write to. Day one walks you through connecting it. Google Drive comes later.
+- Your calendar app on your phone, Google Calendar or Outlook, with notifications on. Your morning message arrives there as an alert.
 - On Outlook? Read "If you use Outlook" below first.
 
 ## Install it once
 
-1. Open the Claude desktop app.
-2. Click Plugins in the left sidebar.
+1. Open the Claude desktop app. Not claude.ai in a web browser.
+2. Click Plugins in the left sidebar. (On an older app it says Customize. Same place.)
 3. Click Add at the top right, then Add marketplace.
 4. Click Add from a repository.
 5. In the URL box, type `lancelot9898/Reframe-Lab-Plugin`
@@ -21,11 +21,11 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 7. In the Plugins search box, type Chief of staff. Click the one by Lance Pendleton.
 8. Click Add at the top right.
 
-You're done when you type / in a new chat and see the Chief of Staff jobs, such as day-one, today, meeting and client.
+You're done when you say "day one" in a new chat and it answers with step one.
 
 ## Then say "day one"
 
-Open a new chat and say "day one". In about fifteen minutes, one step at a time, Claude connects your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and puts tomorrow's message on your phone and in your email. Stop any time. Say "day one" again and it picks up where you left off.
+Open a new chat and say "day one". In about twenty minutes, one step at a time, Claude walks you through connecting your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and sets your morning message to arrive on your phone every weekday. Stop any time. Say "day one" again and it picks up where you left off.
 
 Something not working, on any day? Say "check my setup".
 
@@ -57,7 +57,7 @@ Add the Reframe Realty plugin too, from the same marketplace: Plugins, search Re
 
 ## It drafts. You send.
 
-Nothing in this plugin sends an email or a text. Your replies wait in your Drafts until you read them and press send. On day one Claude walks you through setting the tools that send email to Blocked, so it can't send even by mistake.
+Nothing in this plugin sends an email or a text. Your replies wait in your Drafts until you read them and press send. Day one walks you through blocking the tools that send, so Claude can't send even by mistake.
 
 ## If you use Outlook
 

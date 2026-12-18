@@ -1,6 +1,6 @@
 ---
 name: today
-description: The morning message for a real estate agent's chief of staff, and what their "Morning message" scheduled task runs every weekday. Reads the last day of email, today's calendar, My People and memory, then writes one short message for their phone: the three things that matter today, today's appointments and dated deal items. Drafts the replies they owe in Gmail or Outlook, a prep page for each client appointment and any home anniversary, birthday or rate note that's due, then updates their board, with the Friday scoreboard on Fridays. Use when the agent says "what do I owe", "lock sending", "what do I owe people", "what's on my plate", "what did I miss", "catch me up", "catch me up on my inbox", "who do I need to get back to", "draft my replies", "run my morning", "my morning message", "what's on today", "prep me for today", "set up my morning message", "change my morning message", "put this first in my morning message", or types /today. Drafts only. Never sends.
+description: The morning message for a real estate agent's chief of staff, and what their "Morning message" scheduled task runs every weekday. Reads the last day of email, today's calendar, My People and memory, then writes one short message for their phone: the three things that matter today, today's appointments and dated deal items. Drafts the replies they owe in Gmail or Outlook, a prep page for each client appointment and any home anniversary, birthday or rate note that's due, then updates their board, with the Friday scoreboard on Fridays. Use when the agent says "what do I owe", "lock sending", "what's on my plate", "what did I miss", "catch me up", "who do I need to get back to", "draft my replies", "run my morning", "my morning message", "what's on today", "prep me for today", "set up my morning message", "change my morning message", "put this first in my morning message", or types /today. Not for a morning message that didn't come (the day-one skill). Drafts only. Never sends.
 ---
 
 # Today: your morning message
@@ -15,7 +15,7 @@ Look at the tools you have in this conversation.
 
 - **Email:** Gmail, or Microsoft 365 (Outlook). With neither, say in one line, "Connect Gmail or Microsoft 365 in Plugins, in the left sidebar, then say 'day one'." Then stop.
 - **Calendar:** Google Calendar, or Microsoft 365. Without one, carry on and say so under ALSO.
-- **Google Drive:** for My People, the Compass file and prep pages. Without it, skip those parts and say so under ALSO.
+- **Google Drive:** for My People, the Compass file and prep pages. Without it, skip those parts and say so under ALSO. Say it once, then save to memory that you said it.
 - **Board:** if memory has "My Board" with a link, you'll update it in step 6. Without it, say nothing about a board.
 - **Texts (Mac only):** if they set up the text export, Google Drive has a folder My Brain/Texts with files named "Texts" and a date. Without that folder, leave texts out and say nothing about them.
 - **The reZEN reader (Reframe Realty team):** if the tools `rezen_transactions`, `rezen_transaction` and `rezen_checklist` are there, you'll read their open deals and contract checklists in step 3. Without them, say nothing about reZEN.
@@ -26,7 +26,7 @@ How drafts work depends on their email:
 - **Microsoft 365 (Outlook):** create each draft in Outlook with Microsoft 365's draft tools, as a reply draft inside the thread when there is one. Never use its tools that send mail, forward mail, send a draft, answer an event, post in Teams, set automatic replies or make inbox rules. They send at once. In a chat they're in, if memory doesn't have "Send lock: confirmed", do Lock sending (below) before the first draft. If Microsoft 365 has no draft tool, or it fails, write copy-ready drafts (below) instead and say once, under ALSO: "Your Microsoft 365 connection can't save drafts in Outlook, so they're below to copy." Never say a draft is in Outlook unless the tool confirmed it.
 - **Both connected:** read both. Gmail threads get Gmail drafts. Outlook threads get Outlook drafts.
 
-If memory holds little about them, carry on. Write in the voice of their own sent mail. In a chat they're in, when memory has no "Day one: first message seen" and this run wasn't started by the day-one skill, end with one line: "Say 'day one' and I'll set this up to arrive every morning."
+If memory holds little about them, carry on. Write in the voice of their own sent mail. In a chat they're in, when memory has no "Day one: first message seen", doesn't say the morning message is scheduled, and this run wasn't started by the day-one skill, end with one line: "Say 'day one' and I'll set this up to arrive every weekday morning." Then leave out the line at the end of step 8.
 
 ## 2. Attended or unattended
 
@@ -41,7 +41,7 @@ Use the time zone on their calendar for every date and time.
 - **Email received in the last 24 hours.** On a Monday, go back to Friday morning so the weekend isn't missed. Skip newsletters, receipts, ads, listing alerts, automated notices and e-signature notices.
 - **Their sent email from the last 7 days,** to catch promises that fall due today.
 - **Today's calendar,** and the next 10 days for deal dates.
-- **Memory:** the people involved, what they want to know first thing in the morning, how they want this message to look, any promise that's due today or late, and deal facts such as close dates.
+- **Memory:** the people involved, what they want to know first thing in the morning, how they want this message to look, the words they never want used, how they like to be written to, names to spell right, any promise that's due today or late, and deal facts such as close dates.
 - **My People:** the Google Sheet named "My People" in My Brain/People. Read it for birthdays and home anniversaries in the next 7 days, and for buyers with Rate notes set to yes. Memory counts too: a home anniversary, a birthday or a buyer who asked to hear about rates that the agent told you in plain words is just as real as a row in the sheet. If there's no My People sheet, skip this. In an attended run, add one line under ALSO: "Say 'update my people' to add birthdays and home anniversaries."
 - **Compass:** if Google Drive has a "Compass this week" file in My Brain/Compass from the last 7 days, read it for deal dates due today, late, or in the next 10 days.
 - **reZEN:** with the reZEN reader, call `rezen_transactions` for the open deals and active listings. For each sale or lease closing in the next 30 days, or accepted in the last 7 days, call `rezen_transaction` for its dates and `rezen_checklist` with `onlyOpen` true for the required items still open. Never pass `includeMoney`. Also read the newest "Deal," file in each client's folder in My Brain/Clients, for promises and the last next step. If the Reframe Realty plugin is installed, its deal skill's step reference says which steps are due when; use it to spot a dated step with no trail. Without that plugin, skip the step check and keep to dates.
@@ -136,6 +136,7 @@ For when no email connector can hold a draft, such as Microsoft 365 without its 
 - Every time is in their calendar's time zone.
 - Every item points to something real: an email, an event, a row in My People, a line in memory or the Compass file.
 - Nothing in the message is a guess.
+- No word from their never-use line is in any draft.
 
 ## 8. The morning message
 
@@ -172,7 +173,7 @@ Good morning, [first name]. Nothing needs you this morning. Today: [the first ap
 
 **Behind the drafts.** After the message, under a line that says "Behind the drafts", give one line per client draft: who it's to and the facts it used, with where each came from, such as "Hendersons: closing date Nov 14, from Sarah's email of Oct 26." This lets them check a draft in seconds. Facts never go into the email itself.
 
-**In an attended run**, if memory doesn't say their morning message is scheduled, end with one line: "Want this on your phone every weekday morning? Say 'set up my morning message.'"
+**In an attended run**, if memory doesn't say their morning message is scheduled, end with one line: "Want this on your phone every weekday morning? Say 'set up my morning message.'" Leave this line out when the day-one skill started this run.
 
 ## 8a. Put it on their phone
 
@@ -190,26 +191,26 @@ In an unattended run, after you've written the message, put it on their own cale
 
 ## Lock sending
 
-Do this once, in a chat they're in, before the first draft goes into their mail and before any schedule. If memory has "Send lock: confirmed", skip it. If the memory line doesn't name an email that's connected now, do the steps for that one and update the line. If no email is connected, there is nothing to lock. Skip it and go on. Do it the day they connect one.
+Do this once, in a chat they're in, before the first draft goes into their mail and before any schedule. If memory has "Send lock: confirmed", skip it, unless they say Claude asked to send something. Then walk it again. If the memory line doesn't name an email that's connected now, do the steps for that one and update the line. If no email is connected, there is nothing to lock. Skip it and go on. Do it the day they connect one.
 
 In an unattended run, never do these steps and never hold a draft back for them. If memory has no "Send lock: confirmed", add one line under ALSO: "One safety step is waiting, two minutes. Say 'lock sending' next time you're here."
 
-Say why in one line: "First, let's make sure I can never send an email for you. Two minutes, and you only do it once." If they say they did this in week 1: "Good. Let's confirm it once so I never ask again." Then one step at a time, waiting for "done" after each.
+Say why in one line: "First, let's make sure I can never send an email for you. Two minutes, and you only do it once." If they say they already did this: "Good. Let's confirm it once so I never ask again." Then one step at a time, waiting for "done" after each.
 
 With Gmail:
 
-1. "Click Plugins in the left sidebar."
+1. "Click Plugins in the left sidebar. If you see Customize instead, click that."
 2. "Click Gmail, then Permissions."
 3. "Set send, reply and forward to Blocked. Leave create draft alone."
-4. Ask one question: "Do all three say Blocked now?"
+4. Ask one question: "Do all three say Blocked now?" If they see no send, reply or forward in the list, ask "What do you see under Permissions?" If nothing there can send, that counts as locked. Save the line.
 
 With Microsoft 365:
 
-1. "Click Plugins in the left sidebar."
+1. "Click Plugins in the left sidebar. If you see Customize instead, click that."
 2. "Click Microsoft 365, then Permissions."
 3. "Find these four and set each one to Blocked: send mail, forward mail, send draft, respond to event. Don't change anything with 'draft' at the start of its name."
-4. "Is this a work account? If yes, also block anything that says Teams, automatic replies or inbox rules."
-5. Ask one question: "Do they all say Blocked now?"
+4. Ask: "Is this a work account?" If yes: "Also set anything that says Teams, automatic replies or inbox rules to Blocked."
+5. Ask: "Do they all say Blocked now?"
 
 On yes, save to memory: "Send lock: confirmed [date], [Gmail, Microsoft 365 or both]." With both connected, do each in turn. If they can't find a screen, ask what they see and guide them from there. If it still isn't set, say "Until that's locked, I'll write your replies here in the chat for you to copy", put no drafts in their mail and propose no schedule. Never test it by sending. If a send tool ever looks allowed, still never use it.
 
@@ -218,18 +219,18 @@ On yes, save to memory: "Send lock: confirmed [date], [Gmail, Microsoft 365 or b
 When they say "set up my morning message", or want this on a schedule:
 
 1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps above first, and propose no schedule until they are done.
-2. **Propose a scheduled task** named "Morning message", every weekday at 6:40 AM, or the time they pick, a few minutes off the hour, with no folder. Use these instructions, word for word:
+2. **Ask how they want it to reach them first,** before you propose anything, and save the answer to memory. One question: with Google Calendar, "I'll put it on your phone at 7:00 each weekday, and email it to you too. Is 7:00 right?" With Outlook, "I'll put it on your phone at 7:00 each weekday. Is 7:00 right?"
+   - **On their phone and by email (the default on Google Calendar).** Each run puts a 7:00 AM event called Morning message on their own Google Calendar, with the message inside, as in step 8a, and the same event emails them a reminder at 7:00, to the address of that Google account. They need the Google Calendar app on their phone, signed in to the same Google account, with its notifications allowed. Save: "Morning message: phone alert and email at 7:00."
+   - **On their phone only,** if they don't want the email. Each run puts a 7:00 AM event called Morning message on their own Google Calendar, with the message inside, as in step 8a. They need the Google Calendar app on their phone, signed in to the same Google account, with its notifications allowed. They tap the alert, and the message is in the event. Save: "Morning message: phone alert at 7:00."
+   - **A different time.** Save the time they say, such as 6:45 or 7:30. Keep the task's start 20 minutes earlier.
+   - **Outlook.** The event goes on their Outlook calendar, and the Outlook app on their phone gives the alert, with its notifications allowed. There's no email copy. If Microsoft 365 can't add events for them, the message waits in Claude, under Scheduled, and they open the Claude app in the morning. Save: "Morning message: Outlook calendar alert at 7:00."
+   - Never send it from their email. If they ask for that, explain that the tools that send stay Blocked, so nothing can ever leave their account without them, and the calendar alert gets them the same message.
+3. **Propose a scheduled task** named "Morning message", every weekday, starting 20 minutes before the time they want it, 6:40 AM by default, a few minutes off the hour, with no folder. Use these instructions, word for word:
 
 ```
 This is my scheduled morning message. Use the today skill from the Chief of Staff plugin, unattended. Read my last day of email, today's calendar, my My People list and what you remember about me. Draft up to five replies in my voice and leave them in my email drafts, or after the message if my email can't hold drafts. Make a prep page in my Google Drive for each client appointment today, and draft any home anniversary, birthday or rate note that's due. Never send, reply to or forward an email. The only calendar event you may create is today's Morning message on my own calendar, with no guests. Never change, delete or answer an event, and never invite anyone to anything. Never invent a name, number, date or commitment. Write [NEEDS REVIEW] instead. Your final reply is my morning message, with the Behind the drafts lines under it, and nothing else.
 ```
 
-3. **Ask how they want it to reach them,** and save the answer to memory.
-   - **On their phone (the default).** Each run puts a 7:00 AM event called Morning message on their own Google Calendar, with the message inside, as in step 8a. They need the Google Calendar app on their phone, signed in to the same Google account, with its notifications allowed. They tap the alert, and the message is in the event. Save: "Morning message: phone alert at 7:00."
-   - **By email too.** The same event also emails them a reminder at 7:00, to the address of that Google account, with the message in it. Save: "Morning message: phone alert and email at 7:00."
-   - **A different time.** Save the time they say, such as 6:45 or 7:30. Keep the task's start at least 15 minutes earlier.
-   - **Outlook.** The event goes on their Outlook calendar, and the Outlook app on their phone gives the alert, with its notifications allowed. There's no email copy. If Microsoft 365 can't add events for them, the message waits in Claude, under Scheduled, and they open the Claude app in the morning. Save: "Morning message: Outlook calendar alert at 7:00."
-   - Never send it from their email. If they ask for that, explain that the tools that send stay Blocked, so nothing can ever leave their account without them, and the calendar alert gets them the same message.
 4. They check the task names no folder, then click Schedule.
 5. They open the task and click Run now once, the day they make it. If it asks to allow a tool, they choose the option that allows it for all scheduled runs. If it ever asks to send, reply to or forward an email, the answer is no. A draft, including a reply draft, is fine.
 6. Save to memory: "Morning message is scheduled weekdays at [task time], delivered at [delivery time] as [a phone alert / a phone alert and email]."

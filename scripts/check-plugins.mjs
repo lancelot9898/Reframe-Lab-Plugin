@@ -42,9 +42,12 @@ for (const p of market.plugins) {
 }
 
 const board = join(root, "plugins/reframe-realty/skills/deals/dealboard.html");
-if (!existsSync(board)) fail("deals/dealboard.html is missing");
-else if (!/^<!-- deals board page \d+ -->$/.test(readFileSync(board, "utf8").split("\n")[1] || "")) {
-  fail("deals/dealboard.html: the second line must be <!-- deals board page N -->");
+// The deals board lives in the team plugin, which has its own repository. Check it only where that plugin is present.
+if (existsSync(join(root, "plugins/reframe-realty"))) {
+  if (!existsSync(board)) fail("deals/dealboard.html is missing");
+  else if (!/^<!-- deals board page \d+ -->$/.test(readFileSync(board, "utf8").split("\n")[1] || "")) {
+    fail("deals/dealboard.html: the second line must be <!-- deals board page N -->");
+}
 }
 
 if (errors.length) {

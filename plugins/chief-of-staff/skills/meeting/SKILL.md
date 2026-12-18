@@ -1,6 +1,6 @@
 ---
 name: meeting
-description: Turns a real estate agent's meeting into a follow-up email draft to the client, a list of every commitment with dates, a reminder on their own calendar for each dated to-do, a dated meeting note in the client's Google Drive folder (My Brain/Clients), and lasting client facts saved to memory. Works from a voice note, typed notes, a pasted transcript, or the latest recording from Plaud, Zoom, Fathom, Granola, Otter or Fireflies. Use when the agent says "I just left a meeting", "just got out of a listing appointment", "here's my voice note", "write the follow-up", "follow up on my meeting with", "draft the follow-up from my showing", "file this meeting", "pull my last Plaud recording", "turn this transcript into a follow-up", "notes from my buyer consult", "I'm about to record", or types /meeting. Drafts only. Never sends.
+description: Turns a real estate agent's meeting into a follow-up email draft to the client, a list of every commitment with dates, a reminder on their own calendar for each dated to-do, a dated meeting note in the client's Google Drive folder (My Brain/Clients), and lasting client facts saved to memory. Works from a voice note, typed notes, a pasted transcript, or the latest recording from Plaud, Zoom, Fathom, Granola, Otter or Fireflies. Use when the agent says "I just met with", "I just left a meeting", "just got out of a listing appointment", "here's my voice note", "write the follow-up", "follow up on my meeting with", "draft the follow-up from my showing", "file this meeting", "pull my last Plaud recording", "turn this transcript into a follow-up", "notes from my buyer consult", "I'm about to record", or types /meeting. Drafts only. Never sends.
 ---
 
 # Meeting: from conversation to follow-up
@@ -158,3 +158,5 @@ Short, in this order:
 - The only events you create are reminders on their own calendar, with no guests. Never change, move, delete or answer an event.
 - Never invent anything. Flag gaps with [NEEDS REVIEW].
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

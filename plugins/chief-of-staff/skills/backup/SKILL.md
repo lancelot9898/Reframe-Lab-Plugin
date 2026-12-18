@@ -65,6 +65,8 @@ Instructions for Claude
 
 When they want this as a monthly task:
 
+If memory has "Morning run: one task", don't propose a task. Do Turning a job on or off in the today skill: check Lock sending, save "Memory backup: on [date]", and say "Done. It comes with your morning run, on the first weekday of the month. Nothing else to set up." Then offer to run it once now. The steps below are only for someone who still has separate tasks and has said no to Moving to one morning run in the today skill. Offer that first.
+
 1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then propose a scheduled task named "Monthly memory backup", on the 1st of each month, early morning, with no folder. If monthly isn't offered, weekly works too. Use these instructions, word for word:
 
 ```

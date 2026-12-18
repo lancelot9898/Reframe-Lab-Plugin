@@ -31,7 +31,7 @@ If memory holds little about them, carry on. Write in the voice of their own sen
 ## 2. Attended or unattended
 
 - **Attended:** someone typed /today or asked. Do the steps below and finish with the morning message in step 8.
-- **Unattended:** this is the scheduled "Morning message" task, or the request says it's the scheduled morning run. Nobody is watching, and your final reply is what reaches their phone. Ask nothing. Do the steps, then make your final reply the morning message, with the Behind the drafts lines under it, and nothing else: no preamble, no notes about what you did. Any copy-ready drafts follow the message. Copy-ready texts follow it too.
+- **Unattended:** this is the scheduled "Morning message" task, or the request says it's the scheduled morning run. After the message is delivered, do The morning run (below). Nobody is watching, and your final reply is what reaches their phone. Ask nothing. Do the steps, then make your final reply the morning message, with the Behind the drafts lines under it, and nothing else: no preamble, no notes about what you did. Any copy-ready drafts follow the message. Copy-ready texts follow it too.
 - In either case, if Google Drive has more than one folder named exactly My Brain, don't write to Drive. Note it under ALSO: "Two folders are named My Brain. Tell me which one to use."
 
 ## 3. Read
@@ -228,12 +228,44 @@ When they say "set up my morning message", or want this on a schedule:
 3. **Propose a scheduled task** named "Morning message", every weekday, starting 20 minutes before the time they want it, 6:40 AM by default, a few minutes off the hour, with no folder. Use these instructions, word for word:
 
 ```
-This is my scheduled morning message. Use the today skill from the Chief of Staff plugin, unattended. Read my last day of email, today's calendar, my My People list and what you remember about me. Draft up to five replies in my voice and leave them in my email drafts, or after the message if my email can't hold drafts. Make a prep page in my Google Drive for each client appointment today, and draft any home anniversary, birthday or rate note that's due. Never send, reply to or forward an email. The only calendar event you may create is today's Morning message on my own calendar, with no guests. Never change, delete or answer an event, and never invite anyone to anything. Never invent a name, number, date or commitment. Write [NEEDS REVIEW] instead. Your final reply is my morning message, with the Behind the drafts lines under it, and nothing else.
+This is my scheduled morning run. Use the today skill from the Chief of Staff plugin, unattended, and follow its section called The morning run. First my morning message: read my last day of email, today's calendar, my My People list and what you remember about me. Draft up to five replies in my voice and leave them in my email drafts, or after the message if my email can't hold drafts. Make a prep page in my Google Drive for each client appointment today, and draft any home anniversary, birthday or rate note that's due. Then, only on the days that section names and only for the jobs I have turned on: my Monday report on Mondays, and on the first weekday of the month my marketing review, my memory backup and my people refresh. Never send, reply to or forward an email, and never post anything. The only calendar events you may create are today's Morning message and, on a Monday, today's Monday report, on my own calendar, with no guests. Never change, delete or answer an event, and never invite anyone to anything. Never invent a name, number, date or commitment. Write [NEEDS REVIEW] instead. Ask me nothing. Your final reply is my morning message, with the Behind the drafts lines under it, then one line for each other job that ran.
 ```
 
 4. They check the task names no folder, then click Schedule.
 5. They open the task and click Run now once, the day they make it. If it asks to allow a tool, they choose the option that allows it for all scheduled runs. If it ever asks to send, reply to or forward an email, the answer is no. A draft, including a reply draft, is fine.
-6. Save to memory: "Morning message is scheduled weekdays at [task time], delivered at [delivery time] as [a phone alert / a phone alert and email]."
+6. Save to memory: "Morning message is scheduled weekdays at [task time], delivered at [delivery time] as [a phone alert / a phone alert and email]." And: "Morning run: one task [date]."
+
+## The morning run
+
+One scheduled task does everything that arrives on its own. This section is for unattended runs only.
+
+1. **The morning message comes first,** all the way through step 8a. Nothing below may delay it, change it or stop it.
+2. **Check memory for "Morning run: one task".** Without it, stop here. This is an older task that carries only the morning message, and their other jobs still have tasks of their own.
+3. **With it, run what's due today, and only jobs memory says are on.** Each one is run the way its own skill says for an unattended run:
+   - **Monday:** if memory has "Monday report: on", the monday skill. It drafts the seller updates too.
+   - **The first weekday of the month:** if memory has "Marketing review: on", the marketing skill. If memory has "Memory backup: on", the backup skill. If memory has "People refresh: on", the people skill's refresh.
+4. **Never twice in a day.** If today's Monday report event, this month's marketing review Doc, this month's backup or this month's My People sheet is already there, skip that job.
+5. **One job failing never stops the next.** If a job can't finish, write one line and go on: "[Job] didn't finish. Say '[its phrase]' next time you're here."
+6. **End of the reply,** under the morning message and its Behind the drafts lines: one line for each job that ran, with where it is, such as "Monday report: in your drafts and My Brain/Reports."
+
+The same rules hold for every job in the run: never send, never post, never invent, ask nothing.
+
+### Turning a job on or off
+
+When they ask for the Monday report, the marketing review, the backup or the people refresh "every week", "every month" or "on a schedule", and memory has "Morning run: one task": don't propose a new task. Check Lock sending, save "[Job]: on [date]" to memory, and say: "Done. It comes with your morning run, [Mondays / on the first weekday of the month]. Nothing else to set up." Offer to run it once now so they see it. "Turn off my Monday report" saves "[Job]: off [date]".
+
+### Moving to one morning run
+
+For someone who already has separate tasks. Offer it once, in a chat they're in, when memory says the morning message is scheduled but has no "Morning run: one task" and no "Morning run: asked": "One small change makes this simpler. Your morning task can carry your Monday report and your monthly jobs, so there's one schedule to look after. Five minutes. Want to do it now?" Save "Morning run: asked [date]" either way. On yes, one step at a time:
+
+1. "Click Scheduled in the left sidebar and open Morning message."
+2. "Click Edit. Select everything in the instructions box and delete it."
+3. Give the instructions from section 9 in a code block: "Copy this, paste it in, and click Save."
+4. "Click Run now once. If it asks to allow something, tell me what it says." Send, reply or forward: the answer is no. Anything else: they allow it for all scheduled runs.
+5. For each of these that is in their Scheduled list, one at a time: Monday report, Monday seller updates, Marketing review, Monthly memory backup, People refresh. "Open [name] and switch off Active." Never tell them to delete one.
+6. Save to memory "[Job]: on [date]" for each job they switched off, except Monday seller updates, which the Monday report covers. Then save "Morning run: one task [date]."
+
+Leave Compass check and Deals board alone. They run on the computer, where Chrome and the reZEN reader are, and stay as their own tasks.
 
 ## Changing the morning message
 

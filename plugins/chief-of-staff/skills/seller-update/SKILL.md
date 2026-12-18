@@ -96,6 +96,8 @@ Nobody is watching. Make the drafts and stay quiet. Ask no questions. Mark anyth
 
 ## Put it on a schedule
 
+If memory has "Monday report: on" or "Morning run: one task", the Monday report already drafts these every Monday. Say so and stop: "Your Monday report writes these. Say 'turn on my Monday report' if it isn't on."
+
 The Monday report drafts these letters every Monday, so most agents need no separate task. If they've set up the Monday report, point them to it and stop here. If they want seller updates alone, suggest this only after they've sent three Monday letters they were happy with.
 
 1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done.

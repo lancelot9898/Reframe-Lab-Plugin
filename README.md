@@ -39,6 +39,8 @@ Everything else arrives on a schedule or starts when you ask in plain words. You
 
 ## What arrives on its own
 
+One scheduled task carries all of it. You set it up once, on day one. To add the Monday report or a monthly job later, you say "turn on my Monday report" and that's it.
+
 - **Every weekday morning:** your morning message, as a 7:00 calendar alert on your phone, and by email too if you're on Google Calendar. If you set up your board, the same run updates it.
 - **Every Friday:** the Friday scoreboard, at the top of your morning message and your board.
 - **Every Monday:** your week on one page, with an update drafted for each seller.

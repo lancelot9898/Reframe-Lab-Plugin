@@ -125,6 +125,8 @@ For when no email connector can hold a draft, such as Microsoft 365 without its 
 
 When they want this every Monday:
 
+If memory has "Morning run: one task", don't propose a task. Do Turning a job on or off in the today skill: check Lock sending, save "Monday report: on [date]", and say "Done. It comes with your morning run, on Mondays. Nothing else to set up." Then offer to run it once now. The steps below are only for someone who still has separate tasks and has said no to Moving to one morning run in the today skill. Offer that first.
+
 1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done.
 2. Propose a scheduled task named "Monday report", every Monday at 7:20 AM or the time they pick, with no folder. Use these instructions, word for word:
 

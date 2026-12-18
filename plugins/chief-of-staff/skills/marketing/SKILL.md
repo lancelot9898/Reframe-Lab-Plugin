@@ -119,6 +119,8 @@ For "make a just listed post for 14 Oak Lane" and the like:
 
 When they want the review every month:
 
+If memory has "Morning run: one task", don't propose a task. Do Turning a job on or off in the today skill: check Lock sending, save "Marketing review: on [date]", and say "Done. It comes with your morning run, on the first weekday of the month. Nothing else to set up." Then offer to run it once now. The steps below are only for someone who still has separate tasks and has said no to Moving to one morning run in the today skill. Offer that first.
+
 1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then propose a scheduled task named "Marketing review", on the 1st of every month at 8:10 AM or the time they pick, with no folder. Before they save it, they check the schedule it shows says monthly. If the app can't set a monthly schedule, use the first Monday of each month instead.
 2. Use these instructions, word for word:
 

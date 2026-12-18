@@ -103,6 +103,8 @@ Then one line on the next refresh.
 
 ## 7. Keep it fresh
 
+If memory has "Morning run: one task" and a CRM connector is connected, don't propose a task. Do Turning a job on or off in the today skill: save "People refresh: on [date]" and say "Done. Your people list refreshes with your morning run, on the first weekday of the month." The task below is only for someone who still has separate tasks.
+
 - **With a CRM connector:** offer a scheduled task named "People refresh", on the 1st of each month at 6:20 AM, with no folder. If they say yes, lock sending first: if memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill, and propose no schedule until they are done. Use these instructions, word for word:
 
 ```

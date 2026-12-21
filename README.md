@@ -6,14 +6,14 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 
 - Claude Pro, or any paid Claude plan. Plugins don't work on the free plan.
 - The Claude desktop app, on a Mac or a Windows computer. One job needs a Mac: reading your text messages.
-- Gmail and Google Calendar, or Outlook through Microsoft 365, connected in Plugins, in the left sidebar. Google Drive too, for My People, client notes, prep pages and backups.
-- The Claude app on your phone, signed in with the same email. Your calendar app too, Google Calendar or Outlook, with notifications on, because your morning message arrives there as an alert.
+- A Gmail or Outlook address your clients write to. Day one walks you through connecting it. Google Drive comes later.
+- Your calendar app on your phone, Google Calendar or Outlook, with notifications on. Your morning message arrives there as an alert.
 - On Outlook? Read "If you use Outlook" below first.
 
 ## Install it once
 
-1. Open the Claude desktop app.
-2. Click Plugins in the left sidebar.
+1. Open the Claude desktop app. Not claude.ai in a web browser.
+2. Click Plugins in the left sidebar. (On an older app it says Customize. Same place.)
 3. Click Add at the top right, then Add marketplace.
 4. Click Add from a repository.
 5. In the URL box, type `lancelot9898/Reframe-Lab-Plugin`
@@ -21,15 +21,21 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 7. In the Plugins search box, type Chief of staff. Click the one by Lance Pendleton.
 8. Click Add at the top right.
 
-You're done when you type / in a new chat and see the Chief of Staff jobs, such as setup, today, meeting and client.
+You're done when you say "day one" in a new chat and it answers with step one.
 
-## Three commands to remember
+## Then say "day one"
 
-Everything else arrives on a schedule or starts when you ask in plain words.
+Open a new chat and say "day one". In about twenty minutes, one step at a time, Claude walks you through connecting your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and sets your morning message to arrive on your phone every weekday. Stop any time. Say "day one" again and it picks up where you left off.
 
-- /today gives you your morning message any time: the three things that matter today, your appointments, your deal dates, and the replies you owe, drafted.
-- /meeting turns a voice note, a transcript or a recording into a follow-up draft, reminders on your calendar, and a note in the client's folder.
-- /client and a name, such as /client Bob Johnson, shows everything Claude knows about that client on one page. Say "prep me for my 2:00" and it makes the prep page for that appointment.
+Something not working, on any day? Say "check my setup".
+
+## Three things to say
+
+Everything else arrives on a schedule or starts when you ask in plain words. You never have to type a slash.
+
+- "What do I owe" gives you your morning message any time: the three things that matter today, your appointments, your deal dates, and the replies you owe, drafted.
+- "I just met with" and a name turns a voice note, a transcript or a recording into a follow-up draft, reminders on your calendar, and a note in the client's folder.
+- "Tell me about" and a name, such as "tell me about Bob Johnson", shows everything Claude knows about that client on one page. Say "prep me for my 2:00" and it makes the prep page for that appointment.
 
 ## What arrives on its own
 
@@ -40,7 +46,7 @@ Everything else arrives on a schedule or starts when you ask in plain words.
 
 ## The jobs, week by week
 
-- **Week 1, it learns you:** setup (the interview, and your showings on your calendar if you use ShowingTime), brand (your brand kit), people (My People, from your CRM or an export), today (your morning message).
+- **Week 1, a result first:** day-one (your first morning message, six questions, and tomorrow's on your phone), today (your morning message), interview (the rest of how you work, and your showings on your calendar if you use ShowingTime), brand (your brand kit), people (My People, from your CRM or an export).
 - **Week 2, your day:** meeting (after every conversation, from a voice note or Plaud, Zoom, Fathom, Granola, Otter or Fireflies), client (one page on anyone, and prep pages), backup (a monthly copy of what Claude remembers).
 - **Week 3, your people and your listings:** monday (the Monday report), seller-update (the Monday letter to each seller), rates (notes to paused buyers when rates move), market (a market report when you need one), compass (the weekly Compass check, for Compass agents), texts (your text messages, on a Mac, through the text export in tools/text-export), board (My Board, pinned in your Claude sidebar: five things in Now at most, filled and cleared every weekday morning, with the Friday scoreboard).
 - **Week 4, your marketing:** marketing (the monthly review, posts and newsletter), cma (a CMA), inspection (the inspection response).
@@ -51,7 +57,7 @@ Add the Reframe Realty plugin too, from the same marketplace: Plugins, search Re
 
 ## It drafts. You send.
 
-Nothing in this plugin sends an email or a text. Your replies wait in your Drafts until you read them and press send. In week 1 you also set the tools that send email to Blocked, so Claude can't send even by mistake.
+Nothing in this plugin sends an email or a text. Your replies wait in your Drafts until you read them and press send. Day one walks you through blocking the tools that send, so Claude can't send even by mistake.
 
 ## If you use Outlook
 

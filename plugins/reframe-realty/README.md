@@ -1,6 +1,6 @@
 # Reframe Realty: the deal layer
 
-For the Reframe Realty team at Real, on top of the Chief of Staff you already have. It adds five commands and one connection, and your chief of staff starts knowing where every deal stands.
+For the Reframe Realty team at Real, on top of the Chief of Staff you already have. It adds the deal jobs and one connection, and your chief of staff starts knowing where every deal stands.
 
 Nothing here sends anything, and nothing here writes to reZEN. It reads, it drafts, you send.
 
@@ -17,7 +17,7 @@ If it says reZEN refused the key, make a new key the same way. Then in Claude go
 
 Already have the reader? Download it again from step 3 and double-click it. The current version reads your signed contracts, and older ones don't. If it asks for the key again, paste it in.
 
-If you haven't run `/setup` yet, do that first. It takes 45 minutes and it is how Claude knows who you are.
+If you haven't done Day one yet, do that first: open a new chat and say "day one". It takes about twenty minutes and gets you your first morning message.
 
 ## The five commands
 

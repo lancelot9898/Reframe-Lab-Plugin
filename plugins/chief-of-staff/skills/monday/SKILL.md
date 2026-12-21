@@ -34,7 +34,7 @@ The week is today, Monday, through Sunday. Use the time zone on their calendar f
 - **My People:** in Google Drive, find the folder named exactly My Brain, and in it the Google Sheet named exactly My People. If there's more than one, use the one changed most recently. Read it for the Birthday, Home anniversary, Type, Stage and Last contact columns. If there's no My People sheet, carry on without it and add one line at the end of the report: "No My People sheet yet. Say 'update my people' to make one."
 - **Active clients:** clients in memory with a deal or an active search, plus rows in My People with Type client and a Stage of buyer, seller or under contract. Leave out past clients and paused buyers.
 - **Listings:** the active listings in memory, the same list the seller-update skill uses.
-- **The board:** if the deals skill (Reframe Realty plugin) is installed, build the board the way that skill says, read-only, in this same run. It gives you every deal under contract with its checkpoint and health, the active listings, and the shape of the pipeline. Without that skill, skip this.
+- **The board:** if the deals skill (Reframe Realty plugin) is installed, build the board the way that skill says, read-only, in this same run. It gives you every deal under contract with its client check-in and health, the active listings, and the shape of the pipeline. Without that skill, skip this.
 
 ## 4. Find what matters
 
@@ -76,7 +76,7 @@ THIS WEEK
 - [day] [time] [appointment or deadline, with the client]
 
 YOUR DEALS
-- [the board's UNDER CONTRACT lines, Late first, each with its checkpoint and health]
+- [the board's UNDER CONTRACT lines, Late first, each with its client check-in and health]
 - [the board's ACTIVE LISTINGS lines]
 - [THE SHAPE line: counts against 60 / 30 / 10]
 - [Pace: busy, quiet or steady, with its one line]

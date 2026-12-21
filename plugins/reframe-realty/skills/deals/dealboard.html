@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- deals board page 4 -->
+<!-- deals board page 5 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -315,7 +315,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     var m=money(d.price);
     var mv=el("div","money"+(m?"":" missing"),m||"$ needs a number");
     r.appendChild(mv);
-    var bits=[]; if(d.lastTouch){ var t=daysFrom(d.lastTouch); bits.push("Last touch "+shortDate(d.lastTouch)+(t!=null&&t<-30?", "+(-t)+" days":"")); } if(d.nextWhat) bits.push("Next: "+d.nextWhat+(d.nextDate?", "+shortDate(d.nextDate):"")); if(d.address) bits.push(d.address);
+    var bits=[]; if(d.lastTouch){ var t=daysFrom(d.lastTouch); bits.push("Last contact "+shortDate(d.lastTouch)+(t!=null&&t<-30?", "+(-t)+" days":"")); } if(d.nextWhat) bits.push("Next: "+d.nextWhat+(d.nextDate?", "+shortDate(d.nextDate):"")); if(d.address) bits.push(d.address);
     if(bits.length) r.appendChild(el("div","small",bits.join(" · ")));
     var sb=stretchBlock(d,true); if(sb) r.appendChild(sb);
     return r;

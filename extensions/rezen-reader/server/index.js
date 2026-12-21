@@ -4,7 +4,7 @@
 // Six tools, all GET: who am I, my open deals, one deal, its checklist, my team,
 // and the signed contract's dates. It never creates, edits, sends or signs
 // anything. The key comes from the REZEN_API_KEY environment variable, which the
-// Claude Desktop extension fills from the Mac Keychain. Nothing is written to
+// Claude Desktop extension fills from the computer's keychain (Keychain on a Mac, Credential Manager on Windows). Nothing is written to
 // disk: contract files are read in memory and dropped.
 //
 // Money (commission splits, payouts, gross commission) is left out of every

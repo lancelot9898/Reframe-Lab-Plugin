@@ -82,3 +82,4 @@ Short, no preamble:
 - Fair housing: describe homes and facts, never people or who lives in a neighborhood.
 - No em dashes or en dashes in a note or in memory.
 - Plain words. Never say MCP, API or tool call to the agent.
+- In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.

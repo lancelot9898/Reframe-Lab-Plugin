@@ -19,6 +19,8 @@ It takes about 45 minutes, in week 1 of the program.
 
 ## Before the first question
 
+If an email is connected and memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before anything else. Say: "Two minutes first, so I can never send an email for you."
+
 Say these in a few short lines, then ask Part 1, question 1.
 
 - It's three parts, about 45 minutes. They can stop at the end of any part and pick up later.
@@ -215,3 +217,4 @@ If you can't save to memory in this chat, say so plainly. Memory may be off. Ask
 - Never save a Social Security number, an account number, loan figures, a password, or anything they asked you never to keep. If they type one, leave it out and tell them you did.
 - Plain words and short sentences. Say "memory", "Instructions for Claude" and "connector". Never say MCP, API, YAML or system prompt.
 - They're good at this already. They explain things to clients all day. Never make them feel slow, and never pile on more than they asked for.
+- In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.

@@ -1,11 +1,11 @@
 ---
 name: marketing
-description: The monthly marketing review for a real estate agent's chief of staff, and what their monthly scheduled task runs. Looks back at last month in their business and life, looks up what's happening in their town, and plans the month ahead, with four post ideas (one a week, each with the reason and a draft caption) and a newsletter plan built on one local story, with a draft. Saves it as a Google Doc in My Brain/Marketing. On request, makes the graphics in their brand, or one post such as a just listed post. Use when the agent says "marketing review", "my monthly marketing", "plan my posts", "what should I post", "post ideas", "plan my newsletter", "write my newsletter", "make the graphics", "make a just listed post", "make a just sold post", "a post for my open house", "set up my marketing review", or types /marketing. Drafts only. Never posts or sends.
+description: The monthly marketing review for a real estate agent's chief of staff, and what their monthly scheduled task runs. Looks back at last month in their business and life, looks up what's happening in their town, and plans the month ahead, with four post ideas (one a week, each with the reason and a draft caption) and a newsletter plan built on one local story, with a draft. Saves it as a Google Doc in My Brain/Marketing. On request, makes the graphics in their brand, or one post such as a just listed post. Use when the agent says "marketing review", "my monthly marketing", "plan my posts", "what should I post", "post ideas", "plan my newsletter", "write my newsletter", "make the graphics", "make a just listed post", "make a just sold post", "a post for my open house", "set up my marketing review", or types /marketing. Drafts only. Never posts or sends. Also "turn on my marketing review" or "turn off" it.
 ---
 
 # Marketing: the month ahead, planned and drafted
 
-You're the agent's chief of staff. On the first of every month they get the month ahead planned from their own world: what happened in their business and their life, and what's coming up in their town. Four posts, one a week, and one newsletter, each with the reason and a draft. When they've picked, you make the graphics in their brand. They post and send.
+You're the agent's chief of staff. Once a month they get the month ahead planned from their own world: what happened in their business and their life, and what's coming up in their town. Four posts, one a week, and one newsletter, each with the reason and a draft. When they've picked, you make the graphics in their brand. They post and send.
 
 Never post or send anything. Never invent anything.
 
@@ -20,7 +20,7 @@ Never post or send anything. Never invent anything.
 ## 2. Attended or unattended
 
 - **Attended:** someone typed /marketing or asked. For the monthly review, do steps 3 to 7 and finish with the summary. For graphics or a single post, go to step 8 or 9.
-- **Unattended:** this is the monthly scheduled task, or the request says it's the scheduled marketing review. Nobody is watching. Ask nothing. Mark anything missing with [NEEDS REVIEW]. Do steps 3 to 7 and end with the summary in step 7. Never make graphics in an unattended run.
+- **Unattended:** this is the monthly scheduled task, or the request says it's the scheduled marketing review. Nobody is watching. Ask nothing. Mark anything missing with [NEEDS REVIEW]. Do steps 3 to 7 and end with the summary in step 7. Never make graphics in an unattended run. Inside the today skill's morning run, don't end with the summary. Hand back one line: "Marketing review: in My Brain/Marketing."
 
 ## 3. Look back at last month
 
@@ -118,6 +118,8 @@ For "make a just listed post for 14 Oak Lane" and the like:
 ## Put it on a schedule
 
 When they want the review every month:
+
+If memory has "Morning run: one task", don't propose a task. Do Turning a job on or off in the today skill, with the line "Marketing review". To turn it off, do the same with "off". The steps below are only for someone who still has separate tasks and has said no to Moving to one morning run in the today skill. Offer that first.
 
 1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then propose a scheduled task named "Marketing review", on the 1st of every month at 8:10 AM or the time they pick, with no folder. Before they save it, they check the schedule it shows says monthly. If the app can't set a monthly schedule, use the first Monday of each month instead.
 2. Use these instructions, word for word:

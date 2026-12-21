@@ -154,6 +154,8 @@ When they say "check my setup" or "is everything working", check each and answer
 
 End with the one next step from What's next, or the first "Not yet" above it. Never more than one.
 
+If they have separate tasks from before (memory says the morning message is scheduled, with no "Morning run: one task" and no "Morning run: asked"), the one next step is Moving to one morning run in the today skill.
+
 ## When something isn't working
 
 Ask what happened in one question, then check in this order and fix the first thing you find. One fix at a time.

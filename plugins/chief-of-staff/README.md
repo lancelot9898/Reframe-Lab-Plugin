@@ -24,6 +24,8 @@ Something not working? Say "check my setup".
 - "I just met with" and a name turns a voice note, a transcript or a recording into a follow-up draft, calendar reminders and a note in that client's folder.
 - "Tell me about" and a name shows everything Claude knows about that client on one page. "Prep me for my 2:00" makes the prep page for that appointment.
 
+"Launch a listing" and what you love about the home gives you the description at your MLS's length, a just listed post and an email to your people.
+
 Say "what's next" and it runs the one next step. Say "show my cheat sheet" for a list of only what you've turned on. If it ever gets something wrong, say "that's wrong" and what's right.
 
 ## What it reads, and where things go

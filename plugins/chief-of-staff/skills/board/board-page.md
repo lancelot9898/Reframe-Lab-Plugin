@@ -1,3 +1,8 @@
+# My Board page
+
+The page the board skill publishes. The page is everything inside the code block below, and nothing else. Never change it.
+
+```html
 <title>My Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -432,3 +437,4 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
   window.claude.use("user").then(function(u){ if(!u) return; u.can("data.write").then(function(ok){ if(ok===false){ canWrite=false; render(); } },function(){}); });
 })();
 </script>
+```

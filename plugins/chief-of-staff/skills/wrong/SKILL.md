@@ -61,9 +61,11 @@ Gmail: a new email, never inside a thread. Microsoft 365: its draft tool. With n
 
 ## 5. What you tell them
 
-Two lines at most:
+Two lines, plus anything step 3 told you to say (which cell to change, that something already went to a client, a copy-ready note):
 
 "Fixed: [what changed, in a few words]. I'll remember that."
+
+If you couldn't save it to memory, say "Got it: [what's right]. I couldn't save that for next time." in place of "Fixed", and don't explain further what you can't see or open.
 
 If you drafted the note: "A note to Lance is in your drafts. Send it if you want him to fix it for everyone."
 

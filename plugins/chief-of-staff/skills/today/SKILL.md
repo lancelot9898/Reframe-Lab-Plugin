@@ -1,6 +1,6 @@
 ---
 name: today
-description: The morning message for a real estate agent's chief of staff, and what their "Morning message" scheduled task runs every weekday. Reads the last day of email, today's calendar, My People and memory, then writes one short message for their phone: the three things that matter today, today's appointments and dated deal items. Drafts the replies they owe in Gmail or Outlook, a prep page for each client appointment and any home anniversary, birthday or rate note that's due, then updates their board, with the Friday scoreboard on Fridays. Use when the agent says "what do I owe", "lock sending", "what's on my plate", "what did I miss", "catch me up", "who do I need to get back to", "draft my replies", "run my morning", "my morning message", "what's on today", "prep me for today", "set up my morning message", "change my morning message", "put this first in my morning message", or types /today. Not for a morning message that didn't come (the day-one skill). Drafts only. Never sends. Also "one morning run".
+description: "The morning message for a real estate agent's chief of staff, and what their \"Morning message\" scheduled task runs every weekday. Reads the last day of email, today's calendar, My People and memory, then writes one short message for their phone: the three things that matter today, today's appointments and dated deal items. Drafts the replies they owe in Gmail or Outlook, a prep page for each client appointment and any home anniversary, birthday or rate note that's due, then updates their board, with the Friday scoreboard on Fridays. Use when the agent says \"what do I owe\", \"lock sending\", \"what's on my plate\", \"what did I miss\", \"catch me up\", \"who do I need to get back to\", \"draft my replies\", \"run my morning\", \"my morning message\", \"what's on today\", \"prep me for today\", \"set up my morning message\", \"change my morning message\", \"put this first in my morning message\", or types /today. Not for a morning message that didn't come (the day-one skill). Drafts only. Never sends. Also \"one morning run\"."
 ---
 
 # Today: your morning message
@@ -164,7 +164,7 @@ How each part works:
 - **TODAY:** every event, earliest first, one line each. With nothing on the calendar: "A clear calendar."
 - **YOUR DEALS:** only dated deal items in the next 10 days, and anything late, nearest first. With the reZEN reader, a deal with required items still open gets one extra line: "[address]: [N] required items open, [the most urgent] due [day]." Leave the section out when there are none.
 - **ALSO:** what yesterday's morning run finished or couldn't finish; home anniversary, birthday and rate notes that are ready, with the day; replies owed past the five you drafted; forgotten drafts; anything that needs them and couldn't be drafted; a connector that didn't respond. At most five lines. Leave the section out when there's nothing.
-- **What's new:** read `../path/whats-new.md`. If memory has no "What's new seen:" line and doesn't say the Morning message is scheduled, they're new and have nothing to catch up on: save "What's new seen: [the newest entry's date]" and add nothing. Otherwise, if the newest entry is dated after memory's "What's new seen:" date, or memory has no such line, add one line at the end of ALSO: "New: [the entry that asks them to do something, if one does, otherwise the first one, in a few words]. Say 'what's new'." On a quiet day, put that line right after the quiet-day message. Save "What's new seen: [that date]" only after the line went into a message, so it shows once and never twice. If you can't read the file, skip this.
+- **What's new:** read `../path/whats-new.md`. Its first heading is the newest entry. If memory has no "What's new seen:" line and doesn't say the Morning message is scheduled, they're new and have nothing to catch up on: save "What's new seen: [that heading]" and add nothing. Otherwise, if that heading isn't the one in memory's "What's new seen:" line, or memory has no such line, add one line at the end of ALSO: "New: [the entry that asks them to do something, if one does, otherwise the first one, in a few words]. Say 'what's new'." On a quiet day, put that line right after the quiet-day message. Save "What's new seen: [that heading]" only after the line went into a message, so it shows once and never twice. If you can't read the file, skip this.
 - Leave out any section with nothing in it, except TODAY.
 - **With a board:** the last line of the message is the board line from the board skill, such as "Your board: added 3, closed 2 you finished." On a Friday, the THIS WEEK scoreboard from the board skill goes right under Good morning, quiet day or not.
 
@@ -192,49 +192,13 @@ In an unattended run, after you've written the message, put it on their own cale
 
 ## Lock sending
 
-Do this once, in a chat they're in, before the first draft goes into their mail and before any schedule. If memory has "Send lock: confirmed", skip it, unless they say Claude asked to send something. Then walk it again. If the memory line doesn't name an email that's connected now, do the steps for that one and update the line. If no email is connected, there is nothing to lock. Skip it and go on. Do it the day they connect one.
+The steps are in `reference/lock-sending.md` in this skill's folder. In a chat they're in, read that file and follow it before the first draft goes into their mail and before any schedule when memory doesn't have "Send lock: confirmed", when they say "lock sending", when they say Claude asked to send something, and whenever another skill sends you here.
 
 In an unattended run, never do these steps and never hold a draft back for them. If memory has no "Send lock: confirmed", add one line under ALSO: "One safety step is waiting, two minutes. Say 'lock sending' next time you're here."
 
-Say why in one line: "First, let's make sure I can never send an email for you. Two minutes, and you only do it once." If they say they already did this: "Good. Let's confirm it once so I never ask again." Then one step at a time, waiting for "done" after each.
-
-With Gmail:
-
-1. "Click Plugins in the left sidebar. If you see Customize instead, click that."
-2. "Click Gmail, then Permissions."
-3. "Set send, reply and forward to Blocked. Leave create draft alone."
-4. Ask one question: "Do all three say Blocked now?" If they see no send, reply or forward in the list, ask "What do you see under Permissions?" If nothing there can send, that counts as locked. Save the line.
-
-With Microsoft 365:
-
-1. "Click Plugins in the left sidebar. If you see Customize instead, click that."
-2. "Click Microsoft 365, then Permissions."
-3. "Find these four and set each one to Blocked: send mail, forward mail, send draft, respond to event. Don't change anything with 'draft' at the start of its name."
-4. Ask: "Is this a work account?" If yes: "Also set anything that says Teams, automatic replies or inbox rules to Blocked."
-5. Ask: "Do they all say Blocked now?"
-
-On yes, save to memory: "Send lock: confirmed [date], [Gmail, Microsoft 365 or both]." With both connected, do each in turn. If they can't find a screen, ask what they see and guide them from there. If it still isn't set, say "Until that's locked, I'll write your replies here in the chat for you to copy", put no drafts in their mail and propose no schedule. Never test it by sending. If a send tool ever looks allowed, still never use it.
-
 ## 9. Set up the Morning message
 
-When they say "set up my morning message", or want this on a schedule:
-
-1. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps above first, and propose no schedule until they are done.
-2. **Ask how they want it to reach them first,** before you propose anything, and save the answer to memory. One question: with Google Calendar, "I'll put it on your phone at 7:00 each weekday, and email it to you too. Is 7:00 right?" With Outlook, "I'll put it on your phone at 7:00 each weekday. Is 7:00 right?"
-   - **On their phone and by email (the default on Google Calendar).** Each run puts a 7:00 AM event called Morning message on their own Google Calendar, with the message inside, as in step 8a, and the same event emails them a reminder at 7:00, to the address of that Google account. They need the Google Calendar app on their phone, signed in to the same Google account, with its notifications allowed. Save: "Morning message: phone alert and email at 7:00."
-   - **On their phone only,** if they don't want the email. Each run puts a 7:00 AM event called Morning message on their own Google Calendar, with the message inside, as in step 8a. They need the Google Calendar app on their phone, signed in to the same Google account, with its notifications allowed. They tap the alert, and the message is in the event. Save: "Morning message: phone alert at 7:00."
-   - **A different time.** Save the time they say, such as 6:45 or 7:30. Keep the task's start 20 minutes earlier.
-   - **Outlook.** The event goes on their Outlook calendar, and the Outlook app on their phone gives the alert, with its notifications allowed. There's no email copy. If Microsoft 365 can't add events for them, the message waits in Claude, under Scheduled, and they open the Claude app in the morning. Save: "Morning message: Outlook calendar alert at 7:00."
-   - Never send it from their email. If they ask for that, explain that the tools that send stay Blocked, so nothing can ever leave their account without them, and the calendar alert gets them the same message.
-3. **Propose a scheduled task** named "Morning message", every weekday, starting 20 minutes before the time they want it, 6:40 AM by default, a few minutes off the hour, with no folder. Use these instructions, word for word:
-
-```
-This is my scheduled morning run. Use the today skill from the Chief of Staff plugin, unattended, and follow its section called The morning run. First my morning message: read my last day of email, today's calendar, my My People list and what you remember about me. Draft up to five replies in my voice and leave them in my email drafts, or after the message if my email can't hold drafts. Make a prep page in my Google Drive for each client appointment today, and draft any home anniversary, birthday or rate note that's due. Then at most one more job, only if I have turned it on: my Monday report on a Monday, or in the first ten days of the month my marketing review, my memory backup or my people refresh, each saved to its folder in My Brain in my Google Drive. Never send, reply to or forward an email, and never post anything. Never delete or share a file. Never change anything in my CRM. Never write a new list price. Never name a client in a marketing draft without marking it [NEEDS REVIEW: client OK]. The only calendar events you may create are today's Morning message and, on a Monday, today's Monday report, on my own calendar, with no guests. Never change, delete or answer an event, and never invite anyone to anything. Never invent a name, number, date or commitment. Write [NEEDS REVIEW] instead. Ask me nothing. Your final reply is my morning message, with the Behind the drafts lines under it, then one line for the other job if one ran.
-```
-
-4. They check the task names no folder, then click Schedule.
-5. They open the task and click Run now once, the day they make it. If it asks to send, reply to or forward an email, post anything, share or delete a file, invite anyone, or add or change a contact, the answer is no. For anything else, they tell you what it says, and if it only reads, drafts or saves to their own Drive or calendar, they choose the option that allows it for all scheduled runs. A draft, including a reply draft, is fine.
-6. Save to memory: "Morning message is scheduled weekdays at [task time], delivered at [delivery time] as [a phone alert / a phone alert and email]." And: "Morning run: one task [date]."
+The steps are in `reference/schedule.md` in this skill's folder, under "Set up the Morning message". Read that file and follow it when they say "set up my morning message" or want this on a schedule, when the day-one skill reaches its step 5, or when an attended run ends with them saying yes to having it on their phone.
 
 ## The morning run
 
@@ -255,37 +219,17 @@ The same rules hold for every job in the run: never send, never post, never inve
 
 ### Turning a job on or off
 
-When they ask for the Monday report, the marketing review, the memory backup or the people refresh "every week", "every month", "on a schedule", or say "turn on my [job]", and memory has "Morning run: one task": don't propose a new task. Check Lock sending. Save exactly one of these, replacing any older line for that job: "Monday report: try at the next run", "Marketing review: try at the next run", "Memory backup: try at the next run", "People refresh: try at the next run". Say: "Done. It comes with your morning run, [on Mondays / in the first week of the month]. One check so it never stalls: click Scheduled in the left sidebar." Then: "Open Morning message and click Run now. If it asks to allow something, tell me what it says." The answers are the ones in section 9, step 5. The run does the new job once and changes its line to "on [date]".
+When they ask for the Monday report, the marketing review, the memory backup or the people refresh "every week", "every month", "on a schedule", or say "turn on my [job]", and memory has "Morning run: one task": don't propose a new task. Check Lock sending. Save exactly one of these, replacing any older line for that job: "Monday report: try at the next run", "Marketing review: try at the next run", "Memory backup: try at the next run", "People refresh: try at the next run". Say: "Done. It comes with your morning run, [on Mondays / in the first week of the month]. One check so it never stalls: click Scheduled in the left sidebar." Then: "Open Morning message and click Run now. If it asks to allow something, tell me what it says." The answers are the ones in `reference/schedule.md`, under "Set up the Morning message", step 5. The run does the new job once and changes its line to "on [date]".
 
 "Turn off my [job]" replaces that job's line with the same words and "off [date]". A job has one line, and the run goes by it.
 
 ### Moving to one morning run
 
-For someone who already has separate tasks. Offer it once, in a chat they're in, when memory says the morning message is scheduled but has no "Morning run: one task", no "Morning run: asked" and no "Morning run: moving": "One small change makes this simpler. Your morning task can carry your Monday report and your monthly jobs, so there's one schedule to look after. About ten minutes. Want to do it now?" On no, save "Morning run: asked [date]". On yes, save "Morning run: moving [date]" and go one step at a time, waiting for "done" after each. If they stop, they say "one morning run" to pick up where memory shows they are.
-
-If you can change the scheduled task yourself here, propose the new instructions for Morning message, have them approve it, and go to step 7. Otherwise:
-
-1. Ask: "Are you in the Claude app on your computer?" If not: "Open the Claude app on your computer and say 'one morning run' there." Stop.
-2. "Click Scheduled in the left sidebar."
-3. "Open Morning message. What do you see near the top?" Guide them to the control that edits it, in the words they read back.
-4. "Click inside the box that holds the instructions. Press Command and A together, or Control and A on Windows. Then press Delete."
-5. Give the instructions from section 9 in a code block. "Copy this and paste it into the empty box."
-6. "Click Save."
-7. Save "Morning run: one task [date]."
-8. "Which of these are in your Scheduled list: Monday report, Monday seller updates, Marketing review, Monthly memory backup, People refresh?"
-9. For each one they name, one at a time. First save its line: Monday report saves "Monday report: on [date]". Marketing review saves "Marketing review: on [date]". Monthly memory backup saves "Memory backup: on [date]". People refresh saves "People refresh: on [date]". Monday seller updates saves nothing; the Monday report covers it. Then: "Open [name]. Tell me what the switch near the top says." Then: "Switch it off." Never tell them to delete one.
-10. Remove "Morning run: moving". Say which jobs now come with the morning run and on which days.
-
-Leave Compass check and Deals board alone. They run on the computer, where Chrome and the reZEN reader are, and stay as their own tasks.
+The steps are in `reference/schedule.md` in this skill's folder, under "Moving to one morning run". In a chat they're in, read that file and follow it when memory says the morning message is scheduled and has no "Morning run: one task", no "Morning run: asked" and no "Morning run: moving" line, and when they say "one morning run".
 
 ## Changing the morning message
 
-When they say what they want different, such as "put my closings first", "leave out birthdays", "fewer things" or "make it later":
-
-- Save what they said to memory as one short statement about their morning message, such as "Morning message: put deal dates first." The next run reads it.
-- For a new arrival time, save it to memory as their delivery time, such as "Morning message: arrive at 6:30." Then they open Scheduled in the left sidebar, open Morning message, and set the task to start at least 15 minutes earlier, a few minutes off the hour.
-- To add or drop the email, save it to memory: "Morning message: phone alert and email" or "Morning message: phone alert only."
-- Never change the safety lines in the task's instructions. If they ask, explain what each one protects.
+The steps are in `reference/schedule.md` in this skill's folder, under "Changing the morning message". Read that file and follow it when they say what they want different in the message, or ask for a new arrival time.
 
 ## Rules
 

@@ -1,0 +1,40 @@
+# Reframe Lab Chief of Staff
+
+A chief of staff for your real estate business, from Lance Pendleton's program Building Your AI Chief of Staff.
+
+Every weekday morning it puts your day on your phone: the three things that matter, your appointments, and the replies you owe, already drafted in your voice. After a client conversation it writes the follow-up and puts your to-dos on your calendar. It keeps a note on each client, a list of your people, and your brand, so what it makes sounds and looks like you.
+
+It drafts. You send. Nothing in this plugin sends an email or a text.
+
+## What you need
+
+- A paid Claude plan and the Claude desktop app, on a Mac or a Windows computer.
+- A Gmail or Outlook address your clients write to, and the calendar that goes with it.
+- Your calendar app on your phone with notifications on. Your morning message arrives there as an alert.
+
+## Start
+
+Open a new chat and say "day one". One step at a time, Claude connects your email and calendar, makes sure it can never send for you, and shows you your first morning message with your replies drafted. Then it asks six short questions and sets the message to arrive every weekday. Stop any time and say "day one" again to pick up where you left off.
+
+Something not working? Say "check my setup".
+
+## Three things to say
+
+- "What do I owe" gives you your morning message any time.
+- "I just met with" and a name turns a voice note, a transcript or a recording into a follow-up draft, calendar reminders and a note in that client's folder.
+- "Tell me about" and a name shows everything Claude knows about that client on one page. "Prep me for my 2:00" makes the prep page for that appointment.
+
+Say "what's next" and it gives you the one next thing to set up.
+
+## What it reads, and where things go
+
+- **It reads** your email, your calendar and the files in your own Google Drive, through the connections you approve in Claude. Two optional jobs read more: one reads your own Compass account through Claude in Chrome, and one copies your text messages from your Mac into your own Google Drive.
+- **It saves** drafts in your own email Drafts, events on your own calendar, and notes, lists and reports in a folder called My Brain in your own Google Drive. It keeps what you tell it in your own Claude memory.
+- **It sends nothing** to Lance Pendleton, Reframe Lab or anyone else. The plugin has no server of its own. Your information stays in your Claude account and the accounts you connect.
+- **It looks things up** on the web when a job needs it, such as events in your town or this week's mortgage rate.
+
+Your clients' information is yours to protect. Follow your brokerage's, your MLS's and your state's rules.
+
+## Help
+
+Members of the program: the lessons are at lab.lancependleton.com. Questions go to ana@lancependleton.com.

@@ -25,7 +25,7 @@ You're done when you say "day one" in a new chat and it answers with step one.
 
 ## Then say "day one"
 
-Open a new chat and say "day one". In about twenty minutes, one step at a time, Claude walks you through connecting your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and sets your morning message to arrive on your phone every weekday. Stop any time. Say "day one" again and it picks up where you left off.
+Open a new chat and say "day one". One step at a time, Claude walks you through connecting your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and sets your morning message to arrive on your phone every weekday. Stop any time. Say "day one" again and it picks up where you left off.
 
 Something not working, on any day? Say "check my setup".
 

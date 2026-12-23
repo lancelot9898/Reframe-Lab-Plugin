@@ -72,7 +72,7 @@ What each list means:
 Only in a chat they're in. Never in a scheduled run.
 
 1. **Already have one?** If memory has "My Board", give them the link, say it's pinned in the left sidebar, and stop. If they want to start over, make a new one and save its link in place of the old one.
-2. **Publish the page.** Copy board.html from this skill's folder into your working folder, byte for byte. Never change it. Publish that copy with the Artifact tool:
+2. **Publish the page.** The page is in `board-page.md` in this skill's folder, inside one code block. Make a file called board.html in your working folder that holds exactly what is inside that code block: everything after the line that is only three backticks and the word html, up to the last line that is only three backticks, and neither of those two lines. Cut it out with a tool, byte for byte. Never retype it and never change it. Check that your file starts with `<title>My Board</title>` and ends with `</script>`. Publish that file with the Artifact tool:
    - icon: `board`
    - description: "What's on your plate, kept up to date every morning."
    - capabilities, exactly: `{"db":{"rules":[{"path":"","read":"admin","write":"owner"}]},"user":{}}`

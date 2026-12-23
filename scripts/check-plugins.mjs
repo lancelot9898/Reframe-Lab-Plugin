@@ -26,14 +26,17 @@ for (const p of market.plugins) {
     const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
     if (!fm) { fail(`${p.name}/${s}: SKILL.md has no frontmatter`); continue; }
     const name = fm[1].match(/^name:\s*(.+)$/m)?.[1].trim();
-    const desc = fm[1].match(/^description:\s*(.+)$/m)?.[1].trim();
+    let desc = fm[1].match(/^description:\s*(.+)$/m)?.[1].trim();
+    // A description in double quotes is counted as Claude reads it, without the quotes and escapes.
+    if (desc && /^".*"$/.test(desc)) { try { desc = JSON.parse(desc); } catch { fail(`${p.name}/${s}: description is in double quotes but doesn't read as one quoted value`); } }
     if (name !== s) fail(`${p.name}/${s}: name is "${name}", not the folder's name`);
     if (!desc) fail(`${p.name}/${s}: no description`);
     else if (desc.length > 1024) fail(`${p.name}/${s}: description is ${desc.length} characters; claude.ai cuts it at 1024, and the phrases that call the skill sit at the end`);
-    // Files the skill points to: a path with a folder in backticks, or an .html file on a line that says it's in this skill's folder.
+    // Files the skill points to: a path with a folder in backticks, or an .html file, or an .md file in backticks, on a line that says it's in this skill's folder.
     const refs = new Set([
       ...[...text.matchAll(/`((?:\.\.\/)?[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_.-]+)+\.(?:md|html|json))`/g)].map((m) => m[1]),
-      ...text.split("\n").filter((l) => /this skill's folder/.test(l)).flatMap((l) => [...l.matchAll(/(?<![\w\/.-])([A-Za-z0-9_-]+\.html)\b/g)].map((m) => m[1])),
+      ...text.split("\n").filter((l) => /this skill's folder/.test(l)).flatMap((l) => [...l.matchAll(/(?<![\w\/.-])([A-Za-z0-9_-]+\.html)\b(?! in your working folder)/g)].map((m) => m[1])),
+      ...text.split("\n").filter((l) => /this skill's folder/.test(l)).flatMap((l) => [...l.matchAll(/`([A-Za-z0-9_-]+\.md)`/g)].map((m) => m[1])),
     ]);
     for (const ref of refs) {
       if (!existsSync(join(skills, s, ref))) fail(`${p.name}/${s}: points to ${ref}, which isn't there`);

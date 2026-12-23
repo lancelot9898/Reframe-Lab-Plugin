@@ -193,3 +193,4 @@ When they ask "how did I do this week" on any day, give the same counts.
 - Nothing from family or personal conversations. No Social Security numbers, account numbers or loan figures.
 - The board never sends anything, and neither do you.
 - Plain words. Call it their board. Never say database, artifact, MCP or API to the agent.
+- Only when the path skill started this job in this chat, and never in a scheduled run, end the way its "Hand them the next thing to say" says.

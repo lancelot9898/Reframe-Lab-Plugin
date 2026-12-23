@@ -218,3 +218,4 @@ If you can't save to memory in this chat, say so plainly. Memory may be off. Ask
 - Plain words and short sentences. Say "memory", "Instructions for Claude" and "connector". Never say MCP, API, YAML or system prompt.
 - They're good at this already. They explain things to clients all day. Never make them feel slow, and never pile on more than they asked for.
 - In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- Only when the path skill started this job in this chat, after everything else in this skill is done, end the way its "Hand them the next thing to say" says.

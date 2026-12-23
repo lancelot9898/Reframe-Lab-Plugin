@@ -17,11 +17,11 @@ They check it and send it. You never send.
 
 ## Before the first recording
 
-Check memory for a note that they've had the recording reminder. If there isn't one, start with this, then remember that you gave it:
+Check memory for a note that they've had the recording reminder. If there isn't one, give this once at the very end of this run, after everything in "What you tell them", never before their follow-up, then remember that you gave it:
 
 "One habit before your next recording. Ask before you press record, in the room or on the call. Ask again once it's running, so the yes is on the recording: 'I've got my recorder on for notes. That okay?' Some states require everyone's okay. On a call across state lines, follow the stricter state. If anyone says no, don't record. Take notes by hand. This isn't legal advice. Check your brokerage's policy, and ask an attorney if you're unsure."
 
-Give it again whenever they say they're about to record. Use that wording as it stands. Never add legal advice of your own, and never tell them their state's rule. For that, they ask their broker or an attorney.
+When they say they're about to record, give it first, before anything else. Use that wording as it stands. Never add legal advice of your own, and never tell them their state's rule. For that, they ask their broker or an attorney.
 
 ## 1. Get the meeting
 
@@ -160,3 +160,4 @@ Short, in this order:
 - Plain words. Never say MCP, API or tool call to the agent.
 - In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
 - In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.
+- Only when the path skill started this job in this chat, and never in a scheduled run, end the way its "Hand them the next thing to say" says.

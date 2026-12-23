@@ -66,3 +66,4 @@ Save one line to memory: "Market report for [area], [property type], [period], f
 - Fair housing on every page.
 - No em dashes or en dashes on the page, in the PDF or in memory. Write "to" for a range.
 - Plain words. Never say MCP, API or tool call to the agent.
+- Only when the path skill started this job in this chat, and never in a scheduled run, end the way its "Hand them the next thing to say" says.

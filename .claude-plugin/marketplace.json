@@ -9,6 +9,11 @@
       "name": "chief-of-staff",
       "source": "./plugins/chief-of-staff",
       "description": "Your AI chief of staff for real estate. Every morning it puts your day on your phone with the replies you owe drafted. After every conversation it writes the follow-up and puts your to-dos on your calendar. It knows your people and your brand. It drafts. You send."
+    },
+    {
+      "name": "chief-of-staff-extras",
+      "source": "./plugins/chief-of-staff-extras",
+      "description": "Two optional jobs for the Reframe Lab Chief of Staff. On a Mac, a small program copies your new text messages into your own Google Drive so your chief of staff can see what you promised by text. At Compass, a weekly check reads your own Compass account so your deal dates reach your morning message. It reads. It never sends."
     }
   ]
 }

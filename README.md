@@ -5,7 +5,7 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 ## What you need
 
 - Claude Pro, or any paid Claude plan. Plugins don't work on the free plan.
-- The Claude desktop app, on a Mac or a Windows computer. One job needs a Mac: reading your text messages.
+- The Claude desktop app, on a Mac or a Windows computer.
 - A Gmail or Outlook address your clients write to. Day one walks you through connecting it. Google Drive comes later.
 - Your calendar app on your phone, Google Calendar or Outlook, with notifications on. Your morning message arrives there as an alert.
 - On Outlook? Read "If you use Outlook" below first.
@@ -21,11 +21,13 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 7. In the Plugins search box, type Chief of staff. Click the one by Lance Pendleton.
 8. Click Add at the top right.
 
-You're done when you say "day one" in a new chat and it answers with step one.
+You're done when you say "let's set my system up" in a new chat and it answers with step one.
 
-## Then say "day one"
+## Then say "let's set my system up"
 
-Open a new chat and say "day one". In about twenty minutes, one step at a time, Claude walks you through connecting your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and sets your morning message to arrive on your phone every weekday. Stop any time. Say "day one" again and it picks up where you left off.
+Open a new chat and say "let's set my system up". One step at a time, Claude walks you through connecting your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and sets your morning message to arrive on your phone every weekday. Stop any time. Say "what's next" and it picks up where you left off.
+
+Every step ends by telling you the exact words to say next, and your own cheat sheet grows as you go. Say "show my cheat sheet" to see it.
 
 Something not working, on any day? Say "check my setup".
 
@@ -45,6 +47,10 @@ One scheduled task carries all of it. You set it up once, on day one, and it bri
 - **Every Friday:** the Friday scoreboard, at the top of your morning message and your board.
 - **Every Monday, once you turn it on:** your week on one page, with an update drafted for each seller.
 - **The first week of every month, once you turn them on:** your marketing review, a backup of what Claude remembers, and a fresh people list.
+
+## Two optional jobs
+
+Reading your text messages (Mac only) and the weekly Compass check live in a second plugin in this same marketplace. In Plugins, search Chief of Staff Extras and click Add. If you set up either one before, add Extras once and it carries on. Nothing else changes.
 
 ## On the Reframe Realty team?
 
@@ -66,4 +72,6 @@ Updates arrive on their own, with nothing to accept. If something looks out of d
 
 In Claude Code, the install is one line: `/plugin install chief-of-staff --marketplace lancelot9898/Reframe-Lab-Plugin`
 
-Change `version` in `plugins/chief-of-staff/.claude-plugin/plugin.json`, run `claude plugin validate .` from the repository root, and push to the default branch.
+Behavior tests live in `plugins/chief-of-staff/evals/`. From that plugin's folder, in a terminal where Claude Code is signed in, run `claude plugin eval .` before a release. They check that the first words lead to one small step, that it never claims to send, that "that's wrong" fixes without arguing, that "what's next" gives one step, and that a talked-through meeting keeps every promise. Each run uses your Claude plan.
+
+Change `version` in the plugin's `.claude-plugin/plugin.json`, run `claude plugin validate .` from the repository root, and push to the default branch.

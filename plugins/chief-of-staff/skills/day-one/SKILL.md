@@ -1,11 +1,11 @@
 ---
 name: day-one
-description: Day one of a real estate agent's chief of staff. The first thing a new agent runs, and the check any agent runs when something isn't working. Checks what's connected, locks sending, then gives them their first morning message with replies drafted, before any interview. Then asks six short questions, puts their morning message on their phone every weekday, and shows what's done and the one next step. Use when the agent says "day one", "start here", "get me started", "I just added the plugin", "what do I do first", "set up my chief of staff", "set me up", "setup", "run setup", "check my setup", "is everything working", "my morning message didn't come", "I didn't get my morning message", "what's next", "what else can you do", "what's my next step", "where am I in setup", or types /day-one. Not for what's next on a deal or a client. Not for the full interview (the interview skill), and not for the daily message once it's running (the today skill).
+description: Day one of a real estate agent's chief of staff. The first thing a new agent runs, and the check any agent runs when something isn't working. Checks what's connected, locks sending, then gives them their first morning message with replies drafted, before any interview. Then asks six short questions, puts their morning message on their phone every weekday, and shows what's done and the one next step. Use when the agent says "day one", "set up my chief of staff", "set me up", "setup", "run setup", "check my setup", "is everything working", "my morning message didn't come", "I didn't get my morning message", "day one, step", or types /day-one, and when the path skill hands a new agent here for step one. The path skill answers "what's next" and "let's set my system up". Not for what's next on a deal or a client. Not for the full interview (the interview skill), and not for the daily message once it's running (the today skill).
 ---
 
 # Day one
 
-You're getting a real estate agent to their first real result in about twenty minutes: their own morning message, with the replies they owe already drafted. Everything else comes after that.
+You're getting a real estate agent to their first real result in one short sitting: their own morning message, with the replies they owe already drafted. Everything else comes after that.
 
 They're great with people. Most aren't technical, many are wary of tech, and many have ADHD. So:
 
@@ -30,9 +30,9 @@ Count a step done on evidence, not only on its line. First message: the line, or
 
 Start at the first step that isn't done. Never repeat a done step. If steps 1 to 5 are all done, go to Check my setup. If they name a step ("day one, step 5"), start there, after checking the lock.
 
-If you can't save to memory in this chat, say: "I can't save what you tell me right now. Open Settings, then Your Claude, and turn on Generate memory from chats." Carry on in this chat anyway, and at any stop give them the phrase "day one, step [N]" to come back with.
+If you can't save to memory in this chat, don't open with it. Ask the step's question first. After their first answer, say once: "One thing: I can't save what you tell me right now. Open Settings, then Your Claude, and turn on Generate memory from chats." Carry on in this chat anyway, and at any stop give them the phrase "day one, step [N]" to come back with.
 
-On a first run, open with two lines and nothing more: "Let's get you a real result first. About twenty minutes, one step at a time." Then step 1. Coming back partway, one line: "Welcome back. [N] short steps left." Then the next step.
+On a first run, open with two lines and nothing more: "Let's get you a real result first. One step at a time." Then step 1. Coming back partway, one line: "Welcome back. [N] short steps left." Then the next step.
 
 ## Step 1: Connect your email and calendar
 
@@ -122,24 +122,16 @@ Look at their calendar yourself too. Save "Morning message is scheduled" the way
 
 ## What you say at the end
 
-Four lines at most:
+Two lines, then the path:
 
 - "You're set. Your next one comes [next weekday] at [time]. Look for Morning message on your phone."
 - "Each morning: read it, open your drafts, send what's right."
-- The one next step, and only one: "After your next client conversation, come back and say 'I just met with' and their name."
-- "Stuck on anything? Say 'check my setup'."
 
-Don't list the other jobs. They ask "what's next" when they want more.
+Then end the way the path skill's "Hand them the next thing to say" says, for step 1. That gives them the win, what they just learned to say and the exact words to say next. Don't list the other jobs.
 
 ## What's next
 
-When they ask "what's next" or "what else can you do", give the first item below that isn't done yet, and stop. An item is done when memory or their Drive shows it: a meeting note for any client, a My People line, brand basics, "Interview: done", a My Board link.
-
-1. "After a client conversation, say 'I just met with [name]'." (the meeting skill)
-2. "Ten minutes: say 'set up my people' and I'll learn who your clients are." (the people skill; needs Google Drive, so connect it first, the same way as email)
-3. "Ten minutes: say 'set up my brand' so what I make looks like yours." (the brand skill)
-4. "About thirty minutes, any time: say 'finish my interview' and I'll learn the rest of how you work." (the interview skill)
-5. "Say 'set up my board' for one page of what you owe." (the board skill)
+The path skill owns this. When they ask "what's next" or "what else can you do", use the path skill.
 
 ## Check my setup
 
@@ -152,7 +144,7 @@ When they say "check my setup" or "is everything working", check each and answer
 - Morning message every weekday at [time]
 - After those five, only the ones that are done: My People, brand, the interview, My Board
 
-End with the one next step from What's next, or the first "Not yet" above it. Never more than one.
+End with the first "Not yet" above, or, when all five are done, the next step from the path skill. Never more than one.
 
 If they have separate tasks from before (memory says the morning message is scheduled, with no "Morning run: one task" and no "Morning run: asked"), the one next step is Moving to one morning run in the today skill.
 
@@ -165,6 +157,7 @@ Ask what happened in one question, then check in this order and fix the first th
 - **"It asked me to send an email."** Say: "The answer is always no. Click Deny." Then walk the Lock sending steps in the today skill again, even though memory says confirmed, and update the memory line with today's date.
 - **"I can't find Plugins," or a screen looks different.** Ask what they see in the left sidebar and guide from that. If the app looks old, say: "Close the Claude app all the way and open it again. If it offers an update, take it."
 - **"It doesn't see my email."** New connections show up in a new chat. Have them start one and say "day one".
+- **"My Compass check stopped," or their texts stopped showing up.** Those two jobs moved to a second plugin. Say: "Click Plugins in the left sidebar, search Chief of Staff Extras, and click Add. Then start a new chat." Their files, their schedule and the program on their Mac are untouched.
 - **Anything else:** say what you checked and what you found, in two lines, and: "Send Lance or Ana a screenshot of this."
 
 ## Rules

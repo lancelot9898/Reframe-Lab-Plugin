@@ -80,7 +80,6 @@ Three lines, each one thing they can say, and nothing more:
 - "Check rates for my paused buyers" when rates move.
 - "Back up what you know" once a month, or "turn on my backup".
 
-If they're on a Mac or at Compass, one more line: "Reading your texts and the weekly Compass check live in a second plugin called Chief of Staff Extras. Add it from Plugins if you want either one."
 
 Save "Path: finished [date]".
 

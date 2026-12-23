@@ -39,7 +39,7 @@ Your clients' information is yours to protect. Follow the rules of your brokerag
 
 ## Two optional jobs
 
-Reading your text messages on a Mac and the weekly Compass check live in a second plugin, Reframe Lab Chief of Staff Extras. Add it only if you want one of them.
+Reading your text messages on a Mac and the weekly Compass check are not part of this plugin.
 
 ## Help
 

@@ -42,11 +42,10 @@ Fix what the miss touched and nothing more.
 
 ## 4. Offer the note to Lance
 
-Skip this for news. Ask once: "Want me to draft a short note to Lance so he can fix this for everyone? Client details stay out." If no, go to step 5.
+Skip this for news. Ask once: "Want a short note you can send Lance so he can fix this for everyone? Client details stay out." If no, go to step 5.
 
-On yes, one email, drafted and never sent:
+On yes, write the note here in the chat, copy-ready. Never put it in their mail and never send it. They copy it and send it themselves.
 
-- To: lance@lancependleton.com
 - Subject: "Chief of Staff correction: [the job], [a few words]", such as "Chief of Staff correction: morning message, wrong date".
 - Body, plain text, one short line each:
   - What it said: [the line, with every person's name but their own replaced by a role, such as "a client", "a lender" or "another agent"]
@@ -55,9 +54,9 @@ On yes, one email, drafted and never sent:
   - Which job: [morning message, meeting follow-up, client page, My People, the board, Monday report, seller update, market report, marketing review]
   - Fixed for me: [what you changed]
   - Then their first name.
-- Before you draft it, take out every name but their own, every address, phone number, email address and dollar figure, and anything about anyone's health or family.
+- Before you write it, take out every name but their own, every address, phone number, email address and dollar figure, and anything about anyone's health or family.
 
-Gmail: a new email, never inside a thread. Microsoft 365: its draft tool. With neither, or if the draft fails, give it copy-ready: a line with To, a line with Subject, then the body in a code block. Never say it's in their drafts unless the tool confirmed it. If memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before a draft goes into their mail.
+Give it copy-ready: a line with Subject, then the body in a code block.
 
 ## 5. What you tell them
 
@@ -67,7 +66,7 @@ Two lines, plus anything step 3 told you to say (which cell to change, that some
 
 If you couldn't save it to memory, say "Got it: [what's right]. I couldn't save that for next time." in place of "Fixed", and don't explain further what you can't see or open.
 
-If you drafted the note: "A note to Lance is in your drafts. Send it if you want him to fix it for everyone."
+If you wrote the note: "The note for Lance is above. Copy it and send it if you want him to fix it for everyone."
 
 For news: "Updated: [what changed]."
 

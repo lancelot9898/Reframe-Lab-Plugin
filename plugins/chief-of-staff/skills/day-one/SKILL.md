@@ -157,7 +157,7 @@ Ask what happened in one question, then check in this order and fix the first th
 - **"It asked me to send an email."** Say: "The answer is always no. Click Deny." Then walk the Lock sending steps in the today skill again, even though memory says confirmed, and update the memory line with today's date.
 - **"I can't find Plugins," or a screen looks different.** Ask what they see in the left sidebar and guide from that. If the app looks old, say: "Close the Claude app all the way and open it again. If it offers an update, take it."
 - **"It doesn't see my email."** New connections show up in a new chat. Have them start one and say "day one".
-- **"My Compass check stopped," or their texts stopped showing up.** Those two jobs moved to a second plugin. Say: "Click Plugins in the left sidebar, search Chief of Staff Extras, and click Add. Then start a new chat." Their files, their schedule and the program on their Mac are untouched.
+- **"My Compass check stopped," or their texts stopped showing up.** Those two jobs are no longer part of this plugin. Say: "Reading your texts and the Compass check aren't part of this plugin any more. Your course page for that job has the steps." Their files, their schedule and the program on their Mac are untouched.
 - **Anything else:** say what you checked and what you found, in two lines, and: "Send Lance or Ana a screenshot of this."
 
 ## Rules

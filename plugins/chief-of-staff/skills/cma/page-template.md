@@ -1,3 +1,8 @@
+# CMA page template
+
+The page the cma skill fills in. The template is everything inside the code block below, and nothing else.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -294,3 +299,4 @@
 </script>
 </body>
 </html>
+```

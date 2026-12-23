@@ -42,7 +42,7 @@ The page does this math, and your summary must match it.
 
 ## 4. Build the page
 
-1. Read `page-template.html` in this skill's folder and copy it exactly.
+1. Read `page-template.md` in this skill's folder. The template is what is inside its one code block: everything after the line that is only three backticks and the word html, up to the last line that is only three backticks, and neither of those two lines. It starts with `<!doctype html>` and ends with `</html>`. Copy it exactly.
 2. Replace only the JSON inside `<script type="application/json" id="cma-data">`. Change nothing else.
 3. Fill it like this:
    - `client`, `prepared` (today, YYYY-MM-DD), `agent` (name, brokerage, phone, email, license). Leave a field empty if they didn't give it.

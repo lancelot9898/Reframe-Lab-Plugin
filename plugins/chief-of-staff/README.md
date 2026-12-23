@@ -4,7 +4,7 @@ A chief of staff for your real estate business, from Lance Pendleton's program B
 
 Every weekday morning it puts your day on your phone: the three things that matter, your appointments, and the replies you owe, already drafted in your voice. After a client conversation it writes the follow-up and puts your to-dos on your calendar. It keeps a note on each client, a list of your people, and your brand, so what it makes sounds and looks like you.
 
-It drafts. You send. Nothing in this plugin sends an email or a text.
+It writes the draft and you send it. Nothing in this plugin sends an email or a text.
 
 ## What you need
 
@@ -33,8 +33,8 @@ Say "what's next" and it gives you the one next thing to set up.
 - **It sends nothing** to Lance Pendleton, Reframe Lab or anyone else. The plugin has no server of its own. Your information stays in your Claude account and the accounts you connect.
 - **It looks things up** on the web when a job needs it, such as events in your town or this week's mortgage rate.
 
-Your clients' information is yours to protect. Follow your brokerage's, your MLS's and your state's rules.
+Your clients' information is yours to protect. Follow the rules of your brokerage, your MLS and your state.
 
 ## Help
 
-Members of the program: the lessons are at lab.lancependleton.com. Questions go to ana@lancependleton.com.
+If you're in the program, the lessons are at lab.lancependleton.com. Post questions in Questions in the community there. If you're still stuck, email Ana on Lance's team at ana@lancependleton.com.

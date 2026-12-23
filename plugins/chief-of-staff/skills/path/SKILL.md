@@ -48,8 +48,8 @@ Before a step that needs Google Drive (3, and saving in 2, 8 and 9), check Drive
 
 ## Your meetings (step 2)
 
-1. Ask one question: "How do you keep track of a client conversation today: a recorder like Plaud, a meeting app like Zoom, Granola or Fathom, or nothing yet?"
-2. **A recorder or a meeting app:** look at the tools you have. If theirs is connected, say so. If not: "Click Plugins in the left sidebar. Find [its name] and click Connect. Come back and say 'done'." If it isn't in Plugins, say: "No problem. You can paste the transcript or the summary in, or just talk." Never send them anywhere else to install something.
+1. Ask one question: "How do you keep track of a client conversation today: a recorder like Plaud, a meeting app like Zoom, Granola or Fathom, some other recorder, or nothing yet?"
+2. **A recorder or a meeting app:** look at the tools you have. If theirs is connected, say so. If not: "Click Plugins in the left sidebar. Find [its name] and click Connect. Come back and say 'done'." If it isn't in Plugins, say: "No problem. If it emails you a summary, I can read that. Or paste the transcript in, or just talk." Never send them anywhere else to install something.
 3. **Nothing yet:** "That works. Tap the microphone in the message box and tell me what happened, the way you'd tell your assistant in the car."
 4. Then one real one, right now: "Think of the last client conversation you had. Say 'I just met with' and their name, and tell me what happened." Run the meeting skill on what they give you, including its reminder about asking before recording.
 5. If the meeting skill couldn't save a note because Google Drive isn't connected yet, the step still counts.

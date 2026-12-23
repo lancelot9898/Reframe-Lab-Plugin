@@ -2,6 +2,11 @@
 
 Newest first. Each entry has its own heading, a date, with a letter added when there are two in a day. Then one line on what changed, and one line on what to do, if anything. Plain words, written to the agent.
 
+## 2026-12-23d
+
+- **Meeting notes in your CRM.** After a meeting, I can put a short note on the client's record in your CRM, or hand it to you ready to paste. Say "turn on CRM notes".
+- **Any recorder.** If your recorder isn't one I can connect to, I can read the summary it emails you, or you can paste the transcript.
+
 ## 2026-12-23c
 
 - **Offers side by side.** Say "compare these offers" and attach them. You get what your seller walks away with from each one, with every line of the math shown, and the terms next to each other. I never pick the winner.

@@ -1,6 +1,6 @@
 ---
 name: listing
-description: Listing launch for a real estate agent's chief of staff. From the address and what the agent tells you about the home, writes the listing description to their MLS's length, a shorter version, a just listed post, and an email to their people, all in their voice and their brand, with a fair housing check on every line and nothing invented. Saves the set in My Brain/Listings and puts the email in their drafts. Use when the agent says "launch a listing", "listing launch", "new listing", "I just took a listing", "write my listing description", "listing description for", "write the remarks for", "MLS remarks", "public remarks", "rewrite this listing description", "shorten my listing description", "just listed", "coming soon post", "tell my people about my new listing", or types /listing. Not for pricing (the cma skill), a market report (the market skill) or the weekly note to a seller (the seller-update skill). Drafts only. Never sends or posts.
+description: Listing launch for a real estate agent's chief of staff. From the address and what the agent tells you about the home, writes the listing description to their MLS's length, a shorter version, a just listed post, and an email to their people, all in their voice and their brand, with a fair housing check on every line and nothing invented. Saves the set in My Brain/Listings and puts the email in their drafts. Use when the agent says "launch a listing", "listing launch", "new listing", "I just took a listing", "write my listing description", "listing description for", "write the remarks for", "MLS remarks", "public remarks", "rewrite this listing description", "just listed", "coming soon post", "tell my people about my new listing", or types /listing. Not for the just listed graphic (the marketing skill), pricing (the cma skill), a market report (the market skill) or the weekly note to a seller (the seller-update skill). Drafts only. Never sends or posts.
 ---
 
 # Listing: from the address to everything you need on launch day
@@ -21,7 +21,7 @@ If memory, My Brain/Clients or their email already holds the address, the seller
 
 ## 2. The facts, and only the facts
 
-Before you write a word, list for yourself what you actually know and where each fact came from: what they said, the sheet they attached, what a photo plainly shows.
+Before you write a word, list for yourself what you actually know and where each fact came from: what they said, the sheet they attached, what a photo plainly shows. Anything you took from a photo gets a [NEEDS REVIEW] line at the end, so they confirm it.
 
 - **Never invent a feature, a number, a year, a distance, a school, a view or an upgrade.** If they didn't give it and the sheet doesn't show it, it isn't in the description.
 - When a strong description needs one more fact, such as the year the roof was done, ask for it once at the end as a [NEEDS REVIEW] line. Don't guess it and don't hold up the draft.
@@ -40,10 +40,10 @@ Describe the home, never the buyer. Read each line you wrote and take out anythi
 
 Write in their voice, the way the today skill's "How drafts sound" says, using their brand basics and their never-use words from memory. No all caps. No exclamation points unless their own sent mail uses them. No "welcome to", "nestled", "boasts", "stunning", "a must see" or "won't last". Lead with the one thing that makes this home different, in plain words.
 
-1. **The listing description.** At or under their MLS's character count. Count the characters, spaces included, and put the count under it: "[N] of [limit] characters." Start with what's different about this home. Then the way it lives, room to room, in the order someone walks it. Then the lot and what's nearby, facts only. No agent name, phone number or website, because most MLSs don't allow them in public remarks.
+1. **The listing description.** At or under their MLS's character count. Count the characters, spaces included, with code if you can run it, and put the count under it: "[N] of [limit] characters." If you can't run code, write it at least 10% under the limit and say "about [N] of [limit] characters. Paste it into your MLS to be sure." Start with what's different about this home. Then the way it lives, room to room, in the order someone walks it. Then the lot and what's nearby, facts only. No agent name, phone number or website, because most MLSs don't allow them in public remarks.
 2. **The short version.** About 300 characters, for sites that cut it off.
-3. **The just listed post.** Under about 80 words, for their own social pages: the one thing that's different, the town, the price only if they gave it, and how to reach them. If it's coming soon, write it as coming soon, and add one line under the post: "Check your MLS's coming soon rules before you post this."
-4. **The email to your people.** A short note in their voice to the people in My People who should hear about it, with the address, the one thing that's different, and the first open house if they gave one. One draft with nobody in the To line. Tell them who you'd send it to and why: "I'd send this to the 14 people in My People marked as neighbors and past clients in [town]." They add the names. Never send it, and never put client names from one person's file in front of another.
+3. **The just listed post.** Under about 80 words, for their own social pages: the one thing that's different, the town, the price only if they gave it, and how to reach them from their brand basics in memory, or [NEEDS REVIEW: how to reach you] if memory has none. Add their brokerage name the way their brand basics say it must appear. If it's coming soon, write it as coming soon, and add one line under the post, and under the email too: "Check your MLS's coming soon rules before you post this."
+4. **The email to your people.** A short note in their voice to the people in My People who should hear about it, with the address, the one thing that's different, and the first open house if they gave one. One draft with nobody in the To line. Only if you read My People in this run, tell them who you'd send it to and why, with the real count: "I'd send this to the [N] people in My People marked as past clients in [town]." If you didn't read My People, leave that line out. They add the names, in BCC. Never send it, and never put client names from one person's file in front of another.
 
 If their brand is set up, offer one thing more in one line: "Want the just listed graphic in your brand? Say 'make a just listed post'." That's the marketing skill's job.
 
@@ -60,7 +60,7 @@ Keep it short, in this order:
 1. The description in a code block, with its character count under it.
 2. The short version, the post and the email, each under a plain label, each in its own code block.
 3. "Check before you post": every [NEEDS REVIEW] line, and anything you left out for fair housing, one line each. If there are none, leave this part out.
-4. One line: where it's saved, with the link, and that the email is in their drafts.
+4. One line with only what a tool confirmed: where it's saved, with the link, and whether the email is in their drafts or copy-ready above.
 
 Then stop. Don't explain how you wrote it.
 

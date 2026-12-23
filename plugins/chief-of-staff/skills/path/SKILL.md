@@ -25,7 +25,7 @@ You're building a real estate agent's chief of staff with them, one step at a ti
 | 5 | interview | finish my interview | the interview skill | memory says "Interview: done" | Drafts sound like you, and I know how you work. |
 | 6 | board | set up my board | the board skill | memory has "My Board:" with a link, or "My Board: off" | One page of what you owe, kept current for you. |
 | 7 | sellers | set up my sellers | "Your sellers", below | memory has a "Monday report:" line that says on or try at the next run | Your week on one page every Monday, with a note drafted for each seller. |
-| 8 | listings | set up my listings | "Your listings", below | memory has a line that starts "Listing:" or "Market report for" | Launch day in one sitting: the description, the post and the email, written. |
+| 8 | listings | set up my listings | "Your listings", below | memory has a line that starts "Listing:" or "Market report for" | With a listing: launch day in one sitting, the description, the post and the email written. Without one: a one-page market report for your town. |
 | 9 | marketing | marketing review | "Your marketing", below | a Marketing review in My Brain/Marketing | A month of posts and a newsletter, planned and drafted. |
 | 10 | extras | what else can you do | "The extras", below | memory says "Path: finished" | You know everything it can do. |
 
@@ -63,7 +63,7 @@ Ask one question: "Do you have a listing right now, or one coming soon?"
 
 ## Your listings (step 8)
 
-Ask one question: "Do you have a listing going live soon, or one that's live now?"
+If step 7 already told you whether they have a listing, don't ask again. Otherwise ask one question: "Do you have a listing going live soon, or one that's live now?"
 
 - **Yes:** run the listing skill on it.
 - **No:** "Then let's make something you can use this week." Run the market skill for their town, from memory. If memory has no town, ask which one.
@@ -126,11 +126,11 @@ Their cheat sheet has one line for each thing they've turned on, and nothing the
 
 ## What's new
 
-The newest changes are in `whats-new.md` in this skill's folder, newest first, each with a date.
+The newest changes are in `whats-new.md` in this skill's folder, newest first, each under its own heading.
 
 - **"What's new" or "what changed":** read the file and give the newest three entries, one or two lines each, in plain words. If an entry has something for them to do, put that first.
-- **After an update:** the today skill adds one line to the morning message when the newest entry is dated after memory's "What's new seen:" line. This skill doesn't push anything by itself.
-- After you show them, save "What's new seen: [the newest entry's date]", replacing the older line.
+- **After an update:** the today skill adds one line to the morning message when the newest entry's heading isn't the one in memory's "What's new seen:" line. This skill doesn't push anything by itself.
+- After you show them, save "What's new seen: [the newest entry's heading]", replacing the older line.
 
 ## Rules
 

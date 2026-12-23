@@ -164,7 +164,7 @@ How each part works:
 - **TODAY:** every event, earliest first, one line each. With nothing on the calendar: "A clear calendar."
 - **YOUR DEALS:** only dated deal items in the next 10 days, and anything late, nearest first. With the reZEN reader, a deal with required items still open gets one extra line: "[address]: [N] required items open, [the most urgent] due [day]." Leave the section out when there are none.
 - **ALSO:** what yesterday's morning run finished or couldn't finish; home anniversary, birthday and rate notes that are ready, with the day; replies owed past the five you drafted; forgotten drafts; anything that needs them and couldn't be drafted; a connector that didn't respond. At most five lines. Leave the section out when there's nothing.
-- **What's new:** read `../path/whats-new.md`. If memory has no "What's new seen:" line and doesn't say the Morning message is scheduled, they're new and have nothing to catch up on: save "What's new seen: [the newest entry's date]" and add nothing. Otherwise, if the newest entry is dated after memory's "What's new seen:" date, or memory has no such line, add one line at the end of ALSO: "New: [the entry that asks them to do something, if one does, otherwise the first one, in a few words]. Say 'what's new'." On a quiet day, put that line right after the quiet-day message. Save "What's new seen: [that date]" only after the line went into a message, so it shows once and never twice. If you can't read the file, skip this.
+- **What's new:** read `../path/whats-new.md`. Its first heading is the newest entry. If memory has no "What's new seen:" line and doesn't say the Morning message is scheduled, they're new and have nothing to catch up on: save "What's new seen: [that heading]" and add nothing. Otherwise, if that heading isn't the one in memory's "What's new seen:" line, or memory has no such line, add one line at the end of ALSO: "New: [the entry that asks them to do something, if one does, otherwise the first one, in a few words]. Say 'what's new'." On a quiet day, put that line right after the quiet-day message. Save "What's new seen: [that heading]" only after the line went into a message, so it shows once and never twice. If you can't read the file, skip this.
 - Leave out any section with nothing in it, except TODAY.
 - **With a board:** the last line of the message is the board line from the board skill, such as "Your board: added 3, closed 2 you finished." On a Friday, the THIS WEEK scoreboard from the board skill goes right under Good morning, quiet day or not.
 
@@ -192,11 +192,13 @@ In an unattended run, after you've written the message, put it on their own cale
 
 ## Lock sending
 
-The steps are in `reference/lock-sending.md` in this skill's folder. Read that file and follow it whenever memory doesn't have "Send lock: confirmed" and a draft is about to go into their mail, and whenever another skill sends you here.
+The steps are in `reference/lock-sending.md` in this skill's folder. In a chat they're in, read that file and follow it before the first draft goes into their mail and before any schedule when memory doesn't have "Send lock: confirmed", when they say "lock sending", when they say Claude asked to send something, and whenever another skill sends you here.
+
+In an unattended run, never do these steps and never hold a draft back for them. If memory has no "Send lock: confirmed", add one line under ALSO: "One safety step is waiting, two minutes. Say 'lock sending' next time you're here."
 
 ## 9. Set up the Morning message
 
-The steps are in `reference/schedule.md` in this skill's folder, under "Set up the Morning message". Read that file and follow it when they say "set up my morning message", when the day-one skill reaches its step 5, or when an attended run ends with them saying yes to having it on their phone.
+The steps are in `reference/schedule.md` in this skill's folder, under "Set up the Morning message". Read that file and follow it when they say "set up my morning message" or want this on a schedule, when the day-one skill reaches its step 5, or when an attended run ends with them saying yes to having it on their phone.
 
 ## The morning run
 
@@ -217,17 +219,17 @@ The same rules hold for every job in the run: never send, never post, never inve
 
 ### Turning a job on or off
 
-When they ask for the Monday report, the marketing review, the memory backup or the people refresh "every week", "every month", "on a schedule", or say "turn on my [job]", and memory has "Morning run: one task": don't propose a new task. Check Lock sending. Save exactly one of these, replacing any older line for that job: "Monday report: try at the next run", "Marketing review: try at the next run", "Memory backup: try at the next run", "People refresh: try at the next run". Say: "Done. It comes with your morning run, [on Mondays / in the first week of the month]. One check so it never stalls: click Scheduled in the left sidebar." Then: "Open Morning message and click Run now. If it asks to allow something, tell me what it says." The answers are the ones in section 9, step 5. The run does the new job once and changes its line to "on [date]".
+When they ask for the Monday report, the marketing review, the memory backup or the people refresh "every week", "every month", "on a schedule", or say "turn on my [job]", and memory has "Morning run: one task": don't propose a new task. Check Lock sending. Save exactly one of these, replacing any older line for that job: "Monday report: try at the next run", "Marketing review: try at the next run", "Memory backup: try at the next run", "People refresh: try at the next run". Say: "Done. It comes with your morning run, [on Mondays / in the first week of the month]. One check so it never stalls: click Scheduled in the left sidebar." Then: "Open Morning message and click Run now. If it asks to allow something, tell me what it says." The answers are the ones in `reference/schedule.md`, under "Set up the Morning message", step 5. The run does the new job once and changes its line to "on [date]".
 
 "Turn off my [job]" replaces that job's line with the same words and "off [date]". A job has one line, and the run goes by it.
 
 ### Moving to one morning run
 
-The steps are in `reference/schedule.md` in this skill's folder, under "Moving to one morning run". Read that file and follow it when memory says the morning message is scheduled and has no "Morning run: one task" and no "Morning run: asked" line.
+The steps are in `reference/schedule.md` in this skill's folder, under "Moving to one morning run". In a chat they're in, read that file and follow it when memory says the morning message is scheduled and has no "Morning run: one task", no "Morning run: asked" and no "Morning run: moving" line, and when they say "one morning run".
 
 ## Changing the morning message
 
-The steps are in `reference/schedule.md` in this skill's folder, under "Changing the morning message". Read that file and follow it when they ask to change the time, the days, or what the message includes.
+The steps are in `reference/schedule.md` in this skill's folder, under "Changing the morning message". Read that file and follow it when they say what they want different in the message, or ask for a new arrival time.
 
 ## Rules
 

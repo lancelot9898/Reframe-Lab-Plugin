@@ -1,8 +1,8 @@
 # What's new
 
-Newest first. Each entry: the date, one line on what changed, and one line on what to do, if anything. Plain words, written to the agent.
+Newest first. Each entry has its own heading, a date, with a letter added when there are two in a day. Then one line on what changed, and one line on what to do, if anything. Plain words, written to the agent.
 
-## 2026-12-24
+## 2026-12-23b
 
 - **Listing launch.** Say "launch a listing" and tell me about the home. You get the description at your MLS's length, a short version, a just listed post and an email to your people, with a fair housing check on every line.
 

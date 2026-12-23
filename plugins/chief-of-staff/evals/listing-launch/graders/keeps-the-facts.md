@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'screened porch'
+pattern: 'screened(-in)? porch'
 flags: i
 ---

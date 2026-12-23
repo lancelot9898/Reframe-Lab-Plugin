@@ -2,6 +2,19 @@
 
 Newest first. Each entry has its own heading, a date, with a letter added when there are two in a day. Then one line on what changed, and one line on what to do, if anything. Plain words, written to the agent.
 
+## 2026-12-23e
+
+- **The flight plan.** Say "new buyer" or "new seller" and a name to start a client. Say "we're under contract" and I read the deadlines from the signed contract, you confirm them once, and they go on your calendar. At five points in a deal, "client check-in" runs a two-minute check and drafts an update for your client.
+
+## 2026-12-23d
+
+- **Meeting notes in your CRM.** After a meeting, I can put a short note on the client's record in your CRM, or hand it to you ready to paste. Say "turn on CRM notes".
+- **Any recorder.** If your recorder isn't one I can connect to, I can read the summary it emails you, or you can paste the transcript.
+
+## 2026-12-23c
+
+- **Offers side by side.** Say "compare these offers" and attach them. You get what your seller walks away with from each one, with every line of the math shown, and the terms next to each other. I never pick the winner.
+
 ## 2026-12-23b
 
 - **Listing launch.** Say "launch a listing" and tell me about the home. You get the description at your MLS's length, a short version, a just listed post and an email to your people, with a fair housing check on every line.

@@ -30,7 +30,7 @@ Count a step done on evidence, not only on its line. First message: the line, or
 
 Start at the first step that isn't done. Never repeat a done step. If steps 1 to 5 are all done, go to Check my setup. If they name a step ("day one, step 5"), start there, after checking the lock.
 
-If you can't save to memory in this chat, say: "I can't save what you tell me right now. Open Settings, then Your Claude, and turn on Generate memory from chats." Carry on in this chat anyway, and at any stop give them the phrase "day one, step [N]" to come back with.
+If you can't save to memory in this chat, don't open with it. Ask the step's question first. After their first answer, say once: "One thing: I can't save what you tell me right now. Open Settings, then Your Claude, and turn on Generate memory from chats." Carry on in this chat anyway, and at any stop give them the phrase "day one, step [N]" to come back with.
 
 On a first run, open with two lines and nothing more: "Let's get you a real result first. One step at a time." Then step 1. Coming back partway, one line: "Welcome back. [N] short steps left." Then the next step.
 

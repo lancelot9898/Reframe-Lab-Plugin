@@ -35,7 +35,7 @@ Count a step done on evidence, as the table says, not only on a memory line. Whe
 
 ## Where to start
 
-Read memory and check the table from the top. The first step that isn't done and isn't skipped is their step.
+Read memory and check the table from the top. The first step that isn't done and isn't skipped is their step. If you can't read memory in this chat, don't open by saying so and don't list what you can't see. Start at step 1 with its one question. The day-one skill says the one line about saving, after their first answer.
 
 - **"Let's set my system up", or anything like it, with step 1 not done:** run the day-one skill as it's written. Don't add your own opening. When Day one reaches its end, it says its two closing lines, then you finish with "Hand them the next thing to say", below.
 - **Any of those phrases with step 1 done:** one line, "Welcome back. You're on step [N] of 10.", then run their step.

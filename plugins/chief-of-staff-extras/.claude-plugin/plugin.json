@@ -1,0 +1,11 @@
+{
+  "name": "chief-of-staff-extras",
+  "displayName": "Reframe Lab Chief of Staff Extras",
+  "version": "1.0.0",
+  "description": "Two optional jobs for the Reframe Lab Chief of Staff. On a Mac, a small program copies your new text messages into your own Google Drive so your chief of staff can see what you promised by text. At Compass, a weekly check reads your own Compass account so your deal dates reach your morning message. It reads. It never sends.",
+  "author": {
+    "name": "Lance Pendleton",
+    "url": "https://lancependleton.com"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

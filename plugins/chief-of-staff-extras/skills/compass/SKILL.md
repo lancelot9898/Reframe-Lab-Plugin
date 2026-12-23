@@ -128,7 +128,7 @@ When they say "put my Compass check on a schedule" or "set up my weekly Compass 
 2. **Lock sending.** If memory has "Send lock: confirmed", go on. If not, do the Lock sending steps in the today skill first, and propose no schedule until they are done. Then **propose a scheduled task** named "Compass check", weekly at that time, with no folder. Use these instructions, word for word:
 
 ```
-This is my scheduled weekly Compass check. Use the compass skill from the Chief of Staff plugin, unattended. Use Claude in Chrome to read my own Compass account, read only. Never type into Compass, and never save, send, edit, delete, download, export or share anything there. Save Compass this week in My Brain/Compass, save lasting client and deal facts to memory, and put deal dates in the next 14 days on my calendar as reminders with no guests. Never send, reply to or forward an email, never invite anyone to anything, and never change or delete a calendar event. Never invent a name, date or number. Ask me nothing.
+This is my scheduled weekly Compass check. Use the compass skill from the Chief of Staff Extras plugin, unattended. Use Claude in Chrome to read my own Compass account, read only. Never type into Compass, and never save, send, edit, delete, download, export or share anything there. Save Compass this week in My Brain/Compass, save lasting client and deal facts to memory, and put deal dates in the next 14 days on my calendar as reminders with no guests. Never send, reply to or forward an email, never invite anyone to anything, and never change or delete a calendar event. Never invent a name, date or number. Ask me nothing.
 ```
 
 3. They check the task names no folder, then click Schedule.

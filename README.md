@@ -5,7 +5,7 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 ## What you need
 
 - Claude Pro, or any paid Claude plan. Plugins don't work on the free plan.
-- The Claude desktop app, on a Mac or a Windows computer. One job needs a Mac: reading your text messages.
+- The Claude desktop app, on a Mac or a Windows computer.
 - A Gmail or Outlook address your clients write to. Day one walks you through connecting it. Google Drive comes later.
 - Your calendar app on your phone, Google Calendar or Outlook, with notifications on. Your morning message arrives there as an alert.
 - On Outlook? Read "If you use Outlook" below first.
@@ -46,6 +46,10 @@ One scheduled task carries all of it. You set it up once, on day one, and it bri
 - **Every Monday, once you turn it on:** your week on one page, with an update drafted for each seller.
 - **The first week of every month, once you turn them on:** your marketing review, a backup of what Claude remembers, and a fresh people list.
 
+## Two optional jobs
+
+Reading your text messages (Mac only) and the weekly Compass check live in a second plugin in this same marketplace. In Plugins, search Chief of Staff Extras and click Add. If you set up either one before, add Extras once and it carries on. Nothing else changes.
+
 ## On the Reframe Realty team?
 
 The team's deal jobs live in their own marketplace. Add it once: Plugins, Add, Add marketplace, Add from a repository, paste `lancelot9898/Reframe-Realty-Plugin`, Sync, then search Reframe Realty and Add. The team sheet is that repository's README. If you added Reframe Realty before 18 December, remove that one first: Plugins, Reframe Realty, the three dots, Remove. Your deals and memory stay. The Chief of Staff plugin works the same with or without it.
@@ -66,4 +70,4 @@ Updates arrive on their own, with nothing to accept. If something looks out of d
 
 In Claude Code, the install is one line: `/plugin install chief-of-staff --marketplace lancelot9898/Reframe-Lab-Plugin`
 
-Change `version` in `plugins/chief-of-staff/.claude-plugin/plugin.json`, run `claude plugin validate .` from the repository root, and push to the default branch.
+Change `version` in the plugin's `.claude-plugin/plugin.json`, run `claude plugin validate .` from the repository root, and push to the default branch.

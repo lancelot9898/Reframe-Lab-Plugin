@@ -28,12 +28,16 @@ Say "what's next" and it gives you the one next thing to set up.
 
 ## What it reads, and where things go
 
-- **It reads** your email, your calendar and the files in your own Google Drive, through the connections you approve in Claude. Two optional jobs read more: one reads your own Compass account through Claude in Chrome, and one copies your text messages from your Mac into your own Google Drive.
+- **It reads** your email, your calendar and the files in your own Google Drive, through the connections you approve in Claude.
 - **It saves** drafts in your own email Drafts, events on your own calendar, and notes, lists and reports in a folder called My Brain in your own Google Drive. It keeps what you tell it in your own Claude memory.
 - **It sends nothing** to Lance Pendleton, Reframe Lab or anyone else. The plugin has no server of its own. Your information stays in your Claude account and the accounts you connect.
 - **It looks things up** on the web when a job needs it, such as events in your town or this week's mortgage rate.
 
 Your clients' information is yours to protect. Follow the rules of your brokerage, your MLS and your state.
+
+## Two optional jobs
+
+Reading your text messages on a Mac and the weekly Compass check live in a second plugin, Reframe Lab Chief of Staff Extras. Add it only if you want one of them.
 
 ## Help
 

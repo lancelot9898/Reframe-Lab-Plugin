@@ -26,6 +26,8 @@ Something not working? Say "check my setup".
 
 "Launch a listing" and what you love about the home gives you the description at your MLS's length, a just listed post and an email to your people.
 
+"Compare these offers" puts every offer on one page: what your seller walks away with from each one, with the math shown, and the terms side by side.
+
 Say "what's next" and it runs the one next step. Say "show my cheat sheet" for a list of only what you've turned on. If it ever gets something wrong, say "that's wrong" and what's right.
 
 ## What it reads, and where things go

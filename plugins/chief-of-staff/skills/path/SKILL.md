@@ -76,7 +76,7 @@ Run the marketing skill's monthly review now, attended, so they see a real month
 
 Three lines, each one thing they can say, and nothing more:
 
-- "Run a CMA" before a listing appointment, and "the inspection came back" when a report lands.
+- "Run a CMA" before a listing appointment, "compare these offers" when offers come in, and "the inspection came back" when a report lands.
 - "Check rates for my paused buyers" when rates move.
 - "Back up what you know" once a month, or "turn on my backup".
 
@@ -117,7 +117,7 @@ Their cheat sheet has one line for each thing they've turned on, and nothing the
 | 7 | "Monday report": your week on one page. "Seller update": this week's note for a seller. |
 | 8 | "Launch a listing": the description, the post and the email. "Make a market report": one page for a town. "Run a CMA": comps and a price range. |
 | 9 | "Marketing review": the month planned. "Make a just listed post": one post in your brand. |
-| 10 | "The inspection came back", "check rates", "back up what you know". |
+| 10 | "Compare these offers", "the inspection came back", "check rates", "back up what you know". |
 
 - **In the chat:** only when they say "show my cheat sheet" or "what can I say", print the lines for every step that's done, under the heading "Your cheat sheet". Keep it to those lines. When a step ends, show only the lines that step added.
 - **In their Drive:** once Google Drive is connected, keep one Google Doc named exactly "My Chief of Staff cheat sheet" in the My Brain folder, with the same lines and today's date. Create it the first time and replace its contents after each step. Give its link once, the first time. If Drive won't let you change it, create a new one with the date in its name and say so.

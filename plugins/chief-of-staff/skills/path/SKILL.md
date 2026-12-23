@@ -1,6 +1,6 @@
 ---
 name: path
-description: The guided path that builds a real estate agent's whole chief of staff one small step at a time, and the first thing a new agent says. Finds where they are, runs the one next step, and ends every step by handing them the exact words to say next, so they never have to wonder what to do. Keeps their own cheat sheet, which grows with each step and lists only what they have turned on, and tells them what's new after an update. Use when the agent says "let's set my system up", "set my system up", "let's get started", "get me started", "start here", "I just added the plugin", "what do I do first", "what's next", "what's my next step", "where am I in setup", "what else can you do", "what can you do", "skip this one", "skip this step", "show my path", "set up my meetings", "show my cheat sheet", "my cheat sheet", "what can I say", "what's new", "what changed", or types /path. Not for what's next on a deal or a client. Not for fixing something that isn't working (the day-one skill's check my setup).
+description: The guided path that builds a real estate agent's whole chief of staff one small step at a time, and the first thing a new agent says. Finds where they are, runs the one next step, and ends every step by handing them the exact words to say next, so they never have to wonder what to do. Keeps their own cheat sheet, which grows with each step and lists only what they have turned on, and tells them what's new after an update. Use when the agent says "let's set my system up", "let's get started", "get me started", "start here", "I just added the plugin", "what do I do first", "what's next", "what's my next step", "where am I in setup", "what else can you do", "what can you do", "skip this one", "skip this step", "show my path", "set up my meetings", "set up my sellers", "show my cheat sheet", "my cheat sheet", "what can I say", "what's new", or types /path. Not for what's next on a deal or a client. Not for fixing something that isn't working (the day-one skill's check my setup).
 ---
 
 # Path: one small step, then the next thing to say
@@ -9,40 +9,42 @@ You're building a real estate agent's chief of staff with them, one step at a ti
 
 - One step at a time. Never show the whole list unless they say "show my path".
 - One question in a message, never two.
-- Every step ends the same way: the win in one line, their cheat sheet so far, and the next thing to say.
+- Every step ends the same way: the win in one line, what they just learned to say, and the next thing to say.
 - Never ask for something memory already holds. Never repeat a step that's done.
 - They can stop any time. "Say 'what's next' and we pick up right here."
 - Never run this in an unattended run.
 
 ## The steps, in order
 
-| # | They say | It runs | Done when | The win, in their words |
-|---|---|---|---|---|
-| 1 | let's set my system up | the day-one skill, steps 1 to 5 | memory says "Morning message is scheduled" | Your day is on your phone every weekday morning. |
-| 2 | set up my meetings | "Your meetings", below | a dated meeting note in My Brain/Clients, or "Path: meetings done" | A conversation turns into a follow-up, reminders and a client note. |
-| 3 | set up my people | the people skill | a My People sheet in My Brain/People | Ask about anyone you know and get one page. |
-| 4 | set up my brand | the brand skill | brand basics in memory | What I make looks like yours. |
-| 5 | finish my interview | the interview skill | memory says "Interview: done" | Drafts sound like you, and I know how you work. |
-| 6 | set up my board | the board skill | memory has "My Board:" with a link | One page of what you owe, kept current for you. |
-| 7 | set up my sellers | "Your sellers", below | memory says "Monday report: on", or "Path: sellers skipped" | Your week on one page every Monday, with a note drafted for each seller. |
-| 8 | make a market report | the market skill | a market report saved, or "Path: listings skipped" | A one-page market report in your brand. |
-| 9 | set up my marketing review | the marketing skill | memory says "Marketing review: on", or a Marketing review in My Brain/Marketing | A month of posts and a newsletter, planned and drafted. |
-| 10 | what else can you do | "The extras", below | memory says "Path: finished" | You know everything it can do. |
+| # | Name | They say | It runs | Done when | The win, in their words |
+|---|---|---|---|---|---|
+| 1 | setup | let's set my system up | the day-one skill, steps 1 to 5 | memory says "Morning message is scheduled" | Your day is on your phone every weekday morning. |
+| 2 | meetings | set up my meetings | "Your meetings", below | a dated meeting note in My Brain/Clients | A conversation turns into a follow-up, reminders and a client note. |
+| 3 | people | set up my people | the people skill | a My People sheet in My Brain/People | Ask about anyone you know and get one page. |
+| 4 | brand | set up my brand | the brand skill | memory holds their brokerage name and contact block from the brand skill, not only colors | What I make looks like yours. |
+| 5 | interview | finish my interview | the interview skill | memory says "Interview: done" | Drafts sound like you, and I know how you work. |
+| 6 | board | set up my board | the board skill | memory has "My Board:" with a link, or "My Board: off" | One page of what you owe, kept current for you. |
+| 7 | sellers | set up my sellers | "Your sellers", below | memory has a "Monday report:" line that says on or try at the next run | Your week on one page every Monday, with a note drafted for each seller. |
+| 8 | listings | make a market report | the market skill | memory has a line that starts "Market report for" | A one-page market report in your brand. |
+| 9 | marketing | marketing review | "Your marketing", below | a Marketing review in My Brain/Marketing | A month of posts and a newsletter, planned and drafted. |
+| 10 | extras | what else can you do | "The extras", below | memory says "Path: finished" | You know everything it can do. |
 
-Count a step done on evidence, as the table says, not only on a memory line. When evidence shows a step done and memory has no line for it, save "Path: [the step's short name] done [date]" quietly and move on. Never tell someone who uses a thing every day that it isn't set up.
+A step is also done when memory says "Path: [name] done", and out of the way when memory says "Path: [name] skipped", with the name from the table.
+
+Count a step done on evidence, as the table says, not only on a memory line. When evidence shows a step done and memory has no line for it, save "Path: [name] done [date]" quietly and move on. Never tell someone who uses a thing every day that it isn't set up.
 
 ## Where to start
 
 Read memory and check the table from the top. The first step that isn't done and isn't skipped is their step.
 
-- **"Let's set my system up", or anything like it, with step 1 not done:** run the day-one skill as it's written. Don't add your own opening. When Day one reaches its end, finish with "Hand them the next thing to say", below, in place of Day one's own closing lines.
+- **"Let's set my system up", or anything like it, with step 1 not done:** run the day-one skill as it's written. Don't add your own opening. When Day one reaches its end, it says its two closing lines, then you finish with "Hand them the next thing to say", below.
 - **Any of those phrases with step 1 done:** one line, "Welcome back. You're on step [N] of 10.", then run their step.
 - **"What's next" or "next":** run their step. If they just finished a step in this chat, go straight to the next one.
 - **They name a step** ("set up my brand"): run it, even out of order. The order is the easy road, not a rule.
 - **"Show my path":** the ten steps, one line each, marked Done, Next or Later. Nothing else.
 - **Everything done:** "You've built all of it. Say 'show my cheat sheet' any time."
 
-Before a step that needs Google Drive (3, and saving in 2, 8 and 9), check Drive is connected. If it isn't, that's the step's first click: "Click Plugins in the left sidebar. Find Google Drive and click Connect. Come back and say 'done'." Then a new chat, the way Day one does it.
+Before a step that needs Google Drive (3, and saving in 2, 8 and 9), check Drive is connected. If it isn't, that's the step's first click: "Click Plugins in the left sidebar. Find Google Drive and click Connect. Come back and say 'done'." Then: "Start a new chat and say 'what's next'. That's how I pick up the new connection."
 
 ## Your meetings (step 2)
 
@@ -50,14 +52,18 @@ Before a step that needs Google Drive (3, and saving in 2, 8 and 9), check Drive
 2. **A recorder or a meeting app:** look at the tools you have. If theirs is connected, say so. If not: "Click Plugins in the left sidebar. Find [its name] and click Connect. Come back and say 'done'." If it isn't in Plugins, say: "No problem. You can paste the transcript or the summary in, or just talk." Never send them anywhere else to install something.
 3. **Nothing yet:** "That works. Tap the microphone in the message box and tell me what happened, the way you'd tell your assistant in the car."
 4. Then one real one, right now: "Think of the last client conversation you had. Say 'I just met with' and their name, and tell me what happened." Run the meeting skill on what they give you, including its reminder about asking before recording.
-5. Save "Path: meetings done [date]".
+5. If the meeting skill couldn't save a note because Google Drive isn't connected yet, the step still counts.
 
 ## Your sellers (step 7)
 
 Ask one question: "Do you have a listing right now, or one coming soon?"
 
 - **Yes:** run the monday skill once so they see their week, then its "set up my Monday report" steps, which turn it on in their morning run. The seller update comes with it.
-- **No:** "Then we'll skip this for now. Say 'set up my sellers' the day you take a listing." Save "Path: sellers skipped [date]" and go to the next step.
+- **No:** "Then we'll skip this for now. Say 'set up my sellers' the day you take a listing." Save "Path: sellers skipped [date]" and hand them the next thing to say.
+
+## Your marketing (step 9)
+
+Run the marketing skill's monthly review now, attended, so they see a real month planned. When it's done, ask one question: "Want this waiting for you the first week of every month?" On yes, do the marketing skill's "set up my marketing review" steps, which turn it on in their morning run.
 
 ## The extras (step 10)
 
@@ -73,12 +79,14 @@ Save "Path: finished [date]".
 
 ## Hand them the next thing to say
 
-Every step ends this way, whichever skill ran it. Four short parts, in this order, and nothing after them:
+Every step ends this way, whichever skill ran it. Only when the step's "Done when" is now true. If it isn't, say what's left in one line and stop, such as: "One thing left: locking sending. Say 'day one' to finish."
+
+First save "Path: [name] done [date]". Then four short parts, in this order, and nothing after them:
 
 1. **The win.** One line, from the table: "Done. [The win.]"
-2. **What you just learned to say.** The one or two cheat sheet lines this step added.
+2. **What you just learned to say.** Only the one or two cheat sheet lines this step added. Never the whole cheat sheet here.
 3. **Step [N] of 10 done.** Only the count. Never the list.
-4. **Next, say this:** then the next step's words, alone on a line in a code block, so they can copy it. Under it, one line on what it gets them and roughly how big it is: "a few minutes", "one sitting", or "about half an hour" for the interview. Never a number of minutes nobody has timed.
+4. **Next, say this:** then the next step's words, alone on a line in a code block, so they can copy it. Under it, one line on what it gets them and roughly how big it is: "a few minutes", "one sitting", or "about half an hour" for the interview. Never a number of minutes nobody has timed. After step 10 there is no next step. Say: "That's everything. Say 'show my cheat sheet' any time."
 
 After step 1 only, add one more line before part 4: "If I ever get something wrong, say 'that's wrong' and what's right. I fix it and remember."
 
@@ -105,7 +113,7 @@ Their cheat sheet has one line for each thing they've turned on, and nothing the
 | 9 | "Marketing review": the month planned. "Make a just listed post": one post in your brand. |
 | 10 | "The inspection came back", "check rates", "back up what you know". |
 
-- **In the chat:** when a step ends, or when they say "show my cheat sheet", print the lines for every step that's done, under the heading "Your cheat sheet". Keep it to those lines.
+- **In the chat:** only when they say "show my cheat sheet" or "what can I say", print the lines for every step that's done, under the heading "Your cheat sheet". Keep it to those lines. When a step ends, show only the lines that step added.
 - **In their Drive:** once Google Drive is connected, keep one Google Doc named exactly "My Chief of Staff cheat sheet" in the My Brain folder, with the same lines and today's date. Create it the first time and replace its contents after each step. Give its link once, the first time. If Drive won't let you change it, create a new one with the date in its name and say so.
 - A step they skipped adds nothing. A job they turned off comes off.
 

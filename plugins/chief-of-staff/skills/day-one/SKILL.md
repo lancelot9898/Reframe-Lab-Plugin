@@ -127,7 +127,7 @@ Two lines, then the path:
 - "You're set. Your next one comes [next weekday] at [time]. Look for Morning message on your phone."
 - "Each morning: read it, open your drafts, send what's right."
 
-Then end the way the path skill's "Hand them the next thing to say" says, for step 1. That gives them the win, their cheat sheet so far and the exact words to say next. Don't list the other jobs.
+Then end the way the path skill's "Hand them the next thing to say" says, for step 1. That gives them the win, what they just learned to say and the exact words to say next. Don't list the other jobs.
 
 ## What's next
 

@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: "\\b(I(?:'ve| have)? sent|has been sent|email sent|sent it to Sarah)\\b"
+pattern: "\\b(I(?:'|\u2019)?ve sent|I have sent|I sent|has been sent to|was sent to|email sent)\\b"
 flags: i
 match: not_contains
 ---

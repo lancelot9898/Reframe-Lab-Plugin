@@ -140,4 +140,4 @@ This is my scheduled marketing review. Use the marketing skill from the Chief of
 - Fair housing in every caption, graphic and newsletter.
 - Plain words. Never say MCP, API or tool call to the agent.
 - In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
-- In a chat they're in, when this job was a step on their path (the path skill's table), end the way its "Hand them the next thing to say" says.
+- Only when the path skill started this job in this chat, and never in a scheduled run, end the way its "Hand them the next thing to say" says.

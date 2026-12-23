@@ -195,7 +195,7 @@ End with this, close to word for word:
 
 A good answer is about them and their business: who they serve, the people they work with, and the thing it catches for them. If something's wrong or missing, they can say so in that chat ("Remember that...") or fix it in Settings > Your Claude > Manage.
 
-Then one line: "That's the interview." In a chat they're in, end the way the path skill's "Hand them the next thing to say" says. Save to memory: "Interview: done [date]."
+Then one line: "That's the interview. Say 'what's next' when you want the next thing." Save to memory: "Interview: done [date]."
 
 ## Your showings on your calendar
 
@@ -218,3 +218,4 @@ If you can't save to memory in this chat, say so plainly. Memory may be off. Ask
 - Plain words and short sentences. Say "memory", "Instructions for Claude" and "connector". Never say MCP, API, YAML or system prompt.
 - They're good at this already. They explain things to clients all day. Never make them feel slow, and never pile on more than they asked for.
 - In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
+- Only when the path skill started this job in this chat, after everything else in this skill is done, end the way its "Hand them the next thing to say" says.

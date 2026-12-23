@@ -148,3 +148,4 @@ This is my scheduled Monday report. Use the monday skill from the Chief of Staff
 - Plain words. Never say MCP, API or tool call to the agent.
 - In a chat they're in, name every file you save with its link, not only its folder. If Google Drive gives no link, give the file's exact name and the folder it is in.
 - In a chat they're in, if memory doesn't have "Send lock: confirmed", do the Lock sending steps in the today skill before the first draft goes into their mail.
+- In a chat they're in, when this job was a step on their path (the path skill's table), end the way its "Hand them the next thing to say" says.

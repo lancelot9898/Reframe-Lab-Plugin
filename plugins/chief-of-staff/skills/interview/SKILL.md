@@ -195,7 +195,7 @@ End with this, close to word for word:
 
 A good answer is about them and their business: who they serve, the people they work with, and the thing it catches for them. If something's wrong or missing, they can say so in that chat ("Remember that...") or fix it in Settings > Your Claude > Manage.
 
-Then one line: "That's the interview. Say 'what's next' when you want the next thing." Save to memory: "Interview: done [date]."
+Then one line: "That's the interview." In a chat they're in, end the way the path skill's "Hand them the next thing to say" says. Save to memory: "Interview: done [date]."
 
 ## Your showings on your calendar
 

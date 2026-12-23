@@ -14,7 +14,7 @@ It writes the draft and you send it. Nothing in this plugin sends an email or a 
 
 ## Start
 
-Open a new chat and say "day one". One step at a time, Claude connects your email and calendar, makes sure it can never send for you, and shows you your first morning message with your replies drafted. Then it asks six short questions and sets the message to arrive every weekday. Stop any time and say "day one" again to pick up where you left off.
+Open a new chat and say "let's set my system up". One step at a time, Claude connects your email and calendar, makes sure it can never send for you, and shows you your first morning message with your replies drafted. Then it asks six short questions and sets the message to arrive every weekday. Stop any time and say "what's next" to pick up where you left off. Every step ends by telling you the exact words to say next.
 
 Something not working? Say "check my setup".
 
@@ -24,7 +24,7 @@ Something not working? Say "check my setup".
 - "I just met with" and a name turns a voice note, a transcript or a recording into a follow-up draft, calendar reminders and a note in that client's folder.
 - "Tell me about" and a name shows everything Claude knows about that client on one page. "Prep me for my 2:00" makes the prep page for that appointment.
 
-Say "what's next" and it gives you the one next thing to set up.
+Say "what's next" and it runs the one next step. Say "show my cheat sheet" for a list of only what you've turned on. If it ever gets something wrong, say "that's wrong" and what's right.
 
 ## What it reads, and where things go
 

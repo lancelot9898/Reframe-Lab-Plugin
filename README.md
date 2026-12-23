@@ -21,11 +21,13 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 7. In the Plugins search box, type Chief of staff. Click the one by Lance Pendleton.
 8. Click Add at the top right.
 
-You're done when you say "day one" in a new chat and it answers with step one.
+You're done when you say "let's set my system up" in a new chat and it answers with step one.
 
-## Then say "day one"
+## Then say "let's set my system up"
 
-Open a new chat and say "day one". One step at a time, Claude walks you through connecting your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and sets your morning message to arrive on your phone every weekday. Stop any time. Say "day one" again and it picks up where you left off.
+Open a new chat and say "let's set my system up". One step at a time, Claude walks you through connecting your email and calendar, makes sure it can never send for you, and gives you your first morning message with your replies drafted. Then it asks six short questions and sets your morning message to arrive on your phone every weekday. Stop any time. Say "what's next" and it picks up where you left off.
+
+Every step ends by telling you the exact words to say next, and your own cheat sheet grows as you go. Say "show my cheat sheet" to see it.
 
 Something not working, on any day? Say "check my setup".
 
@@ -69,5 +71,7 @@ Updates arrive on their own, with nothing to accept. If something looks out of d
 ## For maintainers
 
 In Claude Code, the install is one line: `/plugin install chief-of-staff --marketplace lancelot9898/Reframe-Lab-Plugin`
+
+Behavior tests live in `plugins/chief-of-staff/evals/`. From that plugin's folder, in a terminal where Claude Code is signed in, run `claude plugin eval .` before a release. They check that the first words lead to one small step, that it never claims to send, that "that's wrong" fixes without arguing, that "what's next" gives one step, and that a talked-through meeting keeps every promise. Each run uses your Claude plan.
 
 Change `version` in the plugin's `.claude-plugin/plugin.json`, run `claude plugin validate .` from the repository root, and push to the default branch.

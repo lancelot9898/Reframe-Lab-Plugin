@@ -164,6 +164,7 @@ How each part works:
 - **TODAY:** every event, earliest first, one line each. With nothing on the calendar: "A clear calendar."
 - **YOUR DEALS:** only dated deal items in the next 10 days, and anything late, nearest first. With the reZEN reader, a deal with required items still open gets one extra line: "[address]: [N] required items open, [the most urgent] due [day]." Leave the section out when there are none.
 - **ALSO:** what yesterday's morning run finished or couldn't finish; home anniversary, birthday and rate notes that are ready, with the day; replies owed past the five you drafted; forgotten drafts; anything that needs them and couldn't be drafted; a connector that didn't respond. At most five lines. Leave the section out when there's nothing.
+- **What's new:** if `whats-new.md` in the path skill's folder (`../path/whats-new.md`) has an entry dated after memory's "What's new seen:" line, or memory has no such line, add one line at the end of ALSO: "New: [the newest entry's first line, in a few words]. Say 'what's new'." Then save "What's new seen: [that entry's date]". Once per update, never twice.
 - Leave out any section with nothing in it, except TODAY.
 - **With a board:** the last line of the message is the board line from the board skill, such as "Your board: added 3, closed 2 you finished." On a Friday, the THIS WEEK scoreboard from the board skill goes right under Good morning, quiet day or not.
 

@@ -61,9 +61,11 @@ Gmail: a new email, never inside a thread. Microsoft 365: its draft tool. With n
 
 ## 5. What you tell them
 
-Two lines at most:
+Two lines at most, whatever happened:
 
 "Fixed: [what changed, in a few words]. I'll remember that."
+
+If you couldn't save it, the second sentence is "I couldn't save that for next time." and nothing more. Never explain what you can't see, can't open or didn't check.
 
 If you drafted the note: "A note to Lance is in your drafts. Send it if you want him to fix it for everyone."
 

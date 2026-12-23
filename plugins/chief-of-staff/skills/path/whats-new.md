@@ -2,6 +2,10 @@
 
 Newest first. Each entry: the date, one line on what changed, and one line on what to do, if anything. Plain words, written to the agent.
 
+## 2026-12-24
+
+- **Listing launch.** Say "launch a listing" and tell me about the home. You get the description at your MLS's length, a short version, a just listed post and an email to your people, with a fair housing check on every line.
+
 ## 2026-12-23
 
 - **One path, one step at a time.** Say "what's next" and I'll run the one next step and tell you exactly what to say after it. Say "show my cheat sheet" for a list of only what you've turned on.

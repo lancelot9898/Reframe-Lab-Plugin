@@ -1,6 +1,6 @@
 ---
 name: path
-description: The guided path that builds a real estate agent's whole chief of staff one small step at a time, and the first thing a new agent says. Finds where they are, runs the one next step, and ends every step by handing them the exact words to say next, so they never have to wonder what to do. Keeps their own cheat sheet, which grows with each step and lists only what they have turned on, and tells them what's new after an update. Use when the agent says "let's set my system up", "let's get started", "get me started", "start here", "I just added the plugin", "what do I do first", "what's next", "what's my next step", "where am I in setup", "what else can you do", "what can you do", "skip this one", "skip this step", "show my path", "set up my meetings", "set up my sellers", "show my cheat sheet", "my cheat sheet", "what can I say", "what's new", or types /path. Not for what's next on a deal or a client. Not for fixing something that isn't working (the day-one skill's check my setup).
+description: The guided path that builds a real estate agent's whole chief of staff one small step at a time, and the first thing a new agent says. Finds where they are, runs the one next step, and ends every step by handing them the exact words to say next, so they never have to wonder what to do. Keeps their own cheat sheet, which grows with each step and lists only what they have turned on, and tells them what's new after an update. Use when the agent says "let's set my system up", "let's get started", "get me started", "start here", "I just added the plugin", "what's next", "what's my next step", "where am I in setup", "what else can you do", "what can you do", "skip this one", "skip this step", "show my path", "set up my meetings", "set up my sellers", "set up my listings", "show my cheat sheet", "my cheat sheet", "what can I say", "what's new", or types /path. Not for what's next on a deal or a client. Not for fixing something that isn't working (the day-one skill's check my setup).
 ---
 
 # Path: one small step, then the next thing to say
@@ -25,7 +25,7 @@ You're building a real estate agent's chief of staff with them, one step at a ti
 | 5 | interview | finish my interview | the interview skill | memory says "Interview: done" | Drafts sound like you, and I know how you work. |
 | 6 | board | set up my board | the board skill | memory has "My Board:" with a link, or "My Board: off" | One page of what you owe, kept current for you. |
 | 7 | sellers | set up my sellers | "Your sellers", below | memory has a "Monday report:" line that says on or try at the next run | Your week on one page every Monday, with a note drafted for each seller. |
-| 8 | listings | make a market report | the market skill | memory has a line that starts "Market report for" | A one-page market report in your brand. |
+| 8 | listings | set up my listings | "Your listings", below | memory has a line that starts "Listing:" or "Market report for" | Launch day in one sitting: the description, the post and the email, written. |
 | 9 | marketing | marketing review | "Your marketing", below | a Marketing review in My Brain/Marketing | A month of posts and a newsletter, planned and drafted. |
 | 10 | extras | what else can you do | "The extras", below | memory says "Path: finished" | You know everything it can do. |
 
@@ -60,6 +60,13 @@ Ask one question: "Do you have a listing right now, or one coming soon?"
 
 - **Yes:** run the monday skill once so they see their week, then its "set up my Monday report" steps, which turn it on in their morning run. The seller update comes with it.
 - **No:** "Then we'll skip this for now. Say 'set up my sellers' the day you take a listing." Save "Path: sellers skipped [date]" and hand them the next thing to say.
+
+## Your listings (step 8)
+
+Ask one question: "Do you have a listing going live soon, or one that's live now?"
+
+- **Yes:** run the listing skill on it.
+- **No:** "Then let's make something you can use this week." Run the market skill for their town, from memory. If memory has no town, ask which one.
 
 ## Your marketing (step 9)
 
@@ -109,7 +116,7 @@ Their cheat sheet has one line for each thing they've turned on, and nothing the
 | 5 | "Add that to my never-do list": a rule I keep from now on. |
 | 6 | "My board": what you owe on one page. "I did that": it comes off. |
 | 7 | "Monday report": your week on one page. "Seller update": this week's note for a seller. |
-| 8 | "Make a market report": one page for a town. "Run a CMA": comps and a price range. |
+| 8 | "Launch a listing": the description, the post and the email. "Make a market report": one page for a town. "Run a CMA": comps and a price range. |
 | 9 | "Marketing review": the month planned. "Make a just listed post": one post in your brand. |
 | 10 | "The inspection came back", "check rates", "back up what you know". |
 

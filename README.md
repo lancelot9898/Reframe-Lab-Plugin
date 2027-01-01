@@ -14,14 +14,18 @@ The Chief of Staff plugin for Building Your AI Chief of Staff, a Reframe Lab pro
 
 1. Open the Claude desktop app. Not claude.ai in a web browser.
 2. Click Plugins in the left sidebar. (On an older app it says Customize. Same place.)
-3. Click Add at the top right, then Add marketplace.
-4. Click Add from a repository.
-5. In the URL box, type `lancelot9898/Reframe-Lab-Plugin`
-6. Click Sync.
-7. In the Plugins search box, type Chief of staff. Click the one by Lance Pendleton.
-8. Click Add at the top right.
+3. Click the search box at the top and type Reframe Lab.
+4. Click Reframe Lab Chief of Staff, then click Add at the top right.
 
 You're done when you say "let's set my system up" in a new chat and it answers with step one.
+
+### If search doesn't find it
+
+Add it from this repository instead.
+
+1. In Plugins, click Add at the top right, then Add marketplace, then Add from a repository.
+2. In the URL box, paste `lancelot9898/Reframe-Lab-Plugin` and click Sync.
+3. In the Plugins search box, type Chief of staff. Click it, then click Add at the top right.
 
 ## Then say "let's set my system up"
 
@@ -50,7 +54,7 @@ One scheduled task carries all of it. You set it up once, on day one, and it bri
 
 ## Two optional jobs
 
-Reading your text messages (Mac only) and the weekly Compass check live in a second plugin in this same marketplace. In Plugins, search Chief of Staff Extras and click Add. If you set up either one before, add Extras once and it carries on. Nothing else changes.
+Reading your text messages (Mac only) and the weekly Compass check live in a second plugin, Chief of Staff Extras. It isn't in Claude's directory, so add this repository first, the way "If search doesn't find it" shows. Then search Chief of Staff Extras in Plugins and click Add. If you set up either one before, add Extras once and it carries on. Nothing else changes.
 
 ## On the Reframe Realty team?
 
